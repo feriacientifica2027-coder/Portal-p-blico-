@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informes | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1150px;margin:40px auto;padding:24px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .report{border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+    .report h3{margin:0 0 10px}
+    .report p{color:#64748b}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+    input,select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;min-width:600px;border-collapse:collapse}
+    th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
+    th{background:#f8fafc}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="head">
+    <div>
+      <p>DOCUMENTACIÓN INSTITUCIONAL</p>
+      <h1>Informes y documentos</h1>
+      <p>Consulta y generación de informes de la feria científica.</p>
+    </div>
+    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> todavía no se generan archivos PDF ni se recuperan documentos de Google Drive.
+  </div>
+
+  <section class="card">
+    <h2>Tipos de informes</h2>
+    <div class="grid">
+      <article class="report">
+        <h3>Informe general</h3>
+        <p>Resumen de participación, proyectos inscritos y resultados generales.</p>
+      </article>
+      <article class="report">
+        <h3>Informe de evaluaciones</h3>
+        <p>Consolidado de las calificaciones y evaluaciones registradas.</p>
+      </article>
+      <article class="report">
+        <h3>Informe por área</h3>
+        <p>Información organizada según las áreas científicas participantes.</p>
+      </article>
+      <article class="report">
+        <h3>Informe de evaluadores</h3>
+        <p>Distribución de asignaciones y estado de las evaluaciones.</p>
+      </article>
+      <article class="report">
+        <h3>Informe de participantes</h3>
+        <p>Relación de proyectos y equipos inscritos.</p>
+      </article>
+      <article class="report">
+        <h3>Resultados finales</h3>
+        <p>Consolidado de resultados y reconocimientos autorizados.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Generación de informes</h2>
+    <div class="filters">
+      <select aria-label="Seleccionar edición">
+        <option value="">Seleccionar edición</option>
+        <option>Feria Científica 2027</option>
+      </select>
+      <select aria-label="Tipo de informe">
+        <option value="">Tipo de informe</option>
+        <option>General</option>
+        <option>Evaluaciones</option>
+        <option>Por área</option>
+        <option>Evaluadores</option>
+        <option>Participantes</option>
+        <option>Resultados finales</option>
+      </select>
+    </div>
+    <p>La generación de documentos estará disponible cuando se conecte el servidor.</p>
+  </section>
+
+  <section class="card">
+    <h2>Documentos generados</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Documento</th>
+            <th>Edición</th>
+            <th>Fecha</th>
+            <th>Generado por</th>
+            <th>Archivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5">No hay documentos disponibles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
