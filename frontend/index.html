@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b46">
+
+    <meta name="description" content="Portal oficial de la Feria Científica 2027 del Instituto Benigno Jiménez Garay.">
+    <meta name="author" content="Instituto Benigno Jiménez Garay">
+
+    <title>Feria Científica 2027 | Instituto Benigno Jiménez Garay</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         BARRA SUPERIOR
+    ====================================== -->
+
+    <div class="topbar">
+        <div class="container topbar-content">
+            <span>Instituto Benigno Jiménez Garay</span>
+            <span>Educación · Ciencia · Innovación</span>
+        </div>
+    </div>
+
+    <!-- =====================================
+         ENCABEZADO Y NAVEGACIÓN
+    ====================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-content">
+
+            <a href="index.html" class="brand" aria-label="Inicio Feria Científica 2027">
+
+                <div class="brand-symbol">
+                    <span>FC</span>
+                    <small>2027</small>
+                </div>
+
+                <div class="brand-text">
+                    <strong>FERIA CIENTÍFICA</strong>
+                    <span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
+                </div>
+
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+                aria-controls="mainNavigation"
+                type="button">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+
+                <a href="#inicio" class="nav-link active">Inicio</a>
+
+                <a href="#convocatoria" class="nav-link">Convocatoria</a>
+
+                <a href="#areas" class="nav-link">Áreas científicas</a>
+
+                <a href="inscripcion.html" class="nav-link">Inscripciones</a>
+
+                <a href="consulta.html" class="nav-link">Consultar proyecto</a>
+
+                <a href="#noticias" class="nav-link">Noticias</a>
+
+                <a href="#calendario" class="nav-link">Calendario</a>
+
+                <div class="nav-access">
+
+                    <a href="acceso-admin.html" class="access-link admin-link">
+                        <span class="access-icon">⌑</span>
+                        Administración
+                    </a>
+
+                    <a href="acceso-evaluador.html" class="access-link evaluator-link">
+                        <span class="access-icon">✓</span>
+                        Evaluadores
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- =====================================
+             PORTADA PRINCIPAL
+        ====================================== -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="eyebrow">
+                        INSTITUTO BENIGNO JIMÉNEZ GARAY
+                    </span>
+
+                    <h1>
+                        El conocimiento<br>
+                        transforma el <em>futuro.</em>
+                    </h1>
+
+                    <p>
+                        Un espacio para descubrir, investigar y compartir
+                        ideas que contribuyen al desarrollo científico
+                        y tecnológico.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="inscripcion.html" class="btn btn-primary">
+                            Inscribir proyecto
+                            <span>→</span>
+                        </a>
+
+                        <a href="#convocatoria" class="btn btn-outline">
+                            Conocer la convocatoria
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-edition">
+
+                    <span>EDICIÓN</span>
+                    <strong>2027</strong>
+                    <div class="edition-line"></div>
+                    <small>FERIA CIENTÍFICA</small>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <div class="container hero-bottom-content">
+                    <span>INVESTIGAR</span>
+                    <span class="hero-separator">/</span>
+                    <span>CREAR</span>
+                    <span class="hero-separator">/</span>
+                    <span>INNOVAR</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             INTRODUCCIÓN
+        ====================================== -->
+
+        <section class="introduction section-padding">
+
+            <div class="container intro-grid">
+
+                <div class="section-heading">
+
+                    <span class="section-label">NUESTRA FERIA</span>
+
+                    <h2>
+                        La ciencia comienza<br>
+                        con una <em>pregunta.</em>
+                    </h2>
+
+                </div>
+
+                <div class="intro-description">
+
+                    <p>
+                        La Feria Científica 2027 es una iniciativa
+                        académica que promueve la investigación,
+                        el pensamiento crítico y la creatividad
+                        de nuestra comunidad educativa.
+                    </p>
+
+                    <p>
+                        Invitamos a los estudiantes a convertir sus
+                        inquietudes en proyectos, experimentar,
+                        desarrollar soluciones y compartir sus
+                        descubrimientos.
+                    </p>
+
+                    <a href="#convocatoria" class="text-link">
+                        Descubre nuestra convocatoria
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             CONVOCATORIA
+        ====================================== -->
+
+        <section class="convocatoria section-padding" id="convocatoria">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">PARTICIPA</span>
+
+                    <h2>
+                        Una oportunidad para<br>
+                        <em>hacer ciencia.</em>
+                    </h2>
+
+                    <p>
+                        Conoce la información necesaria para formar
+                        parte de la Feria Científica 2027.
+                    </p>
+
+                </div>
+
+                <div class="info-grid">
+
+                    <article class="info-card">
+
+                        <div class="card-number">01</div>
+
+                        <div class="card-icon">✦</div>
+
+                        <h3>Participación</h3>
+
+                        <p>
+                            Conoce las condiciones y los requisitos
+                            para presentar un proyecto científico.
+                        </p>
+
+                        <a href="inscripcion.html" class="card-link">
+                            Inscribirme <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <div class="card-number">02</div>
+
+                        <div class="card-icon">⌕</div>
+
+                        <h3>Investigación</h3>
+
+                        <p>
+                            Desarrolla una propuesta, investiga
+                            y presenta los resultados de tu trabajo.
+                        </p>
+
+                        <a href="#areas" class="card-link">
+                            Explorar áreas <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <div class="card-number">03</div>
+
+                        <div class="card-icon">◎</div>
+
+                        <h3>Seguimiento</h3>
+
+                        <p>
+                            Consulta el estado de tu inscripción
+                            y mantente informado sobre tu proyecto.
+                        </p>
+
+                        <a href="consulta.html" class="card-link">
+                            Consultar proyecto <span>→</span>
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ÁREAS CIENTÍFICAS
+        ====================================== -->
+
+        <section class="areas section-padding" id="areas">
+
+            <div class="container">
+
+                <div class="areas-heading">
+
+                    <div class="section-heading">
+
+                        <span class="section-label">CONOCIMIENTO</span>
+
+                        <h2>
+                            Explora las áreas<br>
+                            de <em>investigación.</em>
+                        </h2>
+
+                    </div>
+
+                    <p>
+                        Diferentes disciplinas, una misma pasión:
+                        comprender el mundo y proponer nuevas ideas.
+                    </p>
+
+                </div>
+
+                <div class="areas-grid">
+
+                    <article class="area-card area-biology">
+                        <span class="area-index">01</span>
+                        <div class="area-content">
+                            <span class="area-symbol">✿</span>
+                            <h3>Ciencias Naturales</h3>
+                            <p>Exploración de los seres vivos y su entorno.</p>
+                        </div>
+                    </article>
+
+                    <article class="area-card area-technology">
+                        <span class="area-index">02</span>
+                        <div class="area-content">
+                            <span class="area-symbol">⌘</span>
+                            <h3>Tecnología e Informática</h3>
+                            <p>Innovación, programación y soluciones tecnológicas.</p>
+                        </div>
+                    </article>
+
+                    <article class="area-card area-physics">
+                        <span class="area-index">03</span>
+                        <div class="area-content">
+                            <span class="area-symbol">◉</span>
+                            <h3>Física y Matemáticas</h3>
+                            <p>El estudio de los fenómenos y sus principios.</p>
+                        </div>
+                    </article>
+
+                    <article class="area-card area-environment">
+                        <span class="area-index">04</span>
+                        <div class="area-content">
+                            <span class="area-symbol">♧</span>
+                            <h3>Medio Ambiente</h3>
+                            <p>Investigación y propuestas para la sostenibilidad.</p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             INSCRIPCIÓN DESTACADA
+        ====================================== -->
+
+        <section class="registration-banner">
+
+            <div class="container registration-content">
+
+                <div>
+
+                    <span class="section-label light-label">
+                        FERIA CIENTÍFICA 2027
+                    </span>
+
+                    <h2>
+                        Tu próxima gran idea<br>
+                        puede comenzar aquí.
+                    </h2>
+
+                    <p>
+                        Convierte tu curiosidad en una investigación.
+                    </p>
+
+                </div>
+
+                <a href="inscripcion.html" class="btn btn-light">
+                    Inscribir mi proyecto
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             NOTICIAS Y COMUNICADOS
+        ====================================== -->
+
+        <section class="news section-padding" id="noticias">
+
+            <div class="container">
+
+                <div class="news-heading">
+
+                    <div class="section-heading">
+
+                        <span class="section-label">ACTUALIDAD</span>
+
+                        <h2>
+                            Noticias y <em>comunicados.</em>
+                        </h2>
+
+                    </div>
+
+                    <span class="news-note">
+                        INFORMACIÓN INSTITUCIONAL
+                    </span>
+
+                </div>
+
+                <div class="news-empty" id="newsContainer">
+
+                    <div class="news-empty-icon">✧</div>
+
+                    <h3>Próximamente</h3>
+
+                    <p>
+                        Aquí se publicarán las noticias,
+                        comunicados y anuncios oficiales
+                        de la Feria Científica 2027.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             CALENDARIO
+        ====================================== -->
+
+        <section class="calendar-section section-padding" id="calendario">
+
+            <div class="container calendar-grid">
+
+                <div class="section-heading">
+
+                    <span class="section-label">ORGANIZACIÓN</span>
+
+                    <h2>
+                        Fechas y<br>
+                        <em>actividades.</em>
+                    </h2>
+
+                    <p>
+                        Mantente pendiente de las actividades
+                        y fechas importantes de la feria.
+                    </p>
+
+                </div>
+
+                <div class="calendar-placeholder">
+
+                    <div class="calendar-placeholder-icon">▦</div>
+
+                    <h3>Calendario institucional</h3>
+
+                    <p>
+                        El calendario oficial de actividades
+                        se publicará próximamente.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             CONSULTA DE PROYECTOS
+        ====================================== -->
+
+        <section class="project-search">
+
+            <div class="container project-search-content">
+
+                <div>
+                    <span class="section-label light-label">
+                        SEGUIMIENTO ACADÉMICO
+                    </span>
+
+                    <h2>¿Ya registraste tu proyecto?</h2>
+
+                    <p>
+                        Accede al sistema para consultar
+                        el estado de tu inscripción.
+                    </p>
+                </div>
+
+                <a href="consulta.html" class="btn btn-outline-light">
+                    Consultar proyecto
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         PIE DE PÁGINA
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <div class="footer-brand">
+
+                <div class="brand footer-logo">
+
+                    <div class="brand-symbol">
+                        <span>FC</span>
+                        <small>2027</small>
+                    </div>
+
+                    <div class="brand-text">
+                        <strong>FERIA CIENTÍFICA</strong>
+                        <span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
+                    </div>
+
+                </div>
+
+                <p>
+                    Promoviendo la investigación,
+                    la creatividad y la innovación
+                    en nuestra comunidad educativa.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Navegación</h3>
+
+                <a href="#inicio">Inicio</a>
+                <a href="#convocatoria">Convocatoria</a>
+                <a href="#areas">Áreas científicas</a>
+                <a href="#noticias">Noticias</a>
+                <a href="#calendario">Calendario</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Plataforma</h3>
+
+                <a href="inscripcion.html">Inscripciones</a>
+                <a href="consulta.html">Consultar proyecto</a>
+                <a href="acceso-admin.html">Administración</a>
+                <a href="acceso-evaluador.html">Evaluadores</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-content">
+
+                <span>
+                    © 2027 Instituto Benigno Jiménez Garay.
+                    Todos los derechos reservados.
+                </span>
+
+                <span>FERIA CIENTÍFICA 2027</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+
+    <script src="js/main.js" defer></script>
+
+</body>
+</html>
