@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1100px;margin:auto;padding:42px 20px 65px}
+    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.7}
+    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
+    .panel{padding:23px;margin-top:18px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}
+    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .stat{padding:18px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
+    .stat span{display:block;color:#82909a;font-size:11px}
+    .stat strong{display:block;color:#17364d;font-size:25px;margin-top:8px}
+    .empty{padding:25px;text-align:center;color:#71808c;background:#f8fafb;border:1px dashed #cbd5df;border-radius:8px;font-size:13px;line-height:1.7}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;min-width:600px;border-collapse:collapse}
+    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
+    th{background:#f8fafb;color:#344f63}
+    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
+    @media(max-width:650px){.module{padding:30px 15px}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+  </style>
+</head>
+<body>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Resultados y reportes</small></span></a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
+</header>
+
+<main class="module">
+  <section class="head">
+    <h1>Resultados y reportes</h1>
+    <p>Consulta de resultados de evaluación, informes institucionales y publicaciones oficiales.</p>
+  </section>
+
+  <div class="notice"><strong>Publicación controlada:</strong> las calificaciones individuales y observaciones internas no serán visibles públicamente. La publicación de resultados requerirá autorización de la coordinación.</div>
+
+  <section class="panel">
+    <h2>Resumen de evaluaciones</h2>
+    <div class="grid">
+      <article class="stat"><span>Proyectos evaluados</span><strong>—</strong></article>
+      <article class="stat"><span>Evaluaciones completadas</span><strong>—</strong></article>
+      <article class="stat"><span>Resultados publicados</span><strong>—</strong></article>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Resultados oficiales</h2>
+    <div class="empty">Los resultados aparecerán aquí después de que la coordinación los revise y autorice su publicación.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Informes institucionales</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Documento</th><th>Edición</th><th>Estado</th></tr></thead>
+        <tbody><tr><td colspan="3" class="empty">Todavía no hay informes generados.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Historial de resultados</h2>
+    <div class="empty">El sistema conservará el historial de resultados por edición y registrará las correcciones autorizadas.</div>
+  </section>
+
+  <a class="back" href="panel-admin.html">← Volver al panel</a>
+</main>
+</body>
+</html>
