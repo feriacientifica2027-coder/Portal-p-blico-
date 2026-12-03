@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b46">
+
+    <meta name="description" content="Consulta el estado de tu proyecto en la Feria Científica 2027.">
+
+    <title>Consultar proyecto | Feria Científica 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .page-banner {
+            background: var(--navy);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .page-banner h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        .page-banner p {
+            color: rgba(255,255,255,.75);
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .query-section {
+            padding: 90px 0 110px;
+            background: var(--cream);
+        }
+
+        .query-wrapper {
+            max-width: 650px;
+            margin: auto;
+            padding: 45px;
+            background: white;
+            border: 1px solid var(--gray-light);
+        }
+
+        .query-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f0e6;
+            color: var(--gold);
+            font-size: 29px;
+            margin-bottom: 25px;
+        }
+
+        .query-wrapper h2 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 500;
+        }
+
+        .query-description {
+            margin-top: 12px;
+            margin-bottom: 30px;
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .query-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .query-field label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .query-field input {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 15px;
+            color: var(--text);
+            background: white;
+            border: 1px solid #dcdedc;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .query-field input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(196,154,85,.12);
+        }
+
+        .query-help {
+            margin-top: 11px;
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .query-actions {
+            margin-top: 25px;
+        }
+
+        .query-actions .btn {
+            width: 100%;
+        }
+
+        .query-status {
+            margin-top: 20px;
+            padding: 14px;
+            color: #704f20;
+            background: #fff4dc;
+            border: 1px solid #ead4a9;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .query-info {
+            max-width: 650px;
+            margin: 25px auto 0;
+            padding: 20px 25px;
+            background: white;
+            border-left: 3px solid var(--gold);
+        }
+
+        .query-info h3 {
+            color: var(--navy);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .query-info p {
+            color: var(--gray);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .back-link {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 650px) {
+            .query-wrapper {
+                padding: 30px 20px;
+            }
+
+            .query-wrapper h2 {
+                font-size: 27px;
+            }
+
+            .query-section {
+                padding: 65px 0 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container topbar-content">
+            <span>Instituto Benigno Jiménez Garay</span>
+            <span>Feria Científica 2027</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-symbol">
+                    <span>FC</span>
+                    <small>2027</small>
+                </div>
+
+                <div class="brand-text">
+                    <strong>FERIA CIENTÍFICA</strong>
+                    <span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
+                </div>
+
+            </a>
+
+            <a href="index.html" class="back-link">
+                ← Volver al inicio
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-banner">
+
+            <div class="container">
+
+                <span class="section-label light-label">
+                    SEGUIMIENTO DE INSCRIPCIONES
+                </span>
+
+                <h1>Consulta tu proyecto</h1>
+
+                <p>
+                    Revisa la información y el estado de tu inscripción.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="query-section">
+
+            <div class="container">
+
+                <div class="query-wrapper">
+
+                    <div class="query-icon">⌕</div>
+
+                    <span class="section-label">
+                        CONSULTA ACADÉMICA
+                    </span>
+
+                    <h2>Localiza tu proyecto</h2>
+
+                    <p class="query-description">
+                        Introduce el código de inscripción que recibiste
+                        al registrar tu proyecto para consultar su
+                        información y seguimiento.
+                    </p>
+
+                    <form
+                        id="projectQueryForm"
+                        data-pending-backend>
+
+                        <div class="query-field">
+
+                            <label for="projectCode">
+                                Código del proyecto *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="projectCode"
+                                name="projectCode"
+                                maxlength="40"
+                                placeholder="Ejemplo: FC27-0001"
+                                autocomplete="off"
+                                required>
+
+                        </div>
+
+                        <p class="query-help">
+                            Si todavía no tienes un código de inscripción,
+                            consulta con la coordinación de la feria.
+                        </p>
+
+                        <div class="query-actions">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                Consultar proyecto
+                                <span>→</span>
+
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="query-status"
+                            data-form-status
+                            hidden
+                            aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="query-info">
+
+                    <h3>Protección de la información</h3>
+
+                    <p>
+                        Los expedientes y datos de los proyectos estarán
+                        disponibles únicamente para las personas
+                        autorizadas. La consulta se conectará al servidor
+                        y verificará los permisos correspondientes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container footer-bottom-content">
+
+            <span>
+                © 2027 Instituto Benigno Jiménez Garay.
+            </span>
+
+            <span>FERIA CIENTÍFICA 2027</span>
+
+        </div>
+
+    </footer>
+
+    <script src="js/main.js" defer></script>
+
+</body>
+</html>
