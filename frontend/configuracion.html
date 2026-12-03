@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1100px;margin:40px auto;padding:24px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .field{margin-bottom:15px}
+    label{display:block;font-weight:600;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+    textarea{min-height:90px;resize:vertical}
+    .check-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+    .check-row input{width:auto}
+    .check-row label{margin:0;font-weight:400}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="head">
+    <div>
+      <p>CONTROL INSTITUCIONAL</p>
+      <h1>Configuración general</h1>
+      <p>Parámetros generales de funcionamiento de la plataforma.</p>
+    </div>
+    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> los cambios realizados en esta pantalla no se guardan todavía.
+  </div>
+
+  <form data-pending-backend>
+    <section class="card">
+      <h2>Información institucional</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="institucion">Nombre de la institución</label>
+          <input id="institucion" name="institucion" value="Instituto Benigno Jiménez Garay">
+        </div>
+        <div class="field">
+          <label for="evento">Nombre del evento</label>
+          <input id="evento" name="evento" value="Feria Científica 2027">
+        </div>
+        <div class="field">
+          <label for="correo">Correo institucional de contacto</label>
+          <input id="correo" name="correo" type="email" value="feriacientifica2027@gmail.com">
+        </div>
+        <div class="field">
+          <label for="zona">Zona horaria</label>
+          <select id="zona" name="zona">
+            <option value="America/Panama" selected>Panamá (America/Panama)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Parámetros de evaluación</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="evaluadores">Evaluadores por proyecto</label>
+          <input id="evaluadores" name="evaluadores" type="number" min="1" max="10" value="3">
+        </div>
+        <div class="field">
+          <label for="duracion">Duración de cada sesión (minutos)</label>
+          <input id="duracion" name="duracion" type="number" min="1" max="120" placeholder="Por definir">
+        </div>
+        <div class="field">
+          <label for="inicio-feria">Hora de inicio de la feria</label>
+          <input id="inicio-feria" name="inicio-feria" type="time" value="09:00">
+        </div>
+        <div class="field">
+          <label for="fin-feria">Hora de cierre de la feria</label>
+          <input id="fin-feria" name="fin-feria" type="time" value="14:30">
+        </div>
+      </div>
+      <p>La programación deberá considerar disponibilidad simultánea de los tres evaluadores, traslados y recesos.</p>
+    </section>
+
+    <section class="card">
+      <h2>Opciones de la plataforma</h2>
+      <div class="check-row">
+        <input type="checkbox" id="inscripciones" name="inscripciones" checked>
+        <label for="inscripciones">Habilitar inscripciones</label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="consulta" name="consulta" checked>
+        <label for="consulta">Habilitar consulta pública de proyectos</label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="evaluaciones" name="evaluaciones">
+        <label for="evaluaciones">Habilitar módulo de evaluaciones</label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="comunicados" name="comunicados" checked>
+        <label for="comunicados">Habilitar comunicados públicos</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Seguridad y permisos</h2>
+      <p>Los permisos definitivos deberán aplicarse en el servidor. Ocultar enlaces o botones en el navegador no constituye una medida de seguridad.</p>
+      <ul>
+        <li>Acceso administrativo separado del acceso de evaluadores.</li>
+        <li>Verificación de roles y sesiones en cada operación.</li>
+        <li>Evaluadores limitados a sus proyectos asignados.</li>
+        <li>Registro de acciones administrativas importantes.</li>
+      </ul>
+    </section>
+
+    <button class="btn btn-primary" type="submit">Guardar configuración</button>
+  </form>
+</main>
+<script src="js/main.js"></script>
+</body>
+      </html>
