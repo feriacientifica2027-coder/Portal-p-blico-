@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios y permisos | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1100px;margin:auto;padding:42px 20px 65px}
+    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.7}
+    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
+    .panel{padding:23px;margin-top:18px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}
+    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
+    .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .role{padding:17px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
+    .role strong{display:block;color:#17364d;font-size:14px;margin-bottom:7px}
+    .role p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:580px}
+    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
+    th{background:#f8fafb;color:#344f63}
+    .empty{text-align:center;padding:25px;color:#71808c;line-height:1.7}
+    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
+    @media(max-width:600px){.module{padding:30px 15px}.roles{grid-template-columns:1fr}.panel{padding:17px}}
+  </style>
+</head>
+<body>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Usuarios y permisos</small></span></a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
+</header>
+
+<main class="module">
+  <section class="head">
+    <h1>Usuarios y permisos</h1>
+    <p>Administración de las cuentas institucionales que tendrán acceso a la plataforma.</p>
+  </section>
+
+  <div class="notice"><strong>Seguridad:</strong> la asignación de roles y permisos deberá ejecutarse en el servidor. Ocultar enlaces o botones en el navegador no sustituye la autorización del backend.</div>
+
+  <section class="panel">
+    <h2>Roles del sistema</h2>
+    <div class="roles">
+      <article class="role">
+        <strong>Administrador</strong>
+        <p>Gestiona la configuración general, usuarios, proyectos, evaluaciones y reportes.</p>
+      </article>
+      <article class="role">
+        <strong>Coordinador</strong>
+        <p>Organiza la edición, revisa proyectos y coordina asignaciones y horarios según sus permisos.</p>
+      </article>
+      <article class="role">
+        <strong>Evaluador</strong>
+        <p>Consulta únicamente los expedientes asignados y registra sus propias evaluaciones.</p>
+      </article>
+      <article class="role">
+        <strong>Consulta autorizada</strong>
+        <p>Accede únicamente a la información que se le permita consultar.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Directorio de usuarios</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Usuario</th><th>Correo institucional</th><th>Rol</th><th>Estado</th></tr></thead>
+        <tbody><tr><td colspan="4" class="empty">El directorio aparecerá aquí cuando se conecte la administración de usuarios.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Registro de actividad</h2>
+    <div class="empty">Los cambios de roles, altas, bajas y modificaciones de permisos deberán quedar registrados en el historial de auditoría.</div>
+  </section>
+
+  <a class="back" href="panel-admin.html">← Volver al panel</a>
+</main>
+</body>
+</html>
