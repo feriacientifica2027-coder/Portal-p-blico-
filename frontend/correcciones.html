@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correcciones | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1200px;margin:40px auto;padding:24px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    input,select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;min-width:650px;border-collapse:collapse}
+    th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
+    th{background:#f8fafc}
+    .empty{text-align:center;padding:25px;color:#64748b}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="head">
+    <div>
+      <p>SEGUIMIENTO ACADÉMICO</p>
+      <h1>Correcciones de proyectos</h1>
+      <p>Administración de observaciones y solicitudes de corrección.</p>
+    </div>
+    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> las solicitudes todavía no se consultan ni se actualizan en el servidor.
+  </div>
+
+  <section class="card">
+    <h2>Solicitudes de corrección</h2>
+    <div class="filters">
+      <input type="search" placeholder="Buscar proyecto o código" aria-label="Buscar proyecto">
+      <select aria-label="Filtrar solicitudes">
+        <option value="">Todos los estados</option>
+        <option>Pendiente</option>
+        <option>En proceso</option>
+        <option>Corregido</option>
+        <option>Requiere nueva revisión</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Observación</th>
+            <th>Fecha límite</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="6" class="empty">No hay solicitudes cargadas. La información aparecerá al conectar el backend.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Flujo de correcciones</h2>
+    <ol>
+      <li>El personal autorizado registra una observación.</li>
+      <li>El equipo responsable del proyecto recibe la notificación.</li>
+      <li>Se entrega la versión corregida del documento.</li>
+      <li>El personal autorizado revisa la nueva versión.</li>
+      <li>Se registra el resultado y queda guardado el historial.</li>
+    </ol>
+    <p>El sistema deberá conservar las versiones anteriores y el historial de cada corrección.</p>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
