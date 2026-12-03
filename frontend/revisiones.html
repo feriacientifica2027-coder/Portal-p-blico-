@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisión de expedientes | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1200px;margin:40px auto;padding:24px}
+    .module-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:25px}
+    .module h1{margin-bottom:8px}
+    .module p{color:var(--muted,#64748b)}
+    .module-card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+    .stat{padding:18px;border:1px solid var(--border,#e2e8f0);border-radius:12px}
+    .stat strong{display:block;font-size:27px;margin-top:8px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .toolbar input,.toolbar select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:650px}
+    th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
+    th{background:#f8fafc}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#f1f5f9;font-size:12px}
+    .actions a{margin-right:10px}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.module-card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="module-head">
+    <div>
+      <p>GESTIÓN ACADÉMICA</p>
+      <h1>Revisión de inscripciones</h1>
+      <p>Control y verificación de los expedientes recibidos.</p>
+    </div>
+    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> esta pantalla todavía no consulta expedientes reales ni permite aprobar o rechazar inscripciones.
+  </div>
+
+  <section class="module-grid">
+    <div class="stat"><span>Recibidas</span><strong>—</strong></div>
+    <div class="stat"><span>Pendientes de revisión</span><strong>—</strong></div>
+    <div class="stat"><span>Aprobadas</span><strong>—</strong></div>
+    <div class="stat"><span>Con observaciones</span><strong>—</strong></div>
+  </section>
+
+  <section class="module-card" style="margin-top:22px">
+    <h2>Expedientes</h2>
+    <div class="toolbar">
+      <input type="search" placeholder="Buscar por código o proyecto" aria-label="Buscar expediente">
+      <select aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option>Pendiente</option>
+        <option>En revisión</option>
+        <option>Aprobado</option>
+        <option>Con observaciones</option>
+      </select>
+      <select aria-label="Filtrar por área">
+        <option value="">Todas las áreas</option>
+        <option>Ciencias Naturales</option>
+        <option>Tecnología e Ingeniería</option>
+        <option>Ciencias Sociales</option>
+        <option>Matemática</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Área</th>
+            <th>Fecha de envío</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="6">Los expedientes aparecerán aquí cuando se conecte el backend.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
