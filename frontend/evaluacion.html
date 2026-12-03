@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <title>Evaluación de proyecto | Feria Científica 2027</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        .fe-page{max-width:900px;margin:auto;padding:45px 20px 65px}
+        .fe-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
+        .fe-heading p{color:#71808c;line-height:1.7}
+        .fe-warning{padding:15px 18px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
+        .fe-form{padding:28px;background:white;border:1px solid #e5eaf0;border-radius:12px}
+        .fe-form h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 20px}
+        .fe-field{margin-bottom:19px}
+        .fe-field label{display:block;margin-bottom:7px;color:#344f63;font-size:13px;font-weight:700}
+        .fe-field input,.fe-field select,.fe-field textarea{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #dce3e9;border-radius:7px;font:14px "DM Sans",sans-serif;color:#17364d;background:#fff}
+        .fe-field textarea{min-height:105px;resize:vertical}
+        .fe-field input:focus,.fe-field select:focus,.fe-field textarea:focus{outline:2px solid #b18a48;outline-offset:1px}
+        .fe-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .fe-submit{padding:14px 22px;border:0;border-radius:7px;background:#17364d;color:white;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+        .fe-submit:hover{background:#254d68}
+        .fe-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
+        @media(max-width:600px){.fe-page{padding:32px 15px}.fe-form{padding:20px}.fe-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="index.html">Inicio</a>
+            <a href="acceso-evaluador.html">Acceso evaluadores</a>
+            <a href="panel-evaluador.html">Panel evaluador</a>
+        </nav>
+    </div>
+</header>
+
+<main class="fe-page">
+    <section class="fe-heading">
+        <h1>Evaluación de proyecto</h1>
+        <p>Formulario de estructura inicial para registrar los resultados de una evaluación.</p>
+    </section>
+
+    <div class="fe-warning">
+        <strong>Importante:</strong> este formulario todavía no guarda calificaciones. Antes de habilitarlo se conectará con la sesión del evaluador, se verificará que el proyecto esté asignado a su cuenta y se aplicará la rúbrica oficial.
+    </div>
+
+    <form class="fe-form" data-pending-backend>
+        <h2>Identificación del proyecto</h2>
+
+        <div class="fe-grid">
+            <div class="fe-field">
+                <label for="projectCode">Código del proyecto</label>
+                <input id="projectCode" name="codigoProyecto" type="text" maxlength="40" required>
+            </div>
+            <div class="fe-field">
+                <label for="evaluationEdition">Edición</label>
+                <input id="evaluationEdition" name="edicion" type="text" value="2027" readonly>
+            </div>
+        </div>
+
+        <h2>Valoración preliminar</h2>
+
+        <div class="fe-field">
+            <label for="criterionResearch">Calidad de la investigación</label>
+            <select id="criterionResearch" name="investigacion" required>
+                <option value="">Seleccionar valoración</option>
+                <option value="pendiente">Pendiente de definir escala oficial</option>
+            </select>
+        </div>
+
+        <div class="fe-field">
+            <label for="criterionMethod">Metodología y procedimiento</label>
+            <select id="criterionMethod" name="metodologia" required>
+                <option value="">Seleccionar valoración</option>
+                <option value="pendiente">Pendiente de definir escala oficial</option>
+            </select>
+        </div>
+
+        <div class="fe-field">
+            <label for="criterionPresentation">Presentación y explicación</label>
+            <select id="criterionPresentation" name="presentacion" required>
+                <option value="">Seleccionar valoración</option>
+                <option value="pendiente">Pendiente de definir escala oficial</option>
+            </select>
+        </div>
+
+        <div class="fe-field">
+            <label for="evaluationComments">Observaciones del evaluador</label>
+            <textarea id="evaluationComments" name="observaciones" maxlength="3000" placeholder="Observaciones y recomendaciones sobre el proyecto..."></textarea>
+        </div>
+
+        <button class="fe-submit" type="submit">Registrar evaluación</button>
+        <p data-form-status role="status" aria-live="polite"></p>
+    </form>
+</main>
+
+<footer class="fe-footer">© 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
