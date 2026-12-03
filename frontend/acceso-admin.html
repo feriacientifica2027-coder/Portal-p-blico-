@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <meta name="description" content="Acceso administrativo de la Feria Científica 2027 del Instituto Benigno Jiménez Garay.">
+    <title>Acceso administrativo | Feria Científica 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <a href="index.html" class="auth-brand">
+            <span class="auth-brand-mark">IB</span>
+            <span>
+                <strong>Instituto Benigno Jiménez Garay</strong>
+                <small>Feria Científica 2027</small>
+            </span>
+        </a>
+
+        <a href="index.html" class="auth-back-link">
+            <span aria-hidden="true">←</span> Volver al inicio
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card">
+
+            <div class="auth-icon auth-icon-admin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L20 7V12C20 17 16.5 20 12 22C7.5 20 4 17 4 12V7L12 3Z"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linejoin="round"/>
+                    <path d="M9 12L11 14L15.5 9.5"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <span class="auth-eyebrow">ÁREA RESTRINGIDA</span>
+
+            <h1>Administración</h1>
+
+            <p class="auth-description">
+                Acceso al panel de gestión de la Feria Científica 2027.
+                Esta área está destinada exclusivamente al personal
+                administrativo autorizado.
+            </p>
+
+            <div class="auth-divider"></div>
+
+            <div class="auth-information">
+                <strong>Acceso institucional</strong>
+                <p>
+                    La identificación se realizará mediante una cuenta
+                    de Google previamente autorizada por la administración.
+                </p>
+            </div>
+
+            <button type="button" class="auth-google-button" disabled>
+                <span class="google-letter">G</span>
+                Continuar con Google
+            </button>
+
+            <p class="auth-status" role="status">
+                El inicio de sesión estará disponible cuando se conecte
+                el sistema de autenticación.
+            </p>
+
+            <div class="auth-security">
+                <span aria-hidden="true">🔒</span>
+                Los permisos se verificarán en el servidor.
+            </div>
+
+            <a href="acceso-evaluador.html" class="auth-switch-link">
+                ¿Eres evaluador? Accede desde aquí
+            </a>
+
+        </section>
+    </main>
+
+    <footer class="auth-footer">
+        <p>© 2027 Instituto Benigno Jiménez Garay</p>
+        <p>Feria Científica 2027 · Plataforma institucional</p>
+    </footer>
+
+</body>
+</html>
