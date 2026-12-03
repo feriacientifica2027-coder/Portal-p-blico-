@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b46">
+
+    <meta name="description" content="Inscripción de proyectos para la Feria Científica 2027.">
+
+    <title>Inscripción de proyectos | Feria Científica 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .page-banner {
+            background: var(--navy);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .page-banner h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        .page-banner p {
+            color: rgba(255,255,255,.75);
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 75px 0 100px;
+            background: var(--cream);
+        }
+
+        .form-wrapper {
+            max-width: 850px;
+            margin: auto;
+            padding: 42px;
+            background: white;
+            border: 1px solid var(--gray-light);
+        }
+
+        .form-intro {
+            margin-bottom: 35px;
+        }
+
+        .form-intro h2 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 30px;
+            font-weight: 500;
+        }
+
+        .form-intro p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid #dcdedc;
+            border-radius: 0;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(196,154,85,.12);
+        }
+
+        .required-note {
+            color: var(--gray);
+            font-size: 11px;
+            margin: 20px 0;
+        }
+
+        .form-notice {
+            padding: 15px;
+            margin-bottom: 25px;
+            background: #f7f3e9;
+            border-left: 3px solid var(--gold);
+            color: #65563d;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .form-actions {
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .form-status {
+            margin-top: 20px;
+            padding: 14px;
+            color: #704f20;
+            background: #fff4dc;
+            border: 1px solid #ead4a9;
+            font-size: 12px;
+        }
+
+        .back-link {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 650px) {
+            .form-wrapper {
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="container topbar-content">
+            <span>Instituto Benigno Jiménez Garay</span>
+            <span>Feria Científica 2027</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <span>FC</span>
+                    <small>2027</small>
+                </div>
+
+                <div class="brand-text">
+                    <strong>FERIA CIENTÍFICA</strong>
+                    <span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
+                </div>
+            </a>
+
+            <a href="index.html" class="back-link">← Volver al inicio</a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="section-label light-label">
+                    PARTICIPA EN NUESTRA FERIA
+                </span>
+
+                <h1>Inscripción de proyectos</h1>
+
+                <p>
+                    Registra la información inicial de tu propuesta científica.
+                </p>
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <div class="container">
+
+                <div class="form-wrapper">
+
+                    <div class="form-intro">
+                        <span class="section-label">REGISTRO ACADÉMICO</span>
+                        <h2>Información del proyecto</h2>
+                        <p>
+                            Completa los campos solicitados.
+                            Los campos marcados con * son obligatorios.
+                        </p>
+                    </div>
+
+                    <div class="form-notice">
+                        <strong>Importante:</strong>
+                        este formulario es la estructura inicial.
+                        Todavía no está conectado al servidor y no guarda
+                        ni transmite información.
+                    </div>
+
+                    <form id="registrationForm" data-pending-backend>
+
+                        <div class="form-grid">
+
+                            <div class="field full">
+                                <label for="projectTitle">
+                                    Título del proyecto *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="projectTitle"
+                                    name="projectTitle"
+                                    maxlength="180"
+                                    placeholder="Nombre de la investigación"
+                                    required>
+                            </div>
+
+                            <div class="field">
+                                <label for="scientificArea">
+                                    Área científica *
+                                </label>
+
+                                <select
+                                    id="scientificArea"
+                                    name="scientificArea"
+                                    required>
+
+                                    <option value="">Seleccionar área</option>
+                                    <option value="ciencias-naturales">Ciencias Naturales</option>
+                                    <option value="tecnologia">Tecnología e Informática</option>
+                                    <option value="fisica-matematicas">Física y Matemáticas</option>
+                                    <option value="medio-ambiente">Medio Ambiente</option>
+                                    <option value="otra">Otra área</option>
+
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="academicLevel">
+                                    Nivel o grado *
+                                </label>
+
+                                <select
+                                    id="academicLevel"
+                                    name="academicLevel"
+                                    required>
+
+                                    <option value="">Seleccionar nivel</option>
+                                    <option value="primaria">Primaria</option>
+                                    <option value="premedia">Premedia</option>
+                                    <option value="media">Media</option>
+
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="teamName">
+                                    Nombre del equipo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="teamName"
+                                    name="teamName"
+                                    maxlength="100"
+                                    placeholder="Nombre del equipo">
+                            </div>
+
+                            <div class="field">
+                                <label for="studentCount">
+                                    Cantidad de integrantes *
+                                </label>
+
+                                <select
+                                    id="studentCount"
+                                    name="studentCount"
+                                    required>
+
+                                    <option value="">Seleccionar cantidad</option>
+                                    <option value="1">1 integrante</option>
+                                    <option value="2">2 integrantes</option>
+                                    <option value="3">3 integrantes</option>
+                                    <option value="4">4 integrantes</option>
+                                    <option value="5">5 integrantes</option>
+
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="projectSummary">
+                                    Descripción breve del proyecto *
+                                </label>
+
+                                <textarea
+                                    id="projectSummary"
+                                    name="projectSummary"
+                                    minlength="20"
+                                    maxlength="1500"
+                                    placeholder="Explica qué investigarás, cuál es el problema y qué esperas conseguir."
+                                    required></textarea>
+                            </div>
+
+                            <div class="field full">
+                                <label for="projectObjective">
+                                    Objetivo principal *
+                                </label>
+
+                                <textarea
+                                    id="projectObjective"
+                                    name="projectObjective"
+                                    maxlength="800"
+                                    placeholder="Describe el objetivo principal de tu investigación."
+                                    required></textarea>
+                            </div>
+
+                        </div>
+
+                        <p class="required-note">
+                            * Campos obligatorios.
+                        </p>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                Continuar inscripción
+                                <span>→</span>
+
+                            </button>
+
+                            <a href="index.html" class="back-link">
+                                Cancelar
+                            </a>
+
+                        </div>
+
+                        <div
+                            class="form-status"
+                            data-form-status
+                            hidden
+                            aria-live="polite">
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container footer-bottom-content">
+            <span>
+                © 2027 Instituto Benigno Jiménez Garay.
+            </span>
+
+            <span>FERIA CIENTÍFICA 2027</span>
+        </div>
+
+    </footer>
+
+    <script src="js/main.js" defer></script>
+
+</body>
+</html>
