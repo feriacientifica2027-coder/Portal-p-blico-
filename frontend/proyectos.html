@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyectos | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1150px;margin:auto;padding:42px 20px 65px}
+    .module-head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 9px}
+    .module-head p{color:#71808c;line-height:1.7}
+    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
+    .panel{padding:23px;background:#fff;border:1px solid #e5eaf0;border-radius:12px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 17px}
+    .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+    .filters input,.filters select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;font:13px "DM Sans",sans-serif;color:#17364d}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:650px}
+    th,td{padding:14px 12px;border-bottom:1px solid #edf0f2;text-align:left;font-size:12px;color:#647583}
+    th{color:#344f63;background:#f8fafb}
+    .empty{text-align:center;padding:32px 15px;color:#71808c;line-height:1.7}
+    .back{display:inline-block;margin-top:22px;color:#315d78;font-size:13px;text-decoration:none;font-weight:700}
+    @media(max-width:650px){.filters{grid-template-columns:1fr}.module{padding:30px 15px}.panel{padding:17px}}
+  </style>
+</head>
+<body>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Gestión administrativa</small></span></a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
+</header>
+
+<main class="module">
+  <section class="module-head">
+    <h1>Gestión de proyectos</h1>
+    <p>Consulta, organiza y administra los proyectos registrados en la edición correspondiente.</p>
+  </section>
+
+  <div class="notice"><strong>Acceso restringido:</strong> esta pantalla todavía no está conectada al servidor. Antes de mostrar expedientes, el backend deberá verificar la sesión y el rol administrativo.</div>
+
+  <section class="panel">
+    <h2>Buscar proyectos</h2>
+    <div class="filters">
+      <input type="search" aria-label="Buscar proyecto" placeholder="Buscar por código o título..." disabled>
+      <select aria-label="Filtrar por área" disabled>
+        <option>Todas las áreas</option>
+      </select>
+      <select aria-label="Filtrar por estado" disabled>
+        <option>Todos los estados</option>
+      </select>
+    </div>
+    <p class="empty">Los filtros se habilitarán al conectar la base de datos.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Proyectos registrados</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Área</th>
+            <th>Estado</th>
+            <th>Expediente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="5" class="empty">No hay registros cargados. Los proyectos aparecerán aquí cuando se conecte el backend.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <a class="back" href="panel-admin.html">← Volver al panel</a>
+</main>
+</body>
+</html>
