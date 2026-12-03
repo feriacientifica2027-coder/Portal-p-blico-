@@ -1,54 +1,85 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102d46">
-    <meta name="description" content="Acceso administrativo de la Feria Científica 2027 del Instituto Benigno Jiménez Garay.">
+
+    <meta name="description"
+          content="Acceso administrativo de la Feria Científica 2027 del Instituto Benigno Jiménez Garay.">
+
     <title>Acceso administrativo | Feria Científica 2027</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/auth.css">
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client"
+            async
+            defer></script>
+
 </head>
 
 <body class="auth-page">
 
     <header class="auth-header">
+
         <a href="index.html" class="auth-brand">
+
             <span class="auth-brand-mark">IB</span>
+
             <span>
                 <strong>Instituto Benigno Jiménez Garay</strong>
                 <small>Feria Científica 2027</small>
             </span>
+
         </a>
 
         <a href="index.html" class="auth-back-link">
-            <span aria-hidden="true">←</span> Volver al inicio
+            <span aria-hidden="true">←</span>
+            Volver al inicio
         </a>
+
     </header>
 
+
     <main class="auth-main">
+
         <section class="auth-card">
 
             <div class="auth-icon auth-icon-admin" aria-hidden="true">
+
                 <svg viewBox="0 0 24 24" fill="none">
+
                     <path d="M12 3L20 7V12C20 17 16.5 20 12 22C7.5 20 4 17 4 12V7L12 3Z"
-                          stroke="currentColor" stroke-width="1.7"
+                          stroke="currentColor"
+                          stroke-width="1.7"
                           stroke-linejoin="round"/>
+
                     <path d="M9 12L11 14L15.5 9.5"
-                          stroke="currentColor" stroke-width="1.7"
-                          stroke-linecap="round" stroke-linejoin="round"/>
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
                 </svg>
+
             </div>
 
-            <span class="auth-eyebrow">ÁREA RESTRINGIDA</span>
+
+            <span class="auth-eyebrow">
+                ÁREA RESTRINGIDA
+            </span>
+
 
             <h1>Administración</h1>
+
 
             <p class="auth-description">
                 Acceso al panel de gestión de la Feria Científica 2027.
@@ -56,42 +87,495 @@
                 administrativo autorizado.
             </p>
 
+
             <div class="auth-divider"></div>
 
+
             <div class="auth-information">
+
                 <strong>Acceso institucional</strong>
+
                 <p>
                     La identificación se realizará mediante una cuenta
                     de Google previamente autorizada por la administración.
                 </p>
+
             </div>
 
-            <button type="button" class="auth-google-button" disabled>
-                <span class="google-letter">G</span>
-                Continuar con Google
-            </button>
 
-            <p class="auth-status" role="status">
-                El inicio de sesión estará disponible cuando se conecte
-                el sistema de autenticación.
-            </p>
+            <!-- Acceso Google -->
 
-            <div class="auth-security">
+            <div id="googleButtonContainer"
+                 class="auth-google-button">
+
+                <div id="googleButton"></div>
+
+            </div>
+
+
+            <!-- Estado del proceso -->
+
+            <div id="authMessage"
+                 class="auth-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+
+            <div class="auth-security-note">
+
                 <span aria-hidden="true">🔒</span>
-                Los permisos se verificarán en el servidor.
+
+                <span>
+                    Conexión protegida. El acceso está sujeto a
+                    verificación de permisos institucionales.
+                </span>
+
             </div>
 
-            <a href="acceso-evaluador.html" class="auth-switch-link">
-                ¿Eres evaluador? Accede desde aquí
+
+            <div class="auth-divider"></div>
+
+
+            <a href="acceso-evaluador.html"
+               class="auth-secondary-link">
+
+                ¿Eres evaluador?
+                <strong>Accede aquí</strong>
+
             </a>
 
         </section>
+
     </main>
 
+
     <footer class="auth-footer">
-        <p>© 2027 Instituto Benigno Jiménez Garay</p>
-        <p>Feria Científica 2027 · Plataforma institucional</p>
+
+        <p>
+            Instituto Benigno Jiménez Garay
+        </p>
+
+        <small>
+            Feria Científica 2027 · Panamá
+        </small>
+
     </footer>
+
+
+<script>
+
+/***************************************************************
+ * FERIA CIENTÍFICA 2027
+ * ACCESO ADMINISTRATIVO
+ *
+ * Google Identity Services
+ * Backend Google Apps Script
+ ***************************************************************/
+
+
+/* ============================================================
+   1. CONFIGURACIÓN
+   ============================================================ */
+
+const AUTH_CONFIG = {
+
+    GOOGLE_CLIENT_ID:
+        "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com",
+
+    /*
+     * IMPORTANTE:
+     * Aquí debes colocar la URL /exec del NUEVO proyecto
+     * de Apps Script cuando esté implementado como aplicación web.
+     *
+     * No utilizar la URL del proyecto anterior.
+     */
+
+    BACKEND_URL:
+        "PEGAR_AQUI_URL_DEL_NUEVO_BACKEND",
+
+    ACCION:
+        "iniciarSesionGoogle",
+
+    SESSION_KEY:
+        "FERIA_ADMIN_SESSION",
+
+    REDIRECT_URL:
+        "panel-admin.html"
+
+};
+
+
+/* ============================================================
+   2. ELEMENTOS
+   ============================================================ */
+
+const googleButton = document.getElementById("googleButton");
+
+const authMessage = document.getElementById("authMessage");
+
+const googleContainer =
+    document.getElementById("googleButtonContainer");
+
+
+/* ============================================================
+   3. MENSAJES
+   ============================================================ */
+
+function mostrarMensaje(mensaje, tipo = "info") {
+
+    authMessage.hidden = false;
+
+    authMessage.textContent = mensaje;
+
+    authMessage.className =
+        "auth-message auth-message-" + tipo;
+
+}
+
+
+function ocultarMensaje() {
+
+    authMessage.hidden = true;
+
+    authMessage.textContent = "";
+
+}
+
+
+function establecerCargando(estado) {
+
+    googleContainer.style.opacity =
+        estado ? "0.55" : "1";
+
+    googleContainer.style.pointerEvents =
+        estado ? "none" : "auto";
+
+}
+
+
+/* ============================================================
+   4. VALIDACIÓN DE CONFIGURACIÓN
+   ============================================================ */
+
+function validarConfiguracion() {
+
+    if (!AUTH_CONFIG.GOOGLE_CLIENT_ID) {
+
+        throw new Error(
+            "No está configurado el cliente de Google."
+        );
+
+    }
+
+    if (
+        !AUTH_CONFIG.BACKEND_URL ||
+        AUTH_CONFIG.BACKEND_URL.includes("PEGAR_AQUI")
+    ) {
+
+        throw new Error(
+            "El backend todavía no tiene configurada su URL de conexión."
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   5. INICIALIZAR GOOGLE
+   ============================================================ */
+
+function inicializarGoogle() {
+
+    if (
+        !window.google ||
+        !google.accounts ||
+        !google.accounts.id
+    ) {
+
+        mostrarMensaje(
+            "No se pudo cargar el servicio de autenticación de Google. Recarga la página.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    try {
+
+        validarConfiguracion();
+
+        google.accounts.id.initialize({
+
+            client_id: AUTH_CONFIG.GOOGLE_CLIENT_ID,
+
+            callback: procesarCredencialGoogle,
+
+            auto_select: false,
+
+            cancel_on_tap_outside: true
+
+        });
+
+
+        google.accounts.id.renderButton(
+
+            googleButton,
+
+            {
+
+                type: "standard",
+
+                theme: "outline",
+
+                size: "large",
+
+                text: "continue_with",
+
+                shape: "rectangular",
+
+                logo_alignment: "left",
+
+                width: 300
+
+            }
+
+        );
+
+        ocultarMensaje();
+
+    } catch (error) {
+
+        mostrarMensaje(
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   6. RECIBIR CREDENCIAL GOOGLE
+   ============================================================ */
+
+async function procesarCredencialGoogle(response) {
+
+    if (!response || !response.credential) {
+
+        mostrarMensaje(
+            "Google no proporcionó una credencial válida.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    establecerCargando(true);
+
+    mostrarMensaje(
+        "Verificando identidad y permisos administrativos...",
+        "info"
+    );
+
+
+    try {
+
+        validarConfiguracion();
+
+
+        /*
+         * El token se envía directamente al backend.
+         *
+         * El backend debe verificar:
+         * - Firma y vigencia del token.
+         * - Audiencia OAuth.
+         * - Correo verificado.
+         * - Cuenta autorizada.
+         * - Rol administrativo.
+         */
+
+
+        const respuesta = await fetch(
+
+            AUTH_CONFIG.BACKEND_URL,
+
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "text/plain;charset=utf-8"
+
+                },
+
+                body: JSON.stringify({
+
+                    accion: AUTH_CONFIG.ACCION,
+
+                    idToken: response.credential
+
+                })
+
+            }
+
+        );
+
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                "El servidor respondió con un error HTTP: " +
+                respuesta.status
+            );
+
+        }
+
+
+        const resultado = await respuesta.json();
+
+
+        if (
+            resultado.correcto !== true &&
+            resultado.ok !== true
+        ) {
+
+            throw new Error(
+                resultado.mensaje ||
+                resultado.error ||
+                "No se pudo autorizar el acceso administrativo."
+            );
+
+        }
+
+
+        /*
+         * Aceptamos los nombres habituales de respuesta
+         * para la credencial de sesión.
+         */
+
+        const datos = resultado.datos || resultado;
+
+        const tokenSesion =
+
+            datos.tokenSesion ||
+
+            datos.sessionToken ||
+
+            datos.sesionToken ||
+
+            datos.token;
+
+
+        if (!tokenSesion) {
+
+            throw new Error(
+                "El servidor no devolvió el identificador de sesión."
+            );
+
+        }
+
+
+        /*
+         * Guardar la sesión.
+         */
+
+        sessionStorage.setItem(
+
+            AUTH_CONFIG.SESSION_KEY,
+
+            tokenSesion
+
+        );
+
+
+        mostrarMensaje(
+            "Acceso autorizado. Abriendo el panel administrativo...",
+            "success"
+        );
+
+
+        /*
+         * Redirigir al panel.
+         */
+
+        window.location.replace(
+            AUTH_CONFIG.REDIRECT_URL
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Error de autenticación:",
+            error
+        );
+
+
+        sessionStorage.removeItem(
+            AUTH_CONFIG.SESSION_KEY
+        );
+
+
+        mostrarMensaje(
+
+            error.message ||
+            "No fue posible completar el inicio de sesión.",
+
+            "error"
+
+        );
+
+        establecerCargando(false);
+
+    }
+
+}
+
+
+/* ============================================================
+   7. INICIO
+   ============================================================ */
+
+window.addEventListener("load", function() {
+
+    const inicio = Date.now();
+
+    const intervalo = setInterval(function() {
+
+        if (
+            window.google &&
+            google.accounts &&
+            google.accounts.id
+        ) {
+
+            clearInterval(intervalo);
+
+            inicializarGoogle();
+
+        } else if (Date.now() - inicio > 15000) {
+
+            clearInterval(intervalo);
+
+            mostrarMensaje(
+                "No se pudo establecer conexión con Google. Comprueba tu conexión e inténtalo nuevamente.",
+                "error"
+            );
+
+        }
+
+    }, 200);
+
+});
+
+
+</script>
 
 </body>
 </html>
