@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <title>Solicitudes | Feria Científica 2027</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        .rq-page{max-width:850px;margin:auto;padding:55px 22px 70px}
+        .rq-heading{margin-bottom:32px}
+        .rq-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
+        .rq-heading h1{font:700 clamp(32px,5vw,46px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
+        .rq-heading p{color:#71808c;line-height:1.8}
+        .rq-form{padding:30px;background:#fff;border:1px solid #e5eaf0;border-radius:13px}
+        .rq-form h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 22px}
+        .rq-field{margin-bottom:18px}
+        .rq-field label{display:block;margin-bottom:7px;color:#344f63;font-size:13px;font-weight:700}
+        .rq-field input,.rq-field select,.rq-field textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #dce3e9;border-radius:7px;font:14px "DM Sans",sans-serif;color:#17364d;background:#fff}
+        .rq-field textarea{min-height:130px;resize:vertical}
+        .rq-field input:focus,.rq-field select:focus,.rq-field textarea:focus{outline:2px solid #b18a48;outline-offset:1px}
+        .rq-submit{padding:14px 22px;border:0;border-radius:7px;background:#17364d;color:white;font:700 13px "DM Sans",sans-serif;cursor:pointer}
+        .rq-submit:hover{background:#254d68}
+        .rq-privacy{margin-top:17px;color:#89949c;font-size:11px;line-height:1.7}
+        .rq-footer{text-align:center;padding:23px;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
+        @media(max-width:600px){.rq-page{padding:38px 16px}.rq-form{padding:21px}}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="index.html">Inicio</a>
+            <a href="inscripcion.html">Inscripciones</a>
+            <a href="consulta.html">Consultar proyecto</a>
+            <a href="solicitudes.html" aria-current="page">Solicitudes</a>
+            <a href="comunicados.html">Comunicados</a>
+        </nav>
+    </div>
+</header>
+
+<main class="rq-page">
+    <section class="rq-heading">
+        <span class="rq-eyebrow">ATENCIÓN A PARTICIPANTES</span>
+        <h1>Centro de solicitudes</h1>
+        <p>Utiliza este espacio para preparar una solicitud relacionada con tu participación en la Feria Científica 2027.</p>
+    </section>
+
+    <form class="rq-form" data-pending-backend>
+        <h2>Datos de la solicitud</h2>
+
+        <div class="rq-field">
+            <label for="requestName">Nombre completo</label>
+            <input id="requestName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
+        </div>
+
+        <div class="rq-field">
+            <label for="requestEmail">Correo electrónico de contacto</label>
+            <input id="requestEmail" name="correo" type="email" maxlength="160" autocomplete="email" required>
+        </div>
+
+        <div class="rq-field">
+            <label for="requestCode">Código del proyecto (si ya lo tienes)</label>
+            <input id="requestCode" name="codigoProyecto" type="text" maxlength="40">
+        </div>
+
+        <div class="rq-field">
+            <label for="requestType">Tipo de solicitud</label>
+            <select id="requestType" name="tipo" required>
+                <option value="">Selecciona una opción</option>
+                <option value="actualizacion">Actualización de información</option>
+                <option value="documentacion">Consulta sobre documentación</option>
+                <option value="inscripcion">Consulta sobre inscripción</option>
+                <option value="participacion">Consulta sobre participación</option>
+                <option value="otra">Otra solicitud</option>
+            </select>
+        </div>
+
+        <div class="rq-field">
+            <label for="requestDescription">Descripción</label>
+            <textarea id="requestDescription" name="descripcion" maxlength="2000" required placeholder="Explica brevemente tu solicitud..."></textarea>
+        </div>
+
+        <button class="rq-submit" type="submit">Enviar solicitud</button>
+
+        <p class="rq-privacy">El formulario todavía no está conectado al servidor. No se enviará ni almacenará ninguna información hasta completar la integración.</p>
+        <p data-form-status role="status" aria-live="polite"></p>
+    </form>
+</main>
+
+<footer class="rq-footer">
+    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
