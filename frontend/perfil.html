@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:950px;margin:40px auto;padding:24px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .avatar{width:75px;height:75px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#475569;margin-bottom:15px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .field{margin-bottom:15px}
+    label{display:block;font-weight:600;margin-bottom:7px}
+    input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+    input:disabled{background:#f1f5f9;color:#64748b}
+    .role{display:inline-block;background:#e0f2fe;color:#075985;padding:6px 12px;border-radius:20px;font-size:13px}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Volver al panel</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="head">
+    <div>
+      <p>CUENTA PERSONAL</p>
+      <h1>Mi perfil</h1>
+      <p>Información de la cuenta dentro de la plataforma.</p>
+    </div>
+    <a class="btn btn-secondary" href="index.html">Inicio</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> los datos de la cuenta todavía no se recuperan de Google ni del servidor.
+  </div>
+
+  <section class="card">
+    <div class="avatar" aria-hidden="true">
+      <span>U</span>
+    </div>
+    <h2>Información del usuario</h2>
+    <p>El nombre y los datos se mostrarán después de iniciar sesión.</p>
+    <span class="role">Rol pendiente de verificar</span>
+  </section>
+
+  <section class="card">
+    <h2>Datos personales</h2>
+    <form data-pending-backend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" placeholder="Nombre del usuario">
+        </div>
+        <div class="field">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" placeholder="Correo de la cuenta" disabled>
+        </div>
+        <div class="field">
+          <label for="rol">Rol en la plataforma</label>
+          <input id="rol" name="rol" placeholder="Se determinará mediante permisos" disabled>
+        </div>
+        <div class="field">
+          <label for="institucion">Institución</label>
+          <input id="institucion" name="institucion" value="Instituto Benigno Jiménez Garay">
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Actualizar perfil</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Seguridad de la cuenta</h2>
+    <p>La autenticación se realizará mediante el sistema de acceso autorizado. La plataforma no solicitará ni almacenará contraseñas de Google.</p>
+    <ul>
+      <li>Inicio de sesión mediante Google OAuth.</li>
+      <li>Sesiones verificadas por el servidor.</li>
+      <li>Control de acceso según el rol asignado.</li>
+      <li>Registro de actividad cuando corresponda.</li>
+    </ul>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
