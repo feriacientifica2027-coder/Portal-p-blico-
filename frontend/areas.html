@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <meta name="description" content="Áreas científicas de participación en la Feria Científica 2027.">
+    <title>Áreas científicas | Feria Científica 2027</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-content { max-width: 1100px; margin: auto; padding: 65px 22px; }
+        .page-heading { max-width: 760px; margin-bottom: 42px; }
+        .page-eyebrow { color: #a17d43; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+        .page-heading h1 { color: #17364d; font: 700 clamp(32px, 5vw, 48px)/1.2 "Playfair Display", serif; margin: 15px 0; }
+        .page-heading p { color: #71808c; font-size: 16px; line-height: 1.8; }
+        .area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .area-card { padding: 27px; background: white; border: 1px solid #e7ebef; border-radius: 13px; }
+        .area-number { color: #a17d43; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+        .area-card h2 { color: #17364d; font: 700 22px "Playfair Display", serif; margin: 12px 0; }
+        .area-card p { color: #71808c; line-height: 1.8; font-size: 14px; }
+        .area-card ul { padding-left: 19px; color: #647583; line-height: 1.9; font-size: 13px; }
+        .area-notice { margin-top: 28px; padding: 20px; background: #f8f5ee; border-left: 4px solid #b18a48; border-radius: 5px; color: #705d3d; line-height: 1.7; }
+        .area-action { margin-top: 30px; }
+        .area-action a { display: inline-block; padding: 13px 20px; border-radius: 7px; background: #17364d; color: white; text-decoration: none; font-weight: 600; font-size: 13px; }
+        .page-footer { padding: 25px 15px; text-align: center; background: white; border-top: 1px solid #e5e9ed; color: #87939c; font-size: 12px; }
+        @media(max-width:700px) { .area-grid { grid-template-columns: 1fr; } }
+        @media(max-width:600px) { .page-content { padding: 42px 17px; } }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <span>IB</span>
+            <span>Feria Científica 2027</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="index.html">Inicio</a>
+            <a href="convocatoria.html">Convocatoria</a>
+            <a href="areas.html" aria-current="page">Áreas científicas</a>
+            <a href="inscripcion.html">Inscripciones</a>
+            <a href="consulta.html">Consultar proyecto</a>
+            <a href="comunicados.html">Comunicados</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page-content">
+
+    <section class="page-heading">
+        <span class="page-eyebrow">INVESTIGACIÓN E INNOVACIÓN</span>
+        <h1>Áreas científicas</h1>
+        <p>
+            Explora los campos del conocimiento que pueden servir como
+            punto de partida para desarrollar una propuesta científica.
+        </p>
+    </section>
+
+    <section class="area-grid">
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 01</span>
+            <h2>Ciencias Naturales</h2>
+            <p>
+                Investigación de los fenómenos naturales y de los seres
+                vivos, su funcionamiento y su relación con el entorno.
+            </p>
+            <ul>
+                <li>Biología y biodiversidad.</li>
+                <li>Ecología y medio ambiente.</li>
+                <li>Física y química.</li>
+            </ul>
+        </article>
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 02</span>
+            <h2>Tecnología e Innovación</h2>
+            <p>
+                Desarrollo de herramientas, prototipos y soluciones
+                tecnológicas para necesidades reales.
+            </p>
+            <ul>
+                <li>Robótica y automatización.</li>
+                <li>Programación y sistemas digitales.</li>
+                <li>Diseño de prototipos.</li>
+            </ul>
+        </article>
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 03</span>
+            <h2>Ciencias de la Salud</h2>
+            <p>
+                Estudios relacionados con el bienestar, la prevención
+                y la comprensión de los factores que influyen en la salud.
+            </p>
+            <ul>
+                <li>Promoción de la salud.</li>
+                <li>Hábitos saludables.</li>
+                <li>Investigación científica en salud.</li>
+            </ul>
+        </article>
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 04</span>
+            <h2>Ciencias Sociales</h2>
+            <p>
+                Investigación de las comunidades, el comportamiento
+                humano y las relaciones sociales.
+            </p>
+            <ul>
+                <li>Educación y aprendizaje.</li>
+                <li>Sociedad y cultura.</li>
+                <li>Estudios de la comunidad.</li>
+            </ul>
+        </article>
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 05</span>
+            <h2>Ingeniería y Diseño</h2>
+            <p>
+                Aplicación de conocimientos científicos para diseñar,
+                construir y mejorar productos y procesos.
+            </p>
+            <ul>
+                <li>Ingeniería aplicada.</li>
+                <li>Diseño y construcción.</li>
+                <li>Soluciones sostenibles.</li>
+            </ul>
+        </article>
+
+        <article class="area-card">
+            <span class="area-number">ÁREA 06</span>
+            <h2>Matemáticas y Ciencias Aplicadas</h2>
+            <p>
+                Uso del razonamiento matemático y el análisis de datos
+                para estudiar y resolver problemas.
+            </p>
+            <ul>
+                <li>Estadística y análisis de datos.</li>
+                <li>Modelación matemática.</li>
+                <li>Aplicaciones científicas.</li>
+            </ul>
+        </article>
+
+    </section>
+
+    <div class="area-notice">
+        <strong>Nota:</strong> Estas áreas constituyen una clasificación
+        inicial de referencia. La clasificación definitiva, las categorías
+        y los criterios de inscripción serán establecidos en las bases
+        oficiales de la Feria Científica 2027.
+    </div>
+
+    <div class="area-action">
+        <a href="inscripcion.html">Registrar un proyecto</a>
+    </div>
+
+</main>
+
+<footer class="page-footer">
+    <p>© 2027 Instituto Benigno Jiménez Garay</p>
+    <p>Feria Científica 2027 · Panamá</p>
+</footer>
+
+<script src="js/main.js" defer></script>
+
+</body>
+</html>
