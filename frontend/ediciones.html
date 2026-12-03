@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ediciones | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .module{max-width:1150px;margin:40px auto;padding:24px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+    .edition{border:1px solid #e2e8f0;border-radius:12px;padding:20px}
+    .edition h3{margin:0 0 8px}
+    .edition p{color:#64748b}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    label{display:block;font-weight:600;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+    textarea{min-height:90px;resize:vertical}
+    .field{margin-bottom:15px}
+    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">Feria Científica 2027</a>
+    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
+  </div>
+</header>
+
+<main class="module">
+  <div class="head">
+    <div>
+      <p>ADMINISTRACIÓN DEL SISTEMA</p>
+      <h1>Ediciones de la feria</h1>
+      <p>Control de las diferentes ediciones de la Feria Científica.</p>
+    </div>
+    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
+  </div>
+
+  <div class="notice">
+    <strong>Conexión pendiente:</strong> esta interfaz no crea ni modifica ediciones todavía.
+  </div>
+
+  <section class="card">
+    <h2>Ediciones registradas</h2>
+    <div class="grid">
+      <article class="edition">
+        <h3>Feria Científica 2027</h3>
+        <p>Edición prevista para el año 2027.</p>
+        <span class="status">Edición de referencia</span>
+      </article>
+      <article class="edition">
+        <h3>Otras ediciones</h3>
+        <p>Las ediciones anteriores y futuras aparecerán aquí al conectar la base de datos.</p>
+        <span class="status">Sin datos cargados</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Registrar una edición</h2>
+    <form data-pending-backend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nombre">Nombre de la edición</label>
+          <input id="nombre" name="nombre" placeholder="Ej. Feria Científica 2028" required>
+        </div>
+        <div class="field">
+          <label for="anio">Año</label>
+          <input id="anio" name="anio" type="number" min="2027" max="2100" placeholder="2028" required>
+        </div>
+        <div class="field">
+          <label for="inicio">Fecha de inicio</label>
+          <input id="inicio" name="inicio" type="date">
+        </div>
+        <div class="field">
+          <label for="fin">Fecha de cierre</label>
+          <input id="fin" name="fin" type="date">
+        </div>
+        <div class="field">
+          <label for="estado">Estado inicial</label>
+          <select id="estado" name="estado">
+            <option value="preparacion">En preparación</option>
+            <option value="activa">Activa</option>
+            <option value="cerrada">Cerrada</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" placeholder="Descripción de la edición"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Registrar edición</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Separación de información</h2>
+    <p>Cada edición deberá tener sus propios proyectos, participantes, expedientes, evaluadores, asignaciones, horarios, calificaciones, resultados e informes.</p>
+    <p>El backend deberá validar la edición activa y evitar que los datos de una edición se mezclen con otra.</p>
+  </section>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
