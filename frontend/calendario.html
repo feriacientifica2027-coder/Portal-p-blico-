@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <title>Calendario | Feria Científica 2027</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        .fc-page{max-width:1100px;margin:auto;padding:55px 22px 70px}
+        .fc-heading{margin-bottom:35px}
+        .fc-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
+        .fc-heading h1{font:700 clamp(32px,5vw,46px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
+        .fc-heading p{color:#71808c;line-height:1.8;max-width:700px}
+        .fc-panel{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:25px;margin-bottom:22px}
+        .fc-panel h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
+        .fc-empty{text-align:center;padding:45px 20px;background:#f8fafb;border:1px dashed #cbd5df;border-radius:10px}
+        .fc-empty strong{display:block;color:#17364d;font-size:17px;margin-bottom:9px}
+        .fc-empty p{color:#71808c;line-height:1.7;margin:0}
+        .fc-note{padding:16px;background:#f8f5ee;border-left:4px solid #b18a48;border-radius:5px;color:#705d3d;line-height:1.7}
+        .fc-link{display:inline-block;margin-top:20px;background:#17364d;color:#fff;text-decoration:none;padding:12px 18px;border-radius:7px;font-size:13px;font-weight:700}
+        .fc-footer{text-align:center;padding:23px;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
+        @media(max-width:600px){.fc-page{padding:38px 16px}.fc-panel{padding:19px}}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <nav class="main-navigation" id="mainNavigation">
+            <a href="index.html">Inicio</a>
+            <a href="convocatoria.html">Convocatoria</a>
+            <a href="areas.html">Áreas científicas</a>
+            <a href="inscripcion.html">Inscripciones</a>
+            <a href="comunicados.html">Comunicados</a>
+            <a href="calendario.html" aria-current="page">Calendario</a>
+        </nav>
+    </div>
+</header>
+
+<main class="fc-page">
+    <section class="fc-heading">
+        <span class="fc-eyebrow">ORGANIZACIÓN INSTITUCIONAL</span>
+        <h1>Calendario de actividades</h1>
+        <p>Consulta las fechas importantes y las actividades programadas para la Feria Científica 2027.</p>
+    </section>
+
+    <section class="fc-panel">
+        <h2>Próximas actividades</h2>
+        <div class="fc-empty">
+            <strong>Aún no hay actividades publicadas</strong>
+            <p>Las fechas oficiales aparecerán aquí cuando la coordinación las registre y publique.</p>
+        </div>
+    </section>
+
+    <section class="fc-panel">
+        <h2>Etapas de la feria</h2>
+        <div class="fc-note">
+            La programación incluirá los periodos de inscripción, revisión de expedientes, preparación, presentación de proyectos y evaluación. Las fechas se anunciarán oficialmente.
+        </div>
+    </section>
+
+    <section class="fc-panel">
+        <h2>Información para participantes</h2>
+        <p>Los participantes deberán consultar periódicamente esta sección y los comunicados institucionales para mantenerse informados sobre posibles cambios de programación.</p>
+        <a class="fc-link" href="comunicados.html">Consultar comunicados</a>
+    </section>
+</main>
+
+<footer class="fc-footer">
+    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
