@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d46">
+    <title>Panel administrativo | Feria Científica 2027</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        .ad-layout{min-height:100vh;background:#f4f6f8}
+        .ad-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 5%;background:#17364d;color:#fff}
+        .ad-brand{font-weight:700;font-size:14px}
+        .ad-brand small{display:block;margin-top:4px;color:#c5d2dc;font-size:11px;font-weight:400}
+        .ad-header a{color:#fff;text-decoration:none;font-size:12px}
+        .ad-main{max-width:1200px;margin:auto;padding:40px 22px 65px}
+        .ad-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
+        .ad-heading p{color:#71808c;line-height:1.7}
+        .ad-warning{padding:15px 18px;margin:25px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
+        .ad-section-title{font:700 22px "Playfair Display",serif;color:#17364d;margin:32px 0 17px}
+        .ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+        .ad-card{display:block;padding:22px;background:white;border:1px solid #e5eaf0;border-radius:11px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+        .ad-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17364d12}
+        .ad-card .ad-icon{font-size:23px}
+        .ad-card h3{margin:12px 0 7px;color:#17364d;font-size:16px}
+        .ad-card p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
+        .ad-card.disabled{opacity:.65;cursor:not-allowed}
+        .ad-status{display:inline-block;margin-top:13px;color:#9a7840;font-size:10px;font-weight:700;letter-spacing:.5px}
+        .ad-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
+        @media(max-width:800px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:520px){.ad-main{padding:30px 15px}.ad-grid{grid-template-columns:1fr}.ad-header{padding:15px}}
+    </style>
+</head>
+<body class="ad-layout">
+<header class="ad-header">
+    <div class="ad-brand">IB · Feria Científica 2027<small>Panel administrativo</small></div>
+    <a href="index.html">← Volver al portal</a>
+</header>
+
+<main class="ad-main">
+    <section class="ad-heading">
+        <h1>Panel de administración</h1>
+        <p>Centro de organización y gestión institucional de la Feria Científica 2027.</p>
+    </section>
+
+    <div class="ad-warning">
+        <strong>Entorno en construcción:</strong> este panel es una estructura de interfaz. La validación de roles, sesiones y permisos del administrador todavía debe implementarse en el backend. No debe considerarse un acceso protegido hasta completar esa integración.
+    </div>
+
+    <h2 class="ad-section-title">Gestión de la feria</h2>
+    <section class="ad-grid">
+        <a class="ad-card" href="solicitudes.html">
+            <span class="ad-icon">📨</span>
+            <h3>Solicitudes</h3>
+            <p>Organización y atención de solicitudes recibidas.</p>
+            <span class="ad-status">INTERFAZ PREPARADA</span>
+        </a>
+
+        <a class="ad-card" href="estadisticas.html">
+            <span class="ad-icon">📊</span>
+            <h3>Estadísticas</h3>
+            <p>Indicadores generales y reportes de participación.</p>
+            <span class="ad-status">INTERFAZ PREPARADA</span>
+        </a>
+
+        <a class="ad-card" href="calendario.html">
+            <span class="ad-icon">📅</span>
+            <h3>Calendario</h3>
+            <p>Fechas, actividades y programación institucional.</p>
+            <span class="ad-status">INTERFAZ PREPARADA</span>
+        </a>
+
+        <a class="ad-card" href="comunicados.html">
+            <span class="ad-icon">📢</span>
+            <h3>Comunicados</h3>
+            <p>Publicación de noticias y avisos oficiales.</p>
+            <span class="ad-status">INTERFAZ PÚBLICA</span>
+        </a>
+
+        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+            <span class="ad-icon">🧪</span>
+            <h3>Proyectos</h3>
+            <p>Revisión, clasificación y administración de expedientes.</p>
+            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        </a>
+
+        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+            <span class="ad-icon">👥</span>
+            <h3>Usuarios y permisos</h3>
+            <p>Administradores, coordinadores y evaluadores autorizados.</p>
+            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        </a>
+
+        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+            <span class="ad-icon">🧑‍⚖️</span>
+            <h3>Asignación de evaluadores</h3>
+            <p>Asignación automática de tres evaluadores por proyecto.</p>
+            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        </a>
+
+        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+            <span class="ad-icon">🕒</span>
+            <h3>Programación de evaluaciones</h3>
+            <p>Organización de horarios compartidos y disponibilidad.</p>
+            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        </a>
+
+        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+            <span class="ad-icon">📄</span>
+            <h3>Informes y documentos</h3>
+            <p>Generación de informes finales y documentos PDF.</p>
+            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        </a>
+    </section>
+</main>
+
+<footer class="ad-footer">© 2027 Instituto Benigno Jiménez Garay</footer>
+</body>
+</html>
