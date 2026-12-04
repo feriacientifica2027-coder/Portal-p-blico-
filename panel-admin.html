@@ -1,122 +1,373 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Panel administrativo | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .ad-layout{min-height:100vh;background:#f4f6f8}
-        .ad-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 5%;background:#17364d;color:#fff}
-        .ad-brand{font-weight:700;font-size:14px}
-        .ad-brand small{display:block;margin-top:4px;color:#c5d2dc;font-size:11px;font-weight:400}
-        .ad-header a{color:#fff;text-decoration:none;font-size:12px}
-        .ad-main{max-width:1200px;margin:auto;padding:40px 22px 65px}
-        .ad-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
-        .ad-heading p{color:#71808c;line-height:1.7}
-        .ad-warning{padding:15px 18px;margin:25px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-        .ad-section-title{font:700 22px "Playfair Display",serif;color:#17364d;margin:32px 0 17px}
-        .ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-        .ad-card{display:block;padding:22px;background:white;border:1px solid #e5eaf0;border-radius:11px;text-decoration:none;transition:transform .2s,box-shadow .2s}
-        .ad-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17364d12}
-        .ad-card .ad-icon{font-size:23px}
-        .ad-card h3{margin:12px 0 7px;color:#17364d;font-size:16px}
-        .ad-card p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
-        .ad-card.disabled{opacity:.65;cursor:not-allowed}
-        .ad-status{display:inline-block;margin-top:13px;color:#9a7840;font-size:10px;font-weight:700;letter-spacing:.5px}
-        .ad-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
-        @media(max-width:800px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:520px){.ad-main{padding:30px 15px}.ad-grid{grid-template-columns:1fr}.ad-header{padding:15px}}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17364d">
+<title>Panel administrativo | Feria Científica 2027</title>
+
+<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;font-family:"DM Sans",sans-serif;color:#263b4b}
+[hidden]{display:none!important}
+.ad-header{background:#17364d;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.ad-brand{font-weight:700}
+.ad-brand small{display:block;color:#c5d2dc;font-size:12px;font-weight:400;margin-top:4px}
+.ad-header-actions{display:flex;gap:16px;align-items:center}
+.ad-header a,.ad-header button{color:white;background:none;border:0;text-decoration:none;font:inherit;font-size:13px;cursor:pointer}
+.ad-main{max-width:1250px;margin:auto;padding:35px 22px 65px}
+.ad-heading h1{font:700 clamp(27px,4vw,39px) "Playfair Display",serif;color:#17364d;margin:0 0 9px}
+.ad-heading p{color:#71808c;line-height:1.7}
+.ad-user{background:white;border:1px solid #e5eaf0;padding:15px 18px;border-radius:10px;margin:22px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ad-user small{display:block;color:#81909a;margin-top:4px}
+.ad-section-title{font:700 23px "Playfair Display",serif;color:#17364d;margin:32px 0 17px}
+.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.ad-card{display:block;padding:22px;background:white;border:1px solid #e5eaf0;border-radius:11px;text-decoration:none;transition:.2s}
+.ad-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #17364d12}
+.ad-icon{font-size:25px}
+.ad-card h3{margin:12px 0 7px;color:#17364d;font-size:16px}
+.ad-card p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
+.ad-status{display:inline-block;margin-top:13px;color:#9a7840;font-size:10px;font-weight:700;letter-spacing:.5px}
+.ad-card:focus-visible{outline:3px solid #bd9855;outline-offset:3px}
+.ad-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
+#securityScreen{min-height:100vh;display:grid;place-items:center;padding:25px;text-align:center}
+.security-box{max-width:460px;background:white;padding:30px;border-radius:14px;box-shadow:0 8px 30px #17364d12}
+.security-box h2{font-family:"Playfair Display",serif;color:#17364d}
+.security-box p{color:#71808c;line-height:1.7}
+.security-box button{background:#17364d;color:white;border:0;border-radius:7px;padding:12px 18px;cursor:pointer}
+.ad-loading{color:#71808c}
+@media(max-width:850px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.ad-main{padding:28px 15px}.ad-grid{grid-template-columns:1fr}.ad-header{padding:15px}.ad-header-actions{gap:9px}}
+</style>
 </head>
-<body class="ad-layout">
+
+<body>
+
+<section id="securityScreen">
+    <div class="security-box">
+        <div style="font-size:30px">🔐</div>
+        <h2 id="securityTitle">Verificando acceso</h2>
+        <p id="securityMessage" class="ad-loading">Comprobando tu sesión y tus permisos administrativos...</p>
+        <button id="returnButton" hidden onclick="location.replace('acceso-admin.html')">
+            Volver al acceso administrativo
+        </button>
+    </div>
+</section>
+
+<div id="adminApplication" hidden>
+
 <header class="ad-header">
-    <div class="ad-brand">IB · Feria Científica 2027<small>Panel administrativo</small></div>
-    <a href="index.html">← Volver al portal</a>
+    <div class="ad-brand">
+        IB · Feria Científica 2027
+        <small>Panel administrativo institucional</small>
+    </div>
+
+    <div class="ad-header-actions">
+        <a href="index.html">Volver al portal</a>
+        <button id="logoutButton" type="button">Cerrar sesión</button>
+    </div>
 </header>
 
 <main class="ad-main">
+
     <section class="ad-heading">
         <h1>Panel de administración</h1>
         <p>Centro de organización y gestión institucional de la Feria Científica 2027.</p>
     </section>
 
-    <div class="ad-warning">
-        <strong>Entorno en construcción:</strong> este panel es una estructura de interfaz. La validación de roles, sesiones y permisos del administrador todavía debe implementarse en el backend. No debe considerarse un acceso protegido hasta completar esa integración.
-    </div>
+    <section class="ad-user">
+        <div>
+            <strong id="adminName">Administrador autorizado</strong>
+            <small id="adminEmail">Verificando identidad...</small>
+        </div>
+        <div>
+            <strong>Rol: ADMINISTRADOR</strong>
+            <small>Acceso institucional verificado</small>
+        </div>
+    </section>
 
-    <h2 class="ad-section-title">Gestión de la feria</h2>
+    <h2 class="ad-section-title">Administración general</h2>
+
     <section class="ad-grid">
+
+        <a class="ad-card" href="ediciones.html">
+            <span class="ad-icon">🏛️</span>
+            <h3>Ediciones de la feria</h3>
+            <p>Crear, configurar, activar y consultar ediciones anteriores.</p>
+            <span class="ad-status">GESTIÓN DE EDICIONES</span>
+        </a>
+
+        <a class="ad-card" href="configuracion.html">
+            <span class="ad-icon">⚙️</span>
+            <h3>Configuración institucional</h3>
+            <p>Parámetros generales, fechas, categorías y reglas de la feria.</p>
+            <span class="ad-status">CONFIGURACIÓN</span>
+        </a>
+
+        <a class="ad-card" href="usuarios.html">
+            <span class="ad-icon">👥</span>
+            <h3>Usuarios y permisos</h3>
+            <p>Administradores, coordinadores y evaluadores autorizados.</p>
+            <span class="ad-status">CONTROL DE USUARIOS</span>
+        </a>
+
+        <a class="ad-card" href="proyectos.html">
+            <span class="ad-icon">🧪</span>
+            <h3>Proyectos</h3>
+            <p>Inscripciones, expedientes, clasificación y estados de proyectos.</p>
+            <span class="ad-status">GESTIÓN DE PROYECTOS</span>
+        </a>
+
+        <a class="ad-card" href="expediente.html">
+            <span class="ad-icon">📁</span>
+            <h3>Expedientes digitales</h3>
+            <p>Información, integrantes y documentación de cada proyecto.</p>
+            <span class="ad-status">EXPEDIENTES</span>
+        </a>
+
+        <a class="ad-card" href="asignaciones.html">
+            <span class="ad-icon">🧑‍⚖️</span>
+            <h3>Asignación de evaluadores</h3>
+            <p>Asignación, reasignación y supervisión de evaluadores.</p>
+            <span class="ad-status">ASIGNACIONES</span>
+        </a>
+
+        <a class="ad-card" href="programacion.html">
+            <span class="ad-icon">🕒</span>
+            <h3>Programación de evaluaciones</h3>
+            <p>Horarios, fechas, ubicaciones y control de conflictos.</p>
+            <span class="ad-status">PROGRAMACIÓN</span>
+        </a>
+
+        <a class="ad-card" href="evaluacion.html">
+            <span class="ad-icon">📝</span>
+            <h3>Evaluaciones</h3>
+            <p>Supervisión de calificaciones, observaciones y estados.</p>
+            <span class="ad-status">SUPERVISIÓN</span>
+        </a>
+
+        <a class="ad-card" href="resultados.html">
+            <span class="ad-icon">🏆</span>
+            <h3>Resultados</h3>
+            <p>Consolidación, revisión y publicación de resultados.</p>
+            <span class="ad-status">RESULTADOS</span>
+        </a>
+
+        <a class="ad-card" href="correcciones.html">
+            <span class="ad-icon">✏️</span>
+            <h3>Correcciones</h3>
+            <p>Observaciones, plazos y seguimiento de correcciones.</p>
+            <span class="ad-status">SEGUIMIENTO</span>
+        </a>
+
         <a class="ad-card" href="solicitudes.html">
             <span class="ad-icon">📨</span>
             <h3>Solicitudes</h3>
-            <p>Organización y atención de solicitudes recibidas.</p>
-            <span class="ad-status">INTERFAZ PREPARADA</span>
-        </a>
-
-        <a class="ad-card" href="estadisticas.html">
-            <span class="ad-icon">📊</span>
-            <h3>Estadísticas</h3>
-            <p>Indicadores generales y reportes de participación.</p>
-            <span class="ad-status">INTERFAZ PREPARADA</span>
-        </a>
-
-        <a class="ad-card" href="calendario.html">
-            <span class="ad-icon">📅</span>
-            <h3>Calendario</h3>
-            <p>Fechas, actividades y programación institucional.</p>
-            <span class="ad-status">INTERFAZ PREPARADA</span>
+            <p>Recepción, revisión y respuesta a solicitudes.</p>
+            <span class="ad-status">ATENCIÓN</span>
         </a>
 
         <a class="ad-card" href="comunicados.html">
             <span class="ad-icon">📢</span>
             <h3>Comunicados</h3>
-            <p>Publicación de noticias y avisos oficiales.</p>
-            <span class="ad-status">INTERFAZ PÚBLICA</span>
+            <p>Publicación y administración de avisos oficiales.</p>
+            <span class="ad-status">COMUNICACIÓN</span>
         </a>
 
-        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
-            <span class="ad-icon">🧪</span>
-            <h3>Proyectos</h3>
-            <p>Revisión, clasificación y administración de expedientes.</p>
-            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        <a class="ad-card" href="calendario.html">
+            <span class="ad-icon">📅</span>
+            <h3>Calendario</h3>
+            <p>Actividades, fechas importantes y programación institucional.</p>
+            <span class="ad-status">CALENDARIO</span>
         </a>
 
-        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
-            <span class="ad-icon">👥</span>
-            <h3>Usuarios y permisos</h3>
-            <p>Administradores, coordinadores y evaluadores autorizados.</p>
-            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+        <a class="ad-card" href="estadisticas.html">
+            <span class="ad-icon">📊</span>
+            <h3>Estadísticas</h3>
+            <p>Indicadores, participación y reportes generales.</p>
+            <span class="ad-status">ANÁLISIS</span>
         </a>
 
-        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
-            <span class="ad-icon">🧑‍⚖️</span>
-            <h3>Asignación de evaluadores</h3>
-            <p>Asignación automática de tres evaluadores por proyecto.</p>
-            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
-        </a>
-
-        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
-            <span class="ad-icon">🕒</span>
-            <h3>Programación de evaluaciones</h3>
-            <p>Organización de horarios compartidos y disponibilidad.</p>
-            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
-        </a>
-
-        <a class="ad-card disabled" href="javascript:void(0)" aria-disabled="true">
+        <a class="ad-card" href="informes.html">
             <span class="ad-icon">📄</span>
             <h3>Informes y documentos</h3>
-            <p>Generación de informes finales y documentos PDF.</p>
-            <span class="ad-status">PENDIENTE DE INTEGRACIÓN</span>
+            <p>Informes administrativos y documentación de la feria.</p>
+            <span class="ad-status">DOCUMENTACIÓN</span>
         </a>
+
+        <a class="ad-card" href="revisiones.html">
+            <span class="ad-icon">🔎</span>
+            <h3>Revisiones</h3>
+            <p>Control y revisión de expedientes y procesos.</p>
+            <span class="ad-status">CONTROL DE CALIDAD</span>
+        </a>
+
+        <a class="ad-card" href="perfil.html">
+            <span class="ad-icon">👤</span>
+            <h3>Perfil administrativo</h3>
+            <p>Consulta de la identidad y datos de la sesión activa.</p>
+            <span class="ad-status">CUENTA</span>
+        </a>
+
     </section>
+
+    <h2 class="ad-section-title">Seguridad y control</h2>
+
+    <section class="ad-grid">
+
+        <a class="ad-card" href="acceso-admin.html">
+            <span class="ad-icon">🔐</span>
+            <h3>Acceso administrativo</h3>
+            <p>Volver a la pantalla de autenticación.</p>
+            <span class="ad-status">AUTENTICACIÓN</span>
+        </a>
+
+    </section>
+
 </main>
 
-<footer class="ad-footer">© 2027 Instituto Benigno Jiménez Garay</footer>
+<footer class="ad-footer">
+    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const BACKEND_URL =
+"https://script.google.com/macros/s/AKfycbyviz6LFtxv_0xqItDWx-5St5XUtXtzVDyJwP21_-HT3o497j7D0TIWJWUxbdcUh49FPQ/exec";
+
+const SESSION_KEY = "FERIA_ADMIN_SESSION";
+const USER_KEY = "FERIA_ADMIN_USER";
+
+const securityTitle = document.getElementById("securityTitle");
+const securityMessage = document.getElementById("securityMessage");
+const returnButton = document.getElementById("returnButton");
+const adminApplication = document.getElementById("adminApplication");
+
+function mostrarErrorSeguridad(mensaje) {
+    securityTitle.textContent = "Acceso no autorizado";
+    securityMessage.textContent = mensaje;
+    returnButton.hidden = false;
+}
+
+async function llamarBackend(datos) {
+    const respuesta = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(datos)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("Error HTTP del servidor: " + respuesta.status);
+    }
+
+    return await respuesta.json();
+}
+
+async function verificarAccesoAdministrativo() {
+    const token = sessionStorage.getItem(SESSION_KEY);
+
+    if (!token) {
+        mostrarErrorSeguridad("No existe una sesión administrativa. Debes iniciar sesión.");
+        return;
+    }
+
+    try {
+        const resultado = await llamarBackend({
+            accion: "verificarSesion",
+            tokenSesion: token
+        });
+
+        if (resultado.correcto !== true) {
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(USER_KEY);
+
+            mostrarErrorSeguridad(
+                resultado.mensaje || "La sesión no es válida o ha expirado."
+            );
+            return;
+        }
+
+        if (!resultado.usuario ||
+            resultado.usuario.rol !== "ADMINISTRADOR") {
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(USER_KEY);
+
+            mostrarErrorSeguridad("Tu cuenta no tiene permisos administrativos.");
+            return;
+        }
+
+        document.getElementById("adminEmail").textContent =
+            resultado.usuario.correo || "";
+
+        const usuarioGuardado = sessionStorage.getItem(USER_KEY);
+
+        if (usuarioGuardado) {
+            try {
+                const usuario = JSON.parse(usuarioGuardado);
+                document.getElementById("adminName").textContent =
+                    usuario.nombre || "Administrador autorizado";
+            } catch (error) {
+                document.getElementById("adminName").textContent =
+                    "Administrador autorizado";
+            }
+        }
+
+        document.getElementById("securityScreen").hidden = true;
+        adminApplication.hidden = false;
+
+    } catch (error) {
+        console.error("Error verificando sesión:", error);
+
+        mostrarErrorSeguridad(
+            "No fue posible verificar tu sesión con el servidor. Comprueba tu conexión e inténtalo nuevamente."
+        );
+    }
+}
+
+async function cerrarSesionAdministrativa() {
+    const token = sessionStorage.getItem(SESSION_KEY);
+
+    document.getElementById("logoutButton").disabled = true;
+
+    try {
+        if (token) {
+            const resultado = await llamarBackend({
+                accion: "cerrarSesion",
+                tokenSesion: token
+            });
+
+            if (resultado.correcto !== true) {
+                throw new Error(resultado.mensaje || "No se pudo cerrar la sesión.");
+            }
+        }
+
+        sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(USER_KEY);
+
+        location.replace("acceso-admin.html");
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("logoutButton").disabled = false;
+        alert("No se pudo confirmar el cierre de sesión con el servidor. Inténtalo nuevamente.");
+    }
+}
+
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    cerrarSesionAdministrativa
+);
+
+verificarAccesoAdministrativo();
+</script>
+
 </body>
 </html>
