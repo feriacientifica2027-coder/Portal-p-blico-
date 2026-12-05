@@ -20,8 +20,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/auth.css">
 
-    <script src="https://accounts.google.com/gsi/client"
-            async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body class="auth-page">
@@ -125,13 +124,15 @@
     </footer>
 
 <script>
+"use strict";
 
 /***************************************************************
  * FERIA CIENTÍFICA 2027
  * ACCESO ADMINISTRATIVO
+ * VERSIÓN 2.0
  *
- * Google Identity Services
- * Backend Google Apps Script
+ * GOOGLE IDENTITY SERVICES
+ * GOOGLE APPS SCRIPT 4.0.0
  ***************************************************************/
 
 
@@ -139,21 +140,23 @@
    1. CONFIGURACIÓN
 ============================================================ */
 
-const AUTH_CONFIG = {
+const AUTH_CONFIG = Object.freeze({
 
     GOOGLE_CLIENT_ID:
         "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com",
 
     BACKEND_URL:
-        "https://script.google.com/macros/s/AKfycbzlTOy8H-MDHi6hSndhkCG7foHilNnfaSthBwT2W8xFgsLllVqxZFs4V-ZN7Oq7RNeR/exec",
+        "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec",
 
     ACCION: "iniciarSesionGoogle",
 
     SESSION_KEY: "FERIA_ADMIN_SESSION",
 
+    USER_KEY: "FERIA_ADMIN_USER",
+
     REDIRECT_URL: "panel-admin.html"
 
-};
+});
 
 
 /* ============================================================
@@ -161,11 +164,8 @@ const AUTH_CONFIG = {
 ============================================================ */
 
 const googleButton = document.getElementById("googleButton");
-
+const googleContainer = document.getElementById("googleButtonContainer");
 const authMessage = document.getElementById("authMessage");
-
-const googleContainer =
-    document.getElementById("googleButtonContainer");
 
 
 /* ============================================================
@@ -193,8 +193,7 @@ function ocultarMensaje() {
 
 function establecerCargando(estado) {
 
-    googleContainer.style.opacity =
-        estado ? "0.55" : "1";
+    googleContainer.style.opacity = estado ? "0.55" : "1";
 
     googleContainer.style.pointerEvents =
         estado ? "none" : "auto";
@@ -203,24 +202,17 @@ function establecerCargando(estado) {
 
 
 /* ============================================================
-   4. VALIDACIÓN DE CONFIGURACIÓN
+   4. VALIDAR CONFIGURACIÓN
 ============================================================ */
 
 function validarConfiguracion() {
 
     if (!AUTH_CONFIG.GOOGLE_CLIENT_ID) {
-        throw new Error(
-            "No está configurado el cliente de Google."
-        );
+        throw new Error("Falta configurar Google OAuth.");
     }
 
-    if (
-        !AUTH_CONFIG.BACKEND_URL ||
-        AUTH_CONFIG.BACKEND_URL.includes("PEGAR_AQUI")
-    ) {
-        throw new Error(
-            "El backend todavía no tiene configurada su URL."
-        );
+    if (!AUTH_CONFIG.BACKEND_URL) {
+        throw new Error("Falta configurar la URL del backend.");
     }
 
 }
@@ -239,7 +231,7 @@ function inicializarGoogle() {
     ) {
 
         mostrarMensaje(
-            "No se pudo cargar el servicio de autenticación de Google. Recarga la página.",
+            "No se pudo cargar el servicio de Google. Recarga la página.",
             "error"
         );
 
@@ -263,9 +255,7 @@ function inicializarGoogle() {
         });
 
         google.accounts.id.renderButton(
-
             googleButton,
-
             {
                 type: "standard",
                 theme: "outline",
@@ -275,7 +265,6 @@ function inicializarGoogle() {
                 logo_alignment: "left",
                 width: 300
             }
-
         );
 
         ocultarMensaje();
@@ -290,7 +279,7 @@ function inicializarGoogle() {
 
 
 /* ============================================================
-   6. RECIBIR CREDENCIAL GOOGLE
+   6. PROCESAR IDENTIDAD DE GOOGLE
 ============================================================ */
 
 async function procesarCredencialGoogle(response) {
@@ -338,7 +327,7 @@ async function procesarCredencialGoogle(response) {
         if (!respuesta.ok) {
 
             throw new Error(
-                "El servidor respondió con un error HTTP: " +
+                "Error de comunicación con el servidor. HTTP " +
                 respuesta.status
             );
 
@@ -346,51 +335,34 @@ async function procesarCredencialGoogle(response) {
 
         const resultado = await respuesta.json();
 
-        console.log(
-            "Respuesta del backend:",
-            resultado
-        );
-
-        if (
-            resultado.correcto !== true &&
-            resultado.ok !== true
-        ) {
+        if (!resultado || resultado.correcto !== true) {
 
             throw new Error(
-                resultado.mensaje ||
-                resultado.error ||
-                "No se pudo autorizar el acceso administrativo."
+                resultado?.mensaje ||
+                "La cuenta no está autorizada para administrar la plataforma."
             );
 
         }
 
 
         /* ====================================================
-           7. EXTRAER CORRECTAMENTE EL TOKEN DE SESIÓN
+           7. LEER RESPUESTA REAL DEL BACKEND 4.0.0
 
-           El backend devuelve:
+           Estructura:
 
-           resultado.sesion.tokenSesion
-
-           También se contemplan otras estructuras por
-           compatibilidad.
+           resultado.correcto
+           resultado.mensaje
+           resultado.datos.sesion.tokenSesion
+           resultado.datos.usuario
         ==================================================== */
 
-        const tokenSesion =
+        const datos = resultado.datos || {};
 
-            resultado.sesion?.tokenSesion ||
+        const sesion = datos.sesion || {};
 
-            resultado.datos?.sesion?.tokenSesion ||
+        const usuario = datos.usuario || {};
 
-            resultado.datos?.tokenSesion ||
-
-            resultado.tokenSesion ||
-
-            resultado.sessionToken ||
-
-            resultado.sesionToken ||
-
-            resultado.token;
+        const tokenSesion = sesion.tokenSesion;
 
 
         if (
@@ -398,20 +370,41 @@ async function procesarCredencialGoogle(response) {
             typeof tokenSesion !== "string"
         ) {
 
-            console.error(
-                "Respuesta recibida sin token de sesión:",
-                resultado
-            );
-
             throw new Error(
-                "La autenticación fue aceptada, pero el servidor no devolvió un token de sesión válido."
+                "El servidor no devolvió un token de sesión válido."
             );
 
         }
 
 
         /* ====================================================
-           8. GUARDAR SESIÓN
+           8. VALIDAR INFORMACIÓN DEL USUARIO
+        ==================================================== */
+
+        if (!usuario.correo || !usuario.rol) {
+
+            throw new Error(
+                "La respuesta del servidor no contiene el perfil administrativo."
+            );
+
+        }
+
+        const rolesPermitidos = [
+            "ADMINISTRADOR",
+            "ADMINISTRADOR_UNIVERSAL"
+        ];
+
+        if (!rolesPermitidos.includes(usuario.rol)) {
+
+            throw new Error(
+                "Tu cuenta no tiene permisos administrativos."
+            );
+
+        }
+
+
+        /* ====================================================
+           9. GUARDAR SESIÓN
         ==================================================== */
 
         sessionStorage.setItem(
@@ -419,17 +412,8 @@ async function procesarCredencialGoogle(response) {
             tokenSesion
         );
 
-
-        /* ====================================================
-           9. GUARDAR INFORMACIÓN DEL USUARIO
-        ==================================================== */
-
-        const usuario = resultado.sesion?.usuario ||
-                        resultado.usuario ||
-                        {};
-
         sessionStorage.setItem(
-            "FERIA_ADMIN_USER",
+            AUTH_CONFIG.USER_KEY,
             JSON.stringify(usuario)
         );
 
@@ -447,20 +431,16 @@ async function procesarCredencialGoogle(response) {
             AUTH_CONFIG.REDIRECT_URL
         );
 
-
     } catch (error) {
 
-        console.error(
-            "Error de autenticación:",
-            error
-        );
+        console.error("Error de autenticación:", error);
 
         sessionStorage.removeItem(
             AUTH_CONFIG.SESSION_KEY
         );
 
         sessionStorage.removeItem(
-            "FERIA_ADMIN_USER"
+            AUTH_CONFIG.USER_KEY
         );
 
         mostrarMensaje(
@@ -477,10 +457,76 @@ async function procesarCredencialGoogle(response) {
 
 
 /* ============================================================
-   11. INICIO
+   11. COMPROBAR SESIÓN ANTERIOR
 ============================================================ */
 
-window.addEventListener("load", function() {
+async function comprobarSesionAnterior() {
+
+    const token = sessionStorage.getItem(
+        AUTH_CONFIG.SESSION_KEY
+    );
+
+    if (!token) return false;
+
+    try {
+
+        const respuesta = await fetch(
+            AUTH_CONFIG.BACKEND_URL,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+
+                body: JSON.stringify({
+                    accion: "verificarSesion",
+                    tokenSesion: token
+                })
+            }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo comprobar la sesión.");
+        }
+
+        const resultado = await respuesta.json();
+
+        if (resultado.correcto === true) {
+
+            window.location.replace(
+                AUTH_CONFIG.REDIRECT_URL
+            );
+
+            return true;
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "La sesión anterior no pudo validarse:",
+            error
+        );
+
+    }
+
+    sessionStorage.removeItem(AUTH_CONFIG.SESSION_KEY);
+    sessionStorage.removeItem(AUTH_CONFIG.USER_KEY);
+
+    return false;
+
+}
+
+
+/* ============================================================
+   12. INICIO
+============================================================ */
+
+window.addEventListener("load", async function() {
+
+    const sesionValida = await comprobarSesionAnterior();
+
+    if (sesionValida) return;
 
     const inicio = Date.now();
 
@@ -510,6 +556,7 @@ window.addEventListener("load", function() {
     }, 200);
 
 });
+
 
 </script>
 
