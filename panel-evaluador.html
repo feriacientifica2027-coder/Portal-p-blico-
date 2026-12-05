@@ -2,85 +2,524 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Panel del evaluador | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .ev-layout{min-height:100vh;background:#f4f6f8}
-        .ev-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 5%;background:#17364d;color:white}
-        .ev-brand{font-size:14px;font-weight:700}
-        .ev-brand small{display:block;margin-top:4px;color:#c5d2dc;font-size:11px;font-weight:400}
-        .ev-header a{color:white;text-decoration:none;font-size:12px}
-        .ev-main{max-width:1100px;margin:auto;padding:40px 22px 65px}
-        .ev-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
-        .ev-heading p{color:#71808c;line-height:1.7}
-        .ev-warning{padding:15px 18px;margin:25px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-        .ev-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0}
-        .ev-stat{padding:20px;background:white;border:1px solid #e5eaf0;border-radius:10px}
-        .ev-stat span{color:#82909a;font-size:12px}
-        .ev-stat strong{display:block;color:#17364d;font-size:25px;margin-top:9px}
-        .ev-panel{padding:25px;background:white;border:1px solid #e5eaf0;border-radius:12px}
-        .ev-panel h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 18px}
-        .ev-empty{padding:38px 20px;text-align:center;background:#f8fafb;border:1px dashed #cbd5df;border-radius:9px}
-        .ev-empty strong{display:block;color:#17364d;margin-bottom:8px}
-        .ev-empty p{margin:0;color:#71808c;font-size:13px;line-height:1.7}
-        .ev-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
-        @media(max-width:650px){.ev-summary{grid-template-columns:1fr}.ev-main{padding:30px 15px}.ev-panel{padding:18px}}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17364d">
+<title>Panel del evaluador | Feria Científica 2027</title>
+<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;font-family:"DM Sans",sans-serif;color:#263b4b}
+[hidden]{display:none!important}
+.ev-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 5%;background:#17364d;color:white}
+.ev-brand{font-weight:700;font-size:14px}
+.ev-brand small{display:block;margin-top:4px;color:#c5d2dc;font-size:11px;font-weight:400}
+.ev-header a,.ev-header button{color:white;background:none;border:0;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}
+.ev-main{max-width:1100px;margin:auto;padding:40px 22px 65px}
+.ev-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
+.ev-heading p{color:#71808c;line-height:1.7}
+.ev-user{background:white;border:1px solid #e5eaf0;border-radius:10px;padding:16px 19px;margin:22px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ev-user small{display:block;color:#82909a;margin-top:5px}
+.ev-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0}
+.ev-stat{padding:20px;background:white;border:1px solid #e5eaf0;border-radius:10px}
+.ev-stat span{color:#82909a;font-size:12px}
+.ev-stat strong{display:block;color:#17364d;font-size:27px;margin-top:9px}
+.ev-panel{padding:25px;background:white;border:1px solid #e5eaf0;border-radius:12px;margin-top:20px}
+.ev-panel h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 18px}
+.ev-message{padding:15px 17px;border-radius:8px;background:#eef4f8;color:#38566b;font-size:13px;line-height:1.7;margin:18px 0}
+.ev-message.error{background:#fff0ef;color:#923c35}
+.ev-message.success{background:#edf7ef;color:#316642}
+.ev-list{display:grid;gap:13px}
+.ev-project{border:1px solid #e5eaf0;border-radius:9px;padding:18px;background:#fff}
+.ev-project h3{margin:0 0 10px;color:#17364d;font-size:16px}
+.ev-project p{margin:6px 0;color:#71808c;font-size:13px;line-height:1.6}
+.ev-project strong{color:#344f63}
+.ev-empty{padding:35px 20px;text-align:center;background:#f8fafb;border:1px dashed #cbd5df;border-radius:9px;color:#71808c;font-size:13px;line-height:1.7}
+.ev-button{border:0;border-radius:7px;padding:11px 16px;background:#17364d;color:white;font:600 12px "DM Sans",sans-serif;cursor:pointer}
+.ev-button:disabled{opacity:.6;cursor:wait}
+.ev-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
+.ev-loading{color:#71808c}
+@media(max-width:650px){.ev-summary{grid-template-columns:1fr}.ev-main{padding:30px 15px}.ev-panel{padding:18px}.ev-header{padding:15px}}
+</style>
 </head>
-<body class="ev-layout">
+
+<body>
+
+<section id="securityScreen" style="min-height:100vh;display:grid;place-items:center;padding:25px;text-align:center">
+    <div style="max-width:450px;background:white;padding:30px;border-radius:13px">
+        <h2 id="securityTitle">Verificando acceso</h2>
+        <p id="securityMessage" class="ev-loading">Comprobando tu sesión...</p>
+        <a id="securityReturn" href="acceso-evaluador.html" hidden>Volver al acceso</a>
+    </div>
+</section>
+
+<div id="evaluatorApplication" hidden>
+
 <header class="ev-header">
-    <div class="ev-brand">IB · Feria Científica 2027<small>Espacio del evaluador</small></div>
-    <a href="index.html">← Volver al portal</a>
+    <div class="ev-brand">
+        IB · Feria Científica 2027
+        <small>Espacio del evaluador</small>
+    </div>
+    <div style="display:flex;gap:15px;align-items:center">
+        <a href="index.html">Volver al portal</a>
+        <button id="logoutButton" type="button">Cerrar sesión</button>
+    </div>
 </header>
 
 <main class="ev-main">
+
     <section class="ev-heading">
         <h1>Panel del evaluador</h1>
-        <p>Consulta tu programación y los proyectos que te hayan sido asignados.</p>
+        <p>Consulta tus proyectos asignados y la información de las evaluaciones.</p>
     </section>
 
-    <div class="ev-warning">
-        <strong>Entorno en construcción:</strong> los datos personales, proyectos asignados y calificaciones deberán cargarse desde el servidor después de verificar la identidad y los permisos del evaluador.
+    <section class="ev-user">
+        <div>
+            <strong id="evaluatorName">Evaluador</strong>
+            <small id="evaluatorEmail"></small>
+        </div>
+        <div>
+            <strong id="evaluatorRole">EVALUADOR</strong>
+            <small>Sesión verificada por el servidor</small>
+        </div>
+    </section>
+
+    <div id="statusMessage" class="ev-message" role="status" aria-live="polite">
+        Cargando asignaciones...
     </div>
 
-    <section class="ev-summary" aria-label="Resumen de evaluaciones">
+    <section class="ev-summary">
         <article class="ev-stat">
             <span>Proyectos asignados</span>
-            <strong>—</strong>
+            <strong id="totalAssigned">—</strong>
         </article>
         <article class="ev-stat">
             <span>Evaluaciones completadas</span>
-            <strong>—</strong>
+            <strong id="totalCompleted">—</strong>
         </article>
         <article class="ev-stat">
             <span>Evaluaciones pendientes</span>
-            <strong>—</strong>
+            <strong id="totalPending">—</strong>
         </article>
     </section>
 
     <section class="ev-panel">
         <h2>Mis proyectos asignados</h2>
-        <div class="ev-empty">
-            <strong>No hay proyectos cargados</strong>
-            <p>Cuando el servidor confirme tu identidad y las asignaciones correspondientes, aquí aparecerán únicamente los expedientes autorizados para tu cuenta.</p>
+        <div id="projectsList" class="ev-list">
+            <div class="ev-empty">Consultando proyectos autorizados...</div>
         </div>
     </section>
 
-    <section class="ev-panel" style="margin-top:20px">
+    <section class="ev-panel">
         <h2>Mi programación</h2>
-        <div class="ev-empty">
-            <strong>Horario pendiente</strong>
-            <p>La programación de las evaluaciones aparecerá después de que la coordinación genere los horarios y confirme las asignaciones.</p>
+        <div id="scheduleList" class="ev-list">
+            <div class="ev-empty">La programación se mostrará cuando existan registros disponibles.</div>
         </div>
     </section>
+
+    <div style="margin-top:20px;text-align:right">
+        <button class="ev-button" id="refreshButton" type="button">Actualizar información</button>
+    </div>
+
 </main>
 
-<footer class="ev-footer">© 2027 Instituto Benigno Jiménez Garay</footer>
+<footer class="ev-footer">
+    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const BACKEND_URL =
+"https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
+
+function leerSesion() {
+    const posibles = [
+        "FERIA_EVALUADOR_SESSION",
+        "FERIA_ADMIN_SESSION"
+    ];
+
+    for (const clave of posibles) {
+        const valor = sessionStorage.getItem(clave);
+        if (!valor) continue;
+
+        try {
+            const objeto = JSON.parse(valor);
+            const token = typeof objeto === "string"
+                ? objeto
+                : objeto.tokenSesion || objeto.token || "";
+
+            if (token) return token;
+        } catch {
+            if (valor) return valor;
+        }
+    }
+
+    return "";
+}
+
+function leerUsuario() {
+    const posibles = [
+        "FERIA_EVALUADOR_USER",
+        "FERIA_ADMIN_USER"
+    ];
+
+    for (const clave of posibles) {
+        try {
+            const usuario = JSON.parse(sessionStorage.getItem(clave) || "{}");
+            if (usuario && Object.keys(usuario).length) return usuario;
+        } catch {}
+    }
+
+    return {};
+}
+
+async function api(datos) {
+    const respuesta = await fetch(BACKEND_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(datos)
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("Error de conexión: " + respuesta.status);
+    }
+
+    return await respuesta.json();
+}
+
+function mostrarSeguridadError(mensaje) {
+    document.getElementById("securityTitle").textContent = "Acceso no disponible";
+    document.getElementById("securityMessage").textContent = mensaje;
+    document.getElementById("securityReturn").hidden = false;
+}
+
+function texto(valor, alternativo = "No disponible") {
+    if (valor === null || valor === undefined || valor === "") {
+        return alternativo;
+    }
+    return String(valor);
+}
+
+function primerValor(objeto, claves, alternativo = "") {
+    for (const clave of claves) {
+        if (objeto && objeto[clave] !== undefined &&
+            objeto[clave] !== null && objeto[clave] !== "") {
+            return objeto[clave];
+        }
+    }
+    return alternativo;
+}
+
+function normalizarAsignaciones(datos) {
+    if (Array.isArray(datos)) return datos;
+
+    if (!datos || typeof datos !== "object") return [];
+
+    const posibles = [
+        datos.asignaciones,
+        datos.proyectos,
+        datos.registros,
+        datos.lista,
+        datos.resultados
+    ];
+
+    for (const valor of posibles) {
+        if (Array.isArray(valor)) return valor;
+    }
+
+    return [];
+}
+
+function esCompletada(asignacion) {
+    const estado = String(
+        primerValor(asignacion, [
+            "estadoEvaluacion",
+            "estado",
+            "estado_evaluacion",
+            "estatus"
+        ], "")
+    ).toUpperCase();
+
+    return [
+        "COMPLETADA",
+        "COMPLETADO",
+        "FINALIZADA",
+        "FINALIZADO",
+        "APROBADA",
+        "REGISTRADA"
+    ].includes(estado);
+}
+
+function crearTexto(etiqueta, valor) {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = etiqueta + ": ";
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(texto(valor)));
+    return p;
+}
+
+function renderizarProyectos(asignaciones) {
+    const contenedor = document.getElementById("projectsList");
+    contenedor.replaceChildren();
+
+    if (!asignaciones.length) {
+        const vacio = document.createElement("div");
+        vacio.className = "ev-empty";
+        vacio.textContent =
+            "No tienes proyectos asignados actualmente. Cuando la coordinación registre asignaciones, aparecerán aquí.";
+        contenedor.appendChild(vacio);
+        return;
+    }
+
+    asignaciones.forEach(asignacion => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "ev-project";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = texto(primerValor(asignacion, [
+            "titulo",
+            "tituloProyecto",
+            "nombreProyecto",
+            "projectTitle",
+            "proyecto"
+        ]), "Proyecto asignado");
+
+        tarjeta.appendChild(titulo);
+
+        tarjeta.appendChild(crearTexto("Código", primerValor(asignacion, [
+            "codigo",
+            "codigoProyecto",
+            "projectCode"
+        ])));
+
+        tarjeta.appendChild(crearTexto("Área científica", primerValor(asignacion, [
+            "area",
+            "areaCientifica",
+            "scientificArea"
+        ])));
+
+        tarjeta.appendChild(crearTexto("Estado", primerValor(asignacion, [
+            "estadoEvaluacion",
+            "estado",
+            "estatus"
+        ])));
+
+        tarjeta.appendChild(crearTexto("Fecha", primerValor(asignacion, [
+            "fecha",
+            "fechaEvaluacion",
+            "fechaProgramada"
+        ])));
+
+        tarjeta.appendChild(crearTexto("Horario", primerValor(asignacion, [
+            "hora",
+            "horario",
+            "horaInicio"
+        ])));
+
+        contenedor.appendChild(tarjeta);
+    });
+}
+
+function renderizarProgramacion(asignaciones) {
+    const contenedor = document.getElementById("scheduleList");
+    contenedor.replaceChildren();
+
+    const programadas = asignaciones.filter(item =>
+        primerValor(item, [
+            "fecha",
+            "fechaEvaluacion",
+            "fechaProgramada",
+            "hora",
+            "horario",
+            "horaInicio"
+        ], "")
+    );
+
+    if (!programadas.length) {
+        const vacio = document.createElement("div");
+        vacio.className = "ev-empty";
+        vacio.textContent =
+            "No hay horarios registrados para tus asignaciones.";
+        contenedor.appendChild(vacio);
+        return;
+    }
+
+    programadas.forEach(item => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "ev-project";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = texto(primerValor(item, [
+            "titulo",
+            "tituloProyecto",
+            "nombreProyecto",
+            "projectTitle"
+        ]), "Sesión de evaluación");
+
+        tarjeta.appendChild(titulo);
+        tarjeta.appendChild(crearTexto("Fecha", primerValor(item, [
+            "fecha",
+            "fechaEvaluacion",
+            "fechaProgramada"
+        ])));
+        tarjeta.appendChild(crearTexto("Hora", primerValor(item, [
+            "hora",
+            "horario",
+            "horaInicio"
+        ])));
+        tarjeta.appendChild(crearTexto("Lugar", primerValor(item, [
+            "lugar",
+            "ubicacion",
+            "salon",
+            "espacio"
+        ])));
+
+        contenedor.appendChild(tarjeta);
+    });
+}
+
+async function cargarAsignaciones() {
+    const token = leerSesion();
+
+    if (!token) {
+        mostrarSeguridadError("No se encontró una sesión activa. Inicia sesión nuevamente.");
+        return;
+    }
+
+    const mensaje = document.getElementById("statusMessage");
+    const boton = document.getElementById("refreshButton");
+
+    mensaje.className = "ev-message";
+    mensaje.textContent = "Consultando tus asignaciones...";
+    boton.disabled = true;
+
+    try {
+        const resultado = await api({
+            accion: "evaluadorListarAsignaciones",
+            tokenSesion: token
+        });
+
+        if (resultado.correcto !== true) {
+            throw new Error(resultado.mensaje || "No se pudieron consultar las asignaciones.");
+        }
+
+        const asignaciones = normalizarAsignaciones(resultado.datos);
+
+        const completadas = asignaciones.filter(esCompletada).length;
+        const pendientes = asignaciones.length - completadas;
+
+        document.getElementById("totalAssigned").textContent = asignaciones.length;
+        document.getElementById("totalCompleted").textContent = completadas;
+        document.getElementById("totalPending").textContent = pendientes;
+
+        renderizarProyectos(asignaciones);
+        renderizarProgramacion(asignaciones);
+
+        mensaje.className = "ev-message success";
+        mensaje.textContent = "Información actualizada correctamente desde el servidor.";
+
+    } catch (error) {
+        console.error(error);
+        mensaje.className = "ev-message error";
+        mensaje.textContent = error.message || "No fue posible cargar las asignaciones.";
+    } finally {
+        boton.disabled = false;
+    }
+}
+
+async function iniciarPanel() {
+    const token = leerSesion();
+
+    if (!token) {
+        mostrarSeguridadError("No existe una sesión activa. Inicia sesión como evaluador.");
+        return;
+    }
+
+    try {
+        const resultado = await api({
+            accion: "verificarSesion",
+            tokenSesion: token
+        });
+
+        if (resultado.correcto !== true) {
+            throw new Error(resultado.mensaje || "La sesión ha expirado.");
+        }
+
+        const datos = resultado.datos || {};
+        const usuarioServidor = datos.usuario || resultado.usuario || {};
+        const usuarioGuardado = leerUsuario();
+        const usuario = Object.keys(usuarioServidor).length
+            ? usuarioServidor
+            : usuarioGuardado;
+
+        const rol = String(usuario.rol || "").toUpperCase();
+
+        if (!["EVALUADOR", "EVALUADOR_UNIVERSAL"].includes(rol)) {
+            throw new Error("Tu cuenta no tiene permisos de evaluador.");
+        }
+
+        document.getElementById("evaluatorName").textContent =
+            usuario.nombre || usuario.nombreCompleto || "Evaluador";
+
+        document.getElementById("evaluatorEmail").textContent =
+            usuario.correo || usuario.email || "";
+
+        document.getElementById("evaluatorRole").textContent =
+            rol.replaceAll("_", " ");
+
+        document.getElementById("securityScreen").hidden = true;
+        document.getElementById("evaluatorApplication").hidden = false;
+
+        await cargarAsignaciones();
+
+    } catch (error) {
+        console.error(error);
+        mostrarSeguridadError(error.message || "No se pudo verificar la sesión.");
+    }
+}
+
+async function cerrarSesion() {
+    const token = leerSesion();
+
+    try {
+        if (token) {
+            const resultado = await api({
+                accion: "cerrarSesion",
+                tokenSesion: token
+            });
+
+            if (resultado.correcto !== true) {
+                throw new Error(resultado.mensaje || "No se pudo cerrar la sesión.");
+            }
+        }
+
+        [
+            "FERIA_EVALUADOR_SESSION",
+            "FERIA_EVALUADOR_USER",
+            "FERIA_ADMIN_SESSION",
+            "FERIA_ADMIN_USER"
+        ].forEach(clave => sessionStorage.removeItem(clave));
+
+        location.replace("acceso-evaluador.html");
+
+    } catch (error) {
+        alert(error.message || "No fue posible cerrar la sesión.");
+    }
+}
+
+document.getElementById("refreshButton").addEventListener("click", cargarAsignaciones);
+document.getElementById("logoutButton").addEventListener("click", cerrarSesion);
+
+iniciarPanel();
+</script>
+
 </body>
 </html>
