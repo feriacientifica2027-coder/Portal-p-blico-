@@ -2,539 +2,404 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<meta name="description" content="Entrega de documentos corregidos de la Feria Científica 2027.">
-<title>Correcciones | Feria Científica 2027</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-
-<style>
-.page-banner{background:var(--navy);color:white;padding:60px 0}
-.page-banner h1{font-family:var(--font-heading);font-size:clamp(36px,5vw,55px);font-weight:500;margin-top:12px}
-.page-banner p{color:rgba(255,255,255,.75);margin-top:12px;font-size:14px}
-.main-section{padding:60px 0 90px;background:var(--cream)}
-.module-wrapper{max-width:850px;margin:auto}
-.card{background:white;border:1px solid var(--gray-light);padding:30px;margin-bottom:22px}
-.card h2{font-family:var(--font-heading);font-size:27px;font-weight:500;color:var(--navy);margin:8px 0}
-.card-description{font-size:13px;color:var(--gray);line-height:1.8;margin:10px 0 23px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field label{font-size:12px;font-weight:700;color:var(--navy)}
-.field input,.field textarea{width:100%;min-height:49px;padding:12px 14px;border:1px solid #dcdedc;background:white;font:inherit;font-size:13px;color:var(--text)}
-.field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field textarea:focus{outline:2px solid rgba(196,154,85,.25);border-color:var(--gold)}
-.lookup-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
-.status{padding:14px;margin-top:18px;font-size:12px;line-height:1.8;border:1px solid #ead4a9;background:#fff4dc;color:#704f20;overflow-wrap:anywhere}
-.status.error{background:#fff0ef;border-color:#efc5c1;color:#923c35}
-.status.success{background:#edf7ef;border-color:#c7e2cc;color:#316642}
-.project-summary{padding:19px;background:#f8faf9;border:1px solid #e4e8e5;margin-top:20px}
-.project-summary h3{font-family:var(--font-heading);font-size:21px;color:var(--navy);font-weight:500}
-.project-summary p{font-size:12px;color:var(--gray);margin-top:7px;line-height:1.8}
-.project-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.meta-item{padding:12px;background:white}
-.meta-item small{display:block;color:#71808c;font-size:10px;margin-bottom:5px}
-.meta-item strong{font-size:12px;color:var(--navy);overflow-wrap:anywhere}
-.observations{margin-top:22px}
-.observations h3{font-size:14px;color:var(--navy);margin-bottom:12px}
-.observation{padding:15px;margin-top:10px;background:#fff8e9;border-left:3px solid var(--gold);font-size:12px;line-height:1.8;color:#665536}
-.observation small{display:block;font-size:10px;color:#89734c;margin-bottom:5px}
-.no-observations{padding:15px;background:#f3f6f5;font-size:12px;color:#52616a;line-height:1.8}
-.upload-area{padding:20px;border:1px dashed #cbd2cf;background:#fafbf9;margin-top:18px}
-.upload-area p{font-size:12px;color:var(--gray);line-height:1.8;margin-bottom:12px}
-.upload-area input{width:100%;font-size:12px}
-.file-list{font-size:12px;color:var(--gray);margin-top:12px;line-height:1.8;overflow-wrap:anywhere}
-.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.form-actions button:disabled{opacity:.55;cursor:not-allowed}
-.back-link{font-size:12px;font-weight:700;color:var(--navy)}
-.privacy-note{padding:18px 22px;background:white;border-left:3px solid var(--gold);font-size:11px;line-height:1.9;color:var(--gray)}
-[hidden]{display:none!important}
-@media(max-width:650px){
-.card{padding:23px 17px}
-.lookup-row{grid-template-columns:1fr}
-.lookup-row button{width:100%;justify-content:center}
-.project-meta{grid-template-columns:1fr}
-.form-actions{flex-direction:column;align-items:stretch}
-.form-actions button{width:100%;justify-content:center}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <title>Correcciones | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    *{box-sizing:border-box}
+    body{background:#f5f7f9}
+    .module{max-width:1250px;margin:auto;padding:38px 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    h1,h2{color:#17364d}
+    .head h1{font:700 clamp(29px,4vw,39px) "Playfair Display",serif;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.7;margin:0}
+    .panel{background:#fff;border:1px solid #e3e9ee;border-radius:13px;padding:22px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;margin:0 0 15px}
+    .notice{padding:14px 16px;background:#fff7e9;border-left:4px solid #b18a48;border-radius:7px;color:#745b32;font-size:13px;line-height:1.7;margin-top:20px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+    .stat{background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:17px}
+    .stat span{display:block;color:#71808c;font-size:12px}
+    .stat strong{display:block;color:#17364d;font-size:25px;margin-top:7px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .field label{display:block;margin-bottom:7px;color:#344f63;font-size:12px;font-weight:700}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #d7e0e7;border-radius:7px;background:#fff;color:#17364d;font:14px Arial}
+    textarea{min-height:115px;resize:vertical}
+    .btn{border:0;border-radius:7px;padding:12px 17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .primary{background:#17364d;color:#fff}
+    .secondary{background:#edf2f5;color:#17364d}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;min-width:850px;border-collapse:collapse}
+    th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #e3e9ee;font-size:13px;vertical-align:top}
+    th{background:#f6f8fa;color:#40586a}
+    td{color:#526675}
+    .empty{text-align:center;padding:25px;color:#71808c}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f5;color:#526675;font-size:11px;font-weight:700}
+    .status.pending{background:#fff2d9;color:#8b641c}
+    .status.done{background:#e6f4ea;color:#267344}
+    .status.rejected{background:#fae9e7;color:#9d3028}
+    .message{display:none;padding:12px;border-radius:7px;margin-top:14px;font-size:13px;line-height:1.6}
+    .message.error{display:block;background:#fff0ef;color:#9d3028}
+    .message.success{display:block;background:#eaf6ed;color:#267344}
+    .small{font-size:11px;color:#87939c;line-height:1.7}
+    .detail{display:none;background:#f7f9fa;border:1px solid #e3e9ee;border-radius:9px;padding:17px;margin-top:17px}
+    .detail h3{color:#17364d;margin:0 0 10px}
+    .detail p{color:#526675;font-size:13px;line-height:1.7}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.module{padding:25px 14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.stats{gap:8px}.stat{padding:13px}}
+  </style>
 </head>
-
 <body>
-
-<div class="topbar">
-<div class="container topbar-content">
-<span>Instituto Benigno Jiménez Garay</span>
-<span>Feria Científica 2027</span>
-</div>
-</div>
-
-<header class="site-header">
-<div class="container header-content">
-<a href="index.html" class="brand">
-<div class="brand-symbol"><span>FC</span><small>2027</small></div>
-<div class="brand-text">
-<strong>FERIA CIENTÍFICA</strong>
-<span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
-</div>
-</a>
-<a href="index.html" class="back-link">← Volver al inicio</a>
-</div>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand">
+    <span class="auth-brand-mark">IB</span>
+    <span><strong>Feria Científica 2027</strong><small>Gestión de correcciones</small></span>
+  </a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
 </header>
 
-<main>
+<main class="module">
+  <section class="head">
+    <div>
+      <h1>Correcciones de proyectos</h1>
+      <p>Registro de observaciones, seguimiento de entregas y control de revisiones.</p>
+    </div>
+    <a class="btn secondary" href="panel-admin.html">Volver al panel</a>
+  </section>
 
-<section class="page-banner">
-<div class="container">
-<span class="section-label light-label">SEGUIMIENTO DE PROYECTOS</span>
-<h1>Entrega de correcciones</h1>
-<p>Consulta las observaciones y entrega la documentación corregida.</p>
-</div>
-</section>
+  <div class="notice">
+    <strong>Control del expediente:</strong> las observaciones deben quedar vinculadas al código del proyecto. El sistema conservará el documento original, las versiones corregidas y el historial de cada revisión.
+  </div>
 
-<section class="main-section">
-<div class="container">
-<div class="module-wrapper">
+  <section class="stats">
+    <article class="stat"><span>Solicitudes registradas</span><strong id="total">—</strong></article>
+    <article class="stat"><span>Pendientes</span><strong id="pendientes">—</strong></article>
+    <article class="stat"><span>Documentos recibidos</span><strong id="recibidos">—</strong></article>
+    <article class="stat"><span>Revisiones completadas</span><strong id="completadas">—</strong></article>
+  </section>
 
-<!-- CONSULTAR PROYECTO -->
+  <section class="panel">
+    <h2>Registrar solicitud de corrección</h2>
+    <form id="formCorreccion">
+      <div class="grid">
+        <div class="field">
+          <label for="codigo">Código del proyecto</label>
+          <input id="codigo" maxlength="40" required placeholder="Código del proyecto">
+        </div>
+        <div class="field">
+          <label for="fechaLimite">Fecha límite de entrega</label>
+          <input id="fechaLimite" type="date" required>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo de corrección</label>
+          <select id="tipo" required>
+            <option value="">Selecciona</option>
+            <option value="DOCUMENTO">Documento / anteproyecto</option>
+            <option value="INFORMACION">Información del proyecto</option>
+            <option value="REQUISITO">Requisito institucional</option>
+            <option value="OTRO">Otra observación</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="observacion">Observaciones que debe atender el equipo</label>
+        <textarea id="observacion" maxlength="4000" required placeholder="Describe claramente qué debe corregirse y qué se espera recibir."></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btnRegistrar" type="submit">Registrar corrección</button>
+        <button class="btn secondary" type="reset">Limpiar</button>
+      </div>
+      <p class="small">Al registrar, el backend deberá guardar responsable, fecha y hora, fecha límite, observación y versión documental relacionada.</p>
+      <div id="mensajeRegistro" class="message" role="status" aria-live="polite"></div>
+    </form>
+  </section>
 
-<section class="card">
-<span class="section-label">ACCESO AL EXPEDIENTE</span>
-<h2>Identifica tu proyecto</h2>
-<p class="card-description">
-Introduce el código único que recibiste durante la inscripción.
-No necesitas iniciar sesión para consultar las observaciones habilitadas.
-</p>
+  <section class="panel">
+    <h2>Seguimiento de correcciones</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="buscar">Buscar por código o proyecto</label>
+        <input id="buscar" type="search" placeholder="Código o nombre">
+      </div>
+      <div class="field">
+        <label for="filtroEstado">Estado</label>
+        <select id="filtroEstado">
+          <option value="">Todos los estados</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="DOCUMENTO_RECIBIDO">Documento recibido</option>
+          <option value="EN_REVISION">En revisión</option>
+          <option value="CORREGIDO">Corregido</option>
+          <option value="NUEVA_CORRECCION">Requiere nueva corrección</option>
+          <option value="CERRADA">Cerrada</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filtroFecha">Fecha límite</label>
+        <input id="filtroFecha" type="date">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="btnFiltrar" type="button">Aplicar filtros</button>
+      <button class="btn secondary" id="btnLimpiar" type="button">Limpiar filtros</button>
+      <button class="btn secondary" id="btnActualizar" type="button">Actualizar</button>
+    </div>
 
-<form id="lookupForm">
-<div class="lookup-row">
-<div class="field">
-<label for="projectCode">Código del proyecto *</label>
-<input id="projectCode" name="projectCode" type="text" maxlength="60" required autocomplete="off" placeholder="Código de inscripción">
-</div>
-<button type="submit" id="lookupButton" class="btn btn-primary">Consultar <span>→</span></button>
-</div>
-</form>
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Observación</th>
+            <th>Fecha límite</th>
+            <th>Estado</th>
+            <th>Documento</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla">
+          <tr><td colspan="7" class="empty">Cargando información...</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-<div id="lookupStatus" class="status" role="status" aria-live="polite" hidden></div>
+    <div id="detalle" class="detail">
+      <h3>Detalle de la corrección</h3>
+      <div id="detalleContenido"></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="field">
+          <label for="nuevoEstado">Actualizar estado</label>
+          <select id="nuevoEstado">
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="DOCUMENTO_RECIBIDO">Documento recibido</option>
+            <option value="EN_REVISION">En revisión</option>
+            <option value="CORREGIDO">Corregido</option>
+            <option value="NUEVA_CORRECCION">Requiere nueva corrección</option>
+            <option value="CERRADA">Cerrada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="observacionRevision">Observación de revisión</label>
+          <input id="observacionRevision" maxlength="1500" placeholder="Resultado o comentario">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btnGuardarEstado" type="button">Guardar estado</button>
+        <button class="btn secondary" id="btnCerrarDetalle" type="button">Cerrar detalle</button>
+      </div>
+      <div id="mensajeDetalle" class="message" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 
-<div id="projectSummary" class="project-summary" hidden>
-<h3 id="projectTitle">Proyecto</h3>
-<p id="projectCodeLabel"></p>
-
-<div class="project-meta">
-<div class="meta-item">
-<small>Área científica</small>
-<strong id="projectArea">—</strong>
-</div>
-<div class="meta-item">
-<small>Estado</small>
-<strong id="projectState">—</strong>
-</div>
-</div>
-
-<div class="observations">
-<h3>Observaciones de la administración</h3>
-<div id="observationsList"></div>
-</div>
-</div>
-</section>
-
-<!-- ENTREGA DE DOCUMENTOS -->
-
-<section class="card" id="submissionCard" hidden>
-<span class="section-label">NUEVA ENTREGA</span>
-<h2>Enviar documentos corregidos</h2>
-<p class="card-description">
-Adjunta los documentos solicitados para que la administración
-pueda revisar la nueva versión de tu expediente.
-</p>
-
-<form id="correctionForm">
-
-<div class="field">
-<label for="correctionDescription">Descripción de la corrección *</label>
-<textarea id="correctionDescription" name="correctionDescription" minlength="10" maxlength="2000" required placeholder="Indica qué documentos estás entregando y qué cambios realizaste."></textarea>
-</div>
-
-<div class="upload-area">
-<strong style="font-size:13px;color:var(--navy)">Documentos corregidos *</strong>
-<p>
-Selecciona uno o varios archivos PDF. Cada documento debe corresponder
-a una observación o corrección solicitada.
-</p>
-
-<input id="correctionFiles" type="file" accept="application/pdf,.pdf" multiple required>
-
-<div id="fileList" class="file-list">No se han seleccionado documentos.</div>
-<p style="margin-top:10px">Tamaño máximo por archivo: 100 MB.</p>
-</div>
-
-<div class="form-actions">
-<button type="submit" class="btn btn-primary" id="sendCorrectionButton">Enviar documentos <span>→</span></button>
-<button type="button" class="small-button" id="clearCorrectionButton">Limpiar formulario</button>
-</div>
-
-<div id="correctionStatus" class="status" role="status" aria-live="polite" hidden></div>
-
-</form>
-</section>
-
-<div class="privacy-note">
-<strong>Protección del expediente:</strong>
-el código permite acceder únicamente a las funciones de consulta y entrega
-habilitadas para el proyecto. Las calificaciones, evaluaciones y comentarios
-internos permanecen privados. Los documentos enviados quedan registrados
-con su fecha y hora de recepción.
-</div>
-
-</div>
-</div>
-</section>
-
+  <section class="panel">
+    <h2>Historial y trazabilidad</h2>
+    <p class="small">Cada corrección debe conservar su fecha de emisión, responsable, observaciones, fecha de entrega, archivos recibidos, resultado de revisión y versiones anteriores. Los cambios de estado se registrarán en la auditoría institucional.</p>
+  </section>
 </main>
 
-<footer class="site-footer">
-<div class="container footer-bottom-content">
-<span>© 2027 Instituto Benigno Jiménez Garay.</span>
-<span>FERIA CIENTÍFICA 2027</span>
-</div>
-</footer>
-
 <script src="js/api.js"></script>
-
 <script>
 "use strict";
+(() => {
+  const API = window.FERIA_API;
+  const $ = id => document.getElementById(id);
+  let correcciones = [];
+  let seleccionada = null;
 
-document.addEventListener("DOMContentLoaded", () => {
+  function mostrar(id, texto, tipo="error") {
+    $(id).textContent = texto;
+    $(id).className = "message " + tipo;
+  }
 
-    const lookupForm = document.getElementById("lookupForm");
-    const correctionForm = document.getElementById("correctionForm");
+  function ocultar(id) {
+    $(id).textContent = "";
+    $(id).className = "message";
+  }
 
-    const lookupButton = document.getElementById("lookupButton");
-    const sendButton = document.getElementById("sendCorrectionButton");
+  function escapar(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
 
-    const lookupStatus = document.getElementById("lookupStatus");
-    const correctionStatus = document.getElementById("correctionStatus");
-
-    const projectSummary = document.getElementById("projectSummary");
-    const submissionCard = document.getElementById("submissionCard");
-
-    const fileInput = document.getElementById("correctionFiles");
-    const fileList = document.getElementById("fileList");
-
-    const MAX_FILE_SIZE = 100 * 1024 * 1024;
-    const CHUNK_SIZE = 512 * 1024;
-
-    let currentProjectCode = "";
-    let correctionAllowed = false;
-
-    function showStatus(element, message, type = "") {
-        element.hidden = false;
-        element.className = "status " + type;
-        element.textContent = message;
+  function extraer(datos) {
+    for (const k of ["correcciones","registros","lista","items"]) {
+      if (Array.isArray(datos?.[k])) return datos[k];
     }
+    return [];
+  }
 
-    function valueFrom(object, keys) {
-        for (const key of keys) {
-            if (object && object[key] !== undefined && object[key] !== null && object[key] !== "") {
-                return object[key];
-            }
-        }
-        return "";
-    }
+  function estadoClase(estado) {
+    const e = String(estado || "").toUpperCase();
+    if (["CORREGIDO","CERRADA"].includes(e)) return "done";
+    if (["PENDIENTE","DOCUMENTO_RECIBIDO","EN_REVISION","NUEVA_CORRECCION"].includes(e)) return "pending";
+    return "";
+  }
 
-    function renderObservations(observations) {
-        const container = document.getElementById("observationsList");
-        container.replaceChildren();
-
-        if (!Array.isArray(observations) || observations.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "no-observations";
-            empty.textContent = "No hay observaciones disponibles para mostrar en este momento.";
-            container.appendChild(empty);
-            return;
-        }
-
-        observations.forEach(item => {
-            const box = document.createElement("div");
-            box.className = "observation";
-
-            const date = document.createElement("small");
-            date.textContent = valueFrom(item, ["fecha", "fechaRegistro", "fechaObservacion"]) || "Observación registrada";
-
-            const content = document.createElement("div");
-            content.textContent = typeof item === "string"
-                ? item
-                : valueFrom(item, ["observacion", "comentario", "descripcion", "mensaje"]);
-
-            box.append(date, content);
-            container.appendChild(box);
-        });
-    }
-
-    function renderProject(data) {
-        const project = data.proyecto || data.registro || data;
-
-        const code = valueFrom(project, ["codigoProyecto", "codigo", "projectCode"]);
-        const title = valueFrom(project, ["titulo", "tituloProyecto", "nombreProyecto", "projectTitle"]);
-        const area = valueFrom(project, ["areaCientifica", "area", "scientificArea"]);
-        const state = valueFrom(project, ["estado", "estadoProyecto", "estatus"]);
-
-        document.getElementById("projectTitle").textContent = title || "Proyecto registrado";
-        document.getElementById("projectCodeLabel").textContent = code ? "Código: " + code : "";
-        document.getElementById("projectArea").textContent = area || "No disponible";
-        document.getElementById("projectState").textContent = state || "No disponible";
-
-        const observations = data.observaciones || project.observaciones || [];
-        renderObservations(observations);
-
-        correctionAllowed = Boolean(
-            data.permiteCorrecciones ||
-            data.correccionPendiente ||
-            project.permiteCorrecciones ||
-            project.correccionPendiente
-        );
-
-        currentProjectCode = currentProjectCode || code;
-
-        projectSummary.hidden = false;
-        submissionCard.hidden = !correctionAllowed;
-
-        if (!correctionAllowed) {
-            showStatus(
-                lookupStatus,
-                "El proyecto fue localizado. Actualmente no hay una entrega de correcciones habilitada.",
-                "success"
-            );
-        } else {
-            showStatus(
-                lookupStatus,
-                "Proyecto localizado. Puedes consultar las observaciones y entregar los documentos solicitados.",
-                "success"
-            );
-        }
-    }
-
-    lookupForm.addEventListener("submit", async event => {
-        event.preventDefault();
-
-        projectSummary.hidden = true;
-        submissionCard.hidden = true;
-        lookupStatus.hidden = true;
-        correctionStatus.hidden = true;
-
-        const code = document.getElementById("projectCode").value.trim();
-
-        if (!code) {
-            showStatus(lookupStatus, "Introduce el código del proyecto.", "error");
-            return;
-        }
-
-        if (!window.FERIA_API) {
-            showStatus(lookupStatus, "No se cargó el módulo de conexión. Recarga la página.", "error");
-            return;
-        }
-
-        currentProjectCode = code;
-        lookupButton.disabled = true;
-        lookupButton.textContent = "Consultando...";
-
-        try {
-            const response = await FERIA_API.ejecutar("consultarProyecto", {
-                codigo: code,
-                incluirObservaciones: true
-            });
-
-            const data = FERIA_API.obtenerDatos(response);
-            renderProject(data);
-
-        } catch (error) {
-            currentProjectCode = "";
-            correctionAllowed = false;
-            showStatus(lookupStatus, error.message || "No fue posible consultar el proyecto.", "error");
-        } finally {
-            lookupButton.disabled = false;
-            lookupButton.innerHTML = 'Consultar <span>→</span>';
-        }
+  function renderizar() {
+    const texto = $("buscar").value.trim().toLowerCase();
+    const estado = $("filtroEstado").value;
+    const fecha = $("filtroFecha").value;
+    const filtradas = correcciones.filter(c => {
+      const codigo = String(c.codigoProyecto || c.codigo || "").toLowerCase();
+      const nombre = String(c.nombreProyecto || c.proyecto || "").toLowerCase();
+      const coincideTexto = !texto || codigo.includes(texto) || nombre.includes(texto);
+      const coincideEstado = !estado || String(c.estado || "").toUpperCase() === estado;
+      const coincideFecha = !fecha || String(c.fechaLimite || "").startsWith(fecha);
+      return coincideTexto && coincideEstado && coincideFecha;
     });
 
-    fileInput.addEventListener("change", () => {
-        const files = Array.from(fileInput.files || []);
+    $("tabla").innerHTML = filtradas.length ? filtradas.map((c,i) => {
+      const estado = String(c.estado || "PENDIENTE").toUpperCase();
+      const doc = c.documentoUrl || c.archivoUrl || "";
+      const enlace = /^https:\/\/[^\s"'<>]+$/i.test(doc)
+        ? `<a href="${escapar(doc)}" target="_blank" rel="noopener noreferrer">Ver documento</a>`
+        : "No disponible";
+      return `<tr>
+        <td>${escapar(c.codigoProyecto || c.codigo || "—")}</td>
+        <td>${escapar(c.nombreProyecto || c.proyecto || "—")}</td>
+        <td>${escapar(c.observacion || c.descripcion || "—")}</td>
+        <td>${escapar(c.fechaLimite || "—")}</td>
+        <td><span class="status ${estadoClase(estado)}">${escapar(estado)}</span></td>
+        <td>${enlace}</td>
+        <td><button class="btn secondary" type="button" data-index="${correcciones.indexOf(c)}">Revisar</button></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="7" class="empty">No hay correcciones que coincidan con los filtros.</td></tr>';
 
-        if (!files.length) {
-            fileList.textContent = "No se han seleccionado documentos.";
-            return;
-        }
+    $("total").textContent = correcciones.length;
+    $("pendientes").textContent = correcciones.filter(c =>
+      ["PENDIENTE","NUEVA_CORRECCION"].includes(String(c.estado || "").toUpperCase())
+    ).length;
+    $("recibidos").textContent = correcciones.filter(c =>
+      ["DOCUMENTO_RECIBIDO","EN_REVISION"].includes(String(c.estado || "").toUpperCase())
+    ).length;
+    $("completadas").textContent = correcciones.filter(c =>
+      ["CORREGIDO","CERRADA"].includes(String(c.estado || "").toUpperCase())
+    ).length;
+  }
 
-        const invalid = files.find(file =>
-            (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) ||
-            file.size > MAX_FILE_SIZE
-        );
+  function abrirDetalle(c) {
+    seleccionada = c;
+    $("detalle").style.display = "block";
+    $("nuevoEstado").value = String(c.estado || "PENDIENTE").toUpperCase();
+    $("observacionRevision").value = c.observacionRevision || "";
+    $("detalleContenido").innerHTML = `
+      <p><strong>Código:</strong> ${escapar(c.codigoProyecto || c.codigo || "—")}</p>
+      <p><strong>Proyecto:</strong> ${escapar(c.nombreProyecto || c.proyecto || "—")}</p>
+      <p><strong>Observación:</strong> ${escapar(c.observacion || c.descripcion || "—")}</p>
+      <p><strong>Fecha límite:</strong> ${escapar(c.fechaLimite || "No establecida")}</p>
+      <p><strong>Estado actual:</strong> ${escapar(c.estado || "PENDIENTE")}</p>`;
+    ocultar("mensajeDetalle");
+    $("detalle").scrollIntoView({behavior:"smooth",block:"start"});
+  }
 
-        if (invalid) {
-            fileInput.value = "";
-            fileList.textContent = "Selección rechazada. Verifica el formato PDF y el límite de 100 MB por archivo.";
-            showStatus(correctionStatus, "Todos los documentos deben ser PDF y no superar 100 MB cada uno.", "error");
-            return;
-        }
+  async function cargar() {
+    if (!API) return mostrar("mensajeRegistro", "No se encontró js/api.js.");
+    const token = API.obtenerToken("admin");
+    if (!token) {
+      location.href = "acceso-admin.html";
+      return;
+    }
+    $("tabla").innerHTML = '<tr><td colspan="7" class="empty">Consultando el servidor...</td></tr>';
+    try {
+      const respuesta = await API.ejecutar("adminListar", {
+        tokenSesion:token,
+        modulo:"CORRECCIONES"
+      });
+      correcciones = extraer(API.obtenerDatos(respuesta));
+      renderizar();
+    } catch (error) {
+      $("tabla").innerHTML = '<tr><td colspan="7" class="empty">No fue posible cargar las correcciones.</td></tr>';
+      mostrar("mensajeRegistro", error.message || "Error al consultar el servidor.");
+    }
+  }
 
-        fileList.textContent = files.map(file =>
-            file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)"
-        ).join(" · ");
-
-        correctionStatus.hidden = true;
-    });
-
-    function readFileAsBase64(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-
-            reader.onload = () => {
-                const result = String(reader.result || "");
-                resolve(result.substring(result.indexOf(",") + 1));
-            };
-
-            reader.onerror = () => reject(new Error("No se pudo leer el archivo " + file.name));
-            reader.readAsDataURL(file);
-        });
+  async function registrar(evento) {
+    evento.preventDefault();
+    ocultar("mensajeRegistro");
+    const datos = {
+      codigoProyecto:$("codigo").value.trim(),
+      fechaLimite:$("fechaLimite").value,
+      tipo:$("tipo").value,
+      observacion:$("observacion").value.trim(),
+      estado:"PENDIENTE"
+    };
+    if (!datos.codigoProyecto || !datos.fechaLimite || !datos.tipo || !datos.observacion) {
+      return mostrar("mensajeRegistro", "Completa todos los campos obligatorios.");
     }
 
-    async function uploadCorrectionFile(file) {
-        const base64 = await readFileAsBase64(file);
-
-        const startResponse = await FERIA_API.ejecutar("iniciarCargaCorreccion", {
-            codigo: currentProjectCode,
-            nombreArchivo: file.name,
-            tipoArchivo: "application/pdf",
-            tamano: file.size
-        });
-
-        const startData = FERIA_API.obtenerDatos(startResponse);
-        const uploadId = startData.uploadId;
-
-        if (!uploadId) {
-            throw new Error("No se recibió el identificador de carga para " + file.name);
-        }
-
-        const total = Math.ceil(base64.length / CHUNK_SIZE);
-
-        for (let i = 0; i < total; i++) {
-            const fragmento = base64.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
-
-            showStatus(
-                correctionStatus,
-                "Subiendo " + file.name + ": fragmento " + (i + 1) + " de " + total + "..."
-            );
-
-            await FERIA_API.ejecutar("subirFragmentoCorreccion", {
-                uploadId,
-                numeroFragmento: i,
-                totalFragmentos: total,
-                fragmento
-            });
-        }
-
-        const finishResponse = await FERIA_API.ejecutar("finalizarCargaCorreccion", {
-            uploadId
-        });
-
-        const finishData = FERIA_API.obtenerDatos(finishResponse);
-
-        if (!finishData.documentoId) {
-            throw new Error("No se confirmó el almacenamiento de " + file.name);
-        }
-
-        return finishData.documentoId;
+    const btn = $("btnRegistrar");
+    btn.disabled = true;
+    btn.textContent = "Registrando...";
+    try {
+      const respuesta = await API.ejecutar("adminCrearCorreccion", {
+        tokenSesion:API.obtenerToken("admin"),
+        datos
+      });
+      mostrar("mensajeRegistro", respuesta.mensaje || "La solicitud de corrección fue registrada.", "success");
+      $("formCorreccion").reset();
+      await cargar();
+    } catch (error) {
+      mostrar("mensajeRegistro", error.message || "No fue posible registrar la corrección.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Registrar corrección";
     }
+  }
 
-    correctionForm.addEventListener("submit", async event => {
-        event.preventDefault();
-        correctionStatus.hidden = true;
+  async function guardarEstado() {
+    if (!seleccionada) return;
+    ocultar("mensajeDetalle");
+    const id = seleccionada.idCorreccion || seleccionada.id || seleccionada.codigoCorreccion;
+    if (!id) return mostrar("mensajeDetalle", "El registro no contiene un identificador válido.");
+    const datos = {
+      idCorreccion:id,
+      estado:$("nuevoEstado").value,
+      observacionRevision:$("observacionRevision").value.trim()
+    };
+    const btn = $("btnGuardarEstado");
+    btn.disabled = true;
+    try {
+      const respuesta = await API.ejecutar("adminActualizarCorreccion", {
+        tokenSesion:API.obtenerToken("admin"),
+        datos
+      });
+      mostrar("mensajeDetalle", respuesta.mensaje || "Estado actualizado correctamente.", "success");
+      await cargar();
+    } catch (error) {
+      mostrar("mensajeDetalle", error.message || "No fue posible actualizar el estado.");
+    } finally {
+      btn.disabled = false;
+    }
+  }
 
-        if (!currentProjectCode || !correctionAllowed) {
-            showStatus(correctionStatus, "Primero debes consultar un proyecto con correcciones habilitadas.", "error");
-            return;
-        }
+  $("formCorreccion").addEventListener("submit", registrar);
+  $("btnActualizar").addEventListener("click", cargar);
+  $("btnFiltrar").addEventListener("click", renderizar);
+  $("btnLimpiar").addEventListener("click", () => {
+    $("buscar").value = "";
+    $("filtroEstado").value = "";
+    $("filtroFecha").value = "";
+    renderizar();
+  });
+  $("tabla").addEventListener("click", evento => {
+    const boton = evento.target.closest("button[data-index]");
+    if (!boton) return;
+    const indice = Number(boton.dataset.index);
+    if (Number.isInteger(indice) && correcciones[indice]) abrirDetalle(correcciones[indice]);
+  });
+  $("btnGuardarEstado").addEventListener("click", guardarEstado);
+  $("btnCerrarDetalle").addEventListener("click", () => {
+    $("detalle").style.display = "none";
+    seleccionada = null;
+  });
 
-        if (!correctionForm.reportValidity()) {
-            showStatus(correctionStatus, "Completa la descripción y selecciona los documentos corregidos.", "error");
-            return;
-        }
-
-        const files = Array.from(fileInput.files || []);
-
-        if (!files.length) {
-            showStatus(correctionStatus, "Debes seleccionar al menos un documento PDF.", "error");
-            return;
-        }
-
-        const invalid = files.find(file =>
-            (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) ||
-            file.size > MAX_FILE_SIZE
-        );
-
-        if (invalid) {
-            showStatus(correctionStatus, "Hay archivos que no cumplen los requisitos.", "error");
-            return;
-        }
-
-        sendButton.disabled = true;
-        sendButton.textContent = "Enviando documentos...";
-
-        try {
-            const documentIds = [];
-
-            for (let i = 0; i < files.length; i++) {
-                showStatus(
-                    correctionStatus,
-                    "Procesando documento " + (i + 1) + " de " + files.length + "..."
-                );
-
-                const documentId = await uploadCorrectionFile(files[i]);
-                documentIds.push(documentId);
-            }
-
-            showStatus(correctionStatus, "Registrando la entrega en el expediente...");
-
-            await FERIA_API.ejecutar("enviarCorreccion", {
-                codigo: currentProjectCode,
-                descripcion: document.getElementById("correctionDescription").value.trim(),
-                documentos: documentIds
-            });
-
-            showStatus(
-                correctionStatus,
-                "Documentos enviados correctamente. La entrega quedó registrada para revisión de la administración.",
-                "success"
-            );
-
-            correctionForm.reset();
-            fileList.textContent = "No se han seleccionado documentos.";
-
-        } catch (error) {
-            showStatus(
-                correctionStatus,
-                error.message || "No fue posible registrar la entrega. Inténtalo nuevamente.",
-                "error"
-            );
-        } finally {
-            sendButton.disabled = false;
-            sendButton.innerHTML = 'Enviar documentos <span>→</span>';
-        }
-    });
-
-    document.getElementById("clearCorrectionButton").addEventListener("click", () => {
-        correctionForm.reset();
-        fileList.textContent = "No se han seleccionado documentos.";
-        correctionStatus.hidden = true;
-    });
-
-});
+  cargar();
+})();
 </script>
-
 </body>
 </html>
