@@ -1,77 +1,78 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ediciones | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1150px;margin:40px auto;padding:24px}
-    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
-    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-    .edition{border:1px solid #e2e8f0;border-radius:12px;padding:20px}
-    .edition h3{margin:0 0 8px}
-    .edition p{color:#64748b}
-    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-    label{display:block;font-weight:600;margin-bottom:7px}
-    input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
-    textarea{min-height:90px;resize:vertical}
-    .field{margin-bottom:15px}
-    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+    .module{max-width:1150px;margin:38px auto;padding:0 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .head h1{font:700 clamp(28px,4vw,39px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.6;margin:0}
+    .panel{background:#fff;border:1px solid #e5eaf0;border-radius:12px;padding:23px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 17px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .edition{border:1px solid #e5eaf0;border-radius:10px;padding:19px;background:#fff}
+    .edition h3{margin:0 0 8px;color:#17364d;font-size:16px}
+    .edition p{color:#71808c;font-size:12px;line-height:1.6;margin:6px 0}
+    .edition .year{font-size:25px;font-weight:700;color:#315d78;margin-bottom:9px}
+    .badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f6;color:#475569;font-size:11px}
+    .badge.active{background:#e6f5eb;color:#22643b}
+    .badge.closed{background:#fdeaea;color:#9b2929}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .field{margin-bottom:14px}
+    label{display:block;font-size:13px;font-weight:600;color:#344f63;margin-bottom:7px}
+    input,select,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;color:#17364d;font:13px "DM Sans",sans-serif}
+    textarea{min-height:95px;resize:vertical}
+    button,.btn{border:0;border-radius:7px;padding:11px 16px;cursor:pointer;font:600 13px "DM Sans",sans-serif;text-decoration:none;display:inline-block}
+    .primary{background:#17364d;color:white}.secondary{background:#edf2f6;color:#31536b}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .message{display:none;padding:12px 14px;border-radius:8px;margin:15px 0;font-size:13px;line-height:1.5}
+    .message.show{display:block}.message.error{background:#fee2e2;color:#991b1b}.message.success{background:#dcfce7;color:#166534}.message.info{background:#e0f2fe;color:#075985}
+    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:9px;margin-top:18px;font-size:12px;line-height:1.7}
+    .empty{text-align:center;padding:28px;color:#71808c;line-height:1.6}
+    .form-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    @media(max-width:600px){.module{padding:25px 13px}.panel{padding:16px}.form-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="index.html">Feria Científica 2027</a>
-    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
-  </div>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Administración de ediciones</small></span></a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
 </header>
 
 <main class="module">
-  <div class="head">
+  <section class="head">
     <div>
-      <p>ADMINISTRACIÓN DEL SISTEMA</p>
       <h1>Ediciones de la feria</h1>
-      <p>Control de las diferentes ediciones de la Feria Científica.</p>
+      <p>Administra los períodos institucionales y conserva separados los datos de cada edición.</p>
     </div>
-    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
-  </div>
+    <button class="secondary" id="btnActualizar" type="button">Actualizar ediciones</button>
+  </section>
 
-  <div class="notice">
-    <strong>Conexión pendiente:</strong> esta interfaz no crea ni modifica ediciones todavía.
-  </div>
+  <div id="mensaje" class="message" role="status" aria-live="polite"></div>
 
-  <section class="card">
+  <section class="panel">
     <h2>Ediciones registradas</h2>
-    <div class="grid">
-      <article class="edition">
-        <h3>Feria Científica 2027</h3>
-        <p>Edición prevista para el año 2027.</p>
-        <span class="status">Edición de referencia</span>
-      </article>
-      <article class="edition">
-        <h3>Otras ediciones</h3>
-        <p>Las ediciones anteriores y futuras aparecerán aquí al conectar la base de datos.</p>
-        <span class="status">Sin datos cargados</span>
-      </article>
+    <div class="grid" id="listaEdiciones">
+      <div class="empty">Cargando ediciones…</div>
     </div>
   </section>
 
-  <section class="card">
-    <h2>Registrar una edición</h2>
-    <form data-pending-backend>
+  <section class="panel">
+    <h2>Registrar una nueva edición</h2>
+    <form id="formEdicion">
       <div class="form-grid">
         <div class="field">
-          <label for="nombre">Nombre de la edición</label>
-          <input id="nombre" name="nombre" placeholder="Ej. Feria Científica 2028" required>
+          <label for="nombre">Nombre de la edición *</label>
+          <input id="nombre" name="nombre" maxlength="100" placeholder="Ej. Feria Científica 2028" required>
         </div>
         <div class="field">
-          <label for="anio">Año</label>
-          <input id="anio" name="anio" type="number" min="2027" max="2100" placeholder="2028" required>
+          <label for="anio">Año *</label>
+          <input id="anio" name="anio" type="number" min="2027" max="2100" required>
         </div>
         <div class="field">
           <label for="inicio">Fecha de inicio</label>
@@ -82,28 +83,218 @@
           <input id="fin" name="fin" type="date">
         </div>
         <div class="field">
-          <label for="estado">Estado inicial</label>
-          <select id="estado" name="estado">
-            <option value="preparacion">En preparación</option>
-            <option value="activa">Activa</option>
-            <option value="cerrada">Cerrada</option>
+          <label for="estado">Estado inicial *</label>
+          <select id="estado" name="estado" required>
+            <option value="PREPARACION">En preparación</option>
+            <option value="ACTIVA">Activa</option>
+            <option value="CERRADA">Cerrada</option>
           </select>
         </div>
       </div>
+
       <div class="field">
         <label for="descripcion">Descripción</label>
-        <textarea id="descripcion" name="descripcion" placeholder="Descripción de la edición"></textarea>
+        <textarea id="descripcion" name="descripcion" maxlength="1000" placeholder="Descripción general de esta edición"></textarea>
       </div>
-      <button class="btn btn-primary" type="submit">Registrar edición</button>
+
+      <div class="form-actions">
+        <button class="secondary" type="reset">Limpiar formulario</button>
+        <button class="primary" id="btnGuardar" type="submit">Registrar edición</button>
+      </div>
     </form>
   </section>
 
-  <section class="card">
-    <h2>Separación de información</h2>
-    <p>Cada edición deberá tener sus propios proyectos, participantes, expedientes, evaluadores, asignaciones, horarios, calificaciones, resultados e informes.</p>
-    <p>El backend deberá validar la edición activa y evitar que los datos de una edición se mezclen con otra.</p>
+  <section class="panel">
+    <h2>Separación de información por edición</h2>
+    <p style="color:#71808c;font-size:13px;line-height:1.8">
+      Cada edición deberá conservar sus propios proyectos, integrantes, expedientes,
+      evaluadores, asignaciones, programación, evaluaciones, asistencia e informes.
+      La edición activa se utilizará para las nuevas inscripciones. El backend
+      deberá impedir que la información de una edición se mezcle con otra.
+    </p>
+    <div class="notice">
+      La creación de una edición no debe activar automáticamente su convocatoria.
+      La activación y las fechas oficiales deberán ser autorizadas por la administración.
+    </div>
   </section>
 </main>
-<script src="js/main.js"></script>
+
+<script src="js/api.js"></script>
+<script>
+"use strict";
+
+let ediciones=[];
+
+function tokenAdmin(){
+  return FERIA_API.obtenerToken("admin");
+}
+
+function mostrarMensaje(texto,tipo="info"){
+  const el=document.getElementById("mensaje");
+  el.textContent=texto;
+  el.className="message show "+tipo;
+}
+
+function escapar(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function campo(o,...keys){
+  for(const k of keys){
+    if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];
+  }
+  return "";
+}
+
+async function apiAdmin(accion,parametros={}){
+  const token=tokenAdmin();
+  if(!token)throw new Error("No existe una sesión administrativa activa.");
+
+  const resultado=await FERIA_API.ejecutar(accion,{
+    tokenSesion:token,
+    ...parametros
+  });
+  return FERIA_API.obtenerDatos(resultado);
+}
+
+function extraerLista(datos){
+  if(Array.isArray(datos))return datos;
+  return datos.ediciones||datos.registros||datos.lista||datos.items||[];
+}
+
+function fechaVisible(valor){
+  if(!valor)return "Fecha no establecida";
+  const f=new Date(valor);
+  if(Number.isNaN(f.getTime()))return String(valor);
+  return f.toLocaleDateString("es-PA");
+}
+
+function claseEstado(estado){
+  const e=String(estado||"").toUpperCase();
+  if(e==="ACTIVA"||e==="ACTIVO")return "active";
+  if(e==="CERRADA"||e==="INACTIVA")return "closed";
+  return "";
+}
+
+function renderizarEdiciones(){
+  const contenedor=document.getElementById("listaEdiciones");
+
+  if(!ediciones.length){
+    contenedor.innerHTML='<div class="empty">No hay ediciones registradas en la base de datos.</div>';
+    return;
+  }
+
+  contenedor.innerHTML=ediciones.map(e=>{
+    const nombre=campo(e,"nombre","nombreEdicion","NOMBRE")||"Edición sin nombre";
+    const anio=campo(e,"anio","ano","ANIO")||"—";
+    const estado=campo(e,"estado","ESTADO")||"Sin estado";
+    const inicio=campo(e,"fechaInicio","inicio","FECHA_INICIO");
+    const fin=campo(e,"fechaCierre","fechaFin","fin","FECHA_CIERRE");
+    const descripcion=campo(e,"descripcion","DESCRIPCION")||"Sin descripción.";
+
+    return `<article class="edition">
+      <div class="year">${escapar(anio)}</div>
+      <h3>${escapar(nombre)}</h3>
+      <p>${escapar(descripcion)}</p>
+      <p><strong>Inicio:</strong> ${escapar(fechaVisible(inicio))}</p>
+      <p><strong>Cierre:</strong> ${escapar(fechaVisible(fin))}</p>
+      <span class="badge ${claseEstado(estado)}">${escapar(estado)}</span>
+    </article>`;
+  }).join("");
+}
+
+async function cargarEdiciones(){
+  const contenedor=document.getElementById("listaEdiciones");
+  contenedor.innerHTML='<div class="empty">Consultando base de datos…</div>';
+  document.getElementById("btnActualizar").disabled=true;
+
+  try{
+    const datos=await apiAdmin("adminListar",{modulo:"EDICIONES"});
+    ediciones=extraerLista(datos);
+    renderizarEdiciones();
+    mostrarMensaje("Ediciones cargadas correctamente.","success");
+  }catch(error){
+    contenedor.innerHTML='<div class="empty">No fue posible cargar las ediciones.</div>';
+    mostrarMensaje(error.message,"error");
+  }finally{
+    document.getElementById("btnActualizar").disabled=false;
+  }
+}
+
+async function registrarEdicion(evento){
+  evento.preventDefault();
+
+  const formulario=evento.currentTarget;
+  const boton=document.getElementById("btnGuardar");
+
+  const nombre=formulario.nombre.value.trim();
+  const anio=Number(formulario.anio.value);
+  const inicio=formulario.inicio.value;
+  const fin=formulario.fin.value;
+  const estado=formulario.estado.value;
+  const descripcion=formulario.descripcion.value.trim();
+
+  if(!nombre||!Number.isInteger(anio)||anio<2027||anio>2100){
+    mostrarMensaje("Verifica el nombre y el año de la edición.","error");
+    return;
+  }
+
+  if(inicio&&fin&&fin<inicio){
+    mostrarMensaje("La fecha de cierre no puede ser anterior a la fecha de inicio.","error");
+    return;
+  }
+
+  const duplicada=ediciones.some(e=>
+    Number(campo(e,"anio","ano","ANIO"))===anio
+  );
+
+  if(duplicada){
+    mostrarMensaje("Ya existe una edición registrada para ese año. Verifica el directorio antes de continuar.","error");
+    return;
+  }
+
+  const datos={
+    nombre,
+    anio,
+    fechaInicio:inicio,
+    fechaCierre:fin,
+    estado,
+    descripcion
+  };
+
+  boton.disabled=true;
+  boton.textContent="Registrando…";
+
+  try{
+    await apiAdmin("adminCrear",{
+      modulo:"EDICIONES",
+      datos
+    });
+
+    mostrarMensaje("La solicitud de registro fue aceptada por el servidor.","success");
+    formulario.reset();
+    await cargarEdiciones();
+
+  }catch(error){
+    mostrarMensaje(error.message,"error");
+  }finally{
+    boton.disabled=false;
+    boton.textContent="Registrar edición";
+  }
+}
+
+document.getElementById("btnActualizar").addEventListener("click",cargarEdiciones);
+document.getElementById("formEdicion").addEventListener("submit",registrarEdicion);
+
+document.addEventListener("DOMContentLoaded",()=>{
+  if(!tokenAdmin()){
+    window.location.replace("acceso-admin.html");
+    return;
+  }
+  cargarEdiciones();
+});
+</script>
 </body>
 </html>
