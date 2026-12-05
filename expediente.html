@@ -3,71 +3,269 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Expediente del proyecto | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1050px;margin:auto;padding:42px 20px 65px}
-    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
-    .head p{color:#71808c;line-height:1.7}
-    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-    .panel{padding:23px;margin-top:18px;background:white;border:1px solid #e5eaf0;border-radius:12px}
-    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 16px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .field{padding:14px;background:#f8fafb;border-radius:8px}
-    .field span{display:block;color:#82909a;font-size:11px;margin-bottom:7px}
-    .field strong{color:#344f63;font-size:13px;font-weight:600}
-    .empty{padding:22px;text-align:center;color:#71808c;background:#f8fafb;border:1px dashed #cbd5df;border-radius:8px;font-size:13px;line-height:1.7}
-    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
-    @media(max-width:600px){.module{padding:30px 15px}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+    .exp-container{max-width:1200px;margin:30px auto;padding:0 18px}
+    .exp-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .exp-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+    .exp-item{padding:12px;background:#f7f9fc;border-radius:9px;min-width:0}
+    .exp-item small{display:block;color:#64748b;margin-bottom:5px}
+    .exp-item strong{overflow-wrap:anywhere}
+    .exp-button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .exp-button.secondary{background:#e8eef5;color:#123b66}
+    .exp-muted{color:#64748b;font-size:13px}
+    .exp-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .exp-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .exp-message.error{display:block;background:#fdecec;color:#922b2b}
+    .exp-table-wrap{overflow-x:auto}
+    .exp-table{width:100%;border-collapse:collapse;min-width:650px}
+    .exp-table th,.exp-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px}
+    .exp-table th{background:#f5f7fa}
+    .exp-status{display:inline-block;padding:5px 10px;border-radius:20px;background:#e8eef5;color:#123b66;font-size:12px;font-weight:700}
+    .exp-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .exp-link{color:#145da0;font-weight:600}
+    .exp-empty{padding:18px;text-align:center;color:#64748b}
+    @media(max-width:600px){.exp-container{padding:0 10px}.exp-card{padding:15px}}
   </style>
 </head>
 <body>
-<header class="auth-header">
-  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Expedientes digitales</small></span></a>
-  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
-</header>
+  <main class="exp-container">
+    <header class="exp-header">
+      <div>
+        <p class="exp-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Expediente del proyecto</h1>
+        <p class="exp-muted">Consulta integral de la información y documentación registrada.</p>
+      </div>
+      <button class="exp-button secondary" onclick="history.back()">Volver</button>
+    </header>
 
-<main class="module">
-  <section class="head">
-    <h1>Expediente digital</h1>
-    <p>Información centralizada, documentación e historial de cada proyecto científico.</p>
-  </section>
+    <div id="mensaje" class="exp-message"></div>
 
-  <div class="notice"><strong>Protección de información:</strong> el expediente solo podrá abrirse después de validar la identidad del usuario y sus permisos. Los evaluadores únicamente podrán acceder a los proyectos que tengan asignados.</div>
+    <section class="exp-card">
+      <div class="exp-section-title">
+        <div>
+          <h2 id="nombreProyecto">Cargando expediente...</h2>
+          <p class="exp-muted" id="codigoProyecto"></p>
+        </div>
+        <span class="exp-status" id="estadoProyecto">CONSULTANDO</span>
+      </div>
+      <div class="exp-grid" id="datosProyecto" style="margin-top:18px">
+        <div class="exp-item">Cargando información...</div>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>Identificación del proyecto</h2>
-    <div class="grid">
-      <div class="field"><span>Código</span><strong>Pendiente de cargar</strong></div>
-      <div class="field"><span>Título</span><strong>Pendiente de cargar</strong></div>
-      <div class="field"><span>Área científica</span><strong>Pendiente de cargar</strong></div>
-      <div class="field"><span>Estado</span><strong>Pendiente de cargar</strong></div>
-    </div>
-  </section>
+    <section class="exp-card">
+      <h2>Información del líder</h2>
+      <div class="exp-grid" id="datosLider">
+        <p class="exp-muted">Cargando...</p>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>Información del equipo</h2>
-    <div class="empty">Los integrantes, docentes responsables y datos de participación se mostrarán desde el expediente autorizado.</div>
-  </section>
+    <section class="exp-card">
+      <h2>Integrantes del proyecto</h2>
+      <div class="exp-table-wrap">
+        <table class="exp-table">
+          <thead>
+            <tr><th>N.º</th><th>Nombre completo</th><th>Cédula</th><th>Tipo</th></tr>
+          </thead>
+          <tbody id="tablaIntegrantes">
+            <tr><td colspan="4">Cargando integrantes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>Documentación</h2>
-    <div class="empty">Los archivos y documentos del proyecto se cargarán desde el almacenamiento institucional de la plataforma.</div>
-  </section>
+    <section class="exp-card">
+      <h2>Documentos del proyecto</h2>
+      <p class="exp-muted">Los archivos se consultan mediante enlaces autorizados por el servidor.</p>
+      <div class="exp-table-wrap">
+        <table class="exp-table">
+          <thead>
+            <tr><th>Documento</th><th>Tipo</th><th>Fecha</th><th>Versión</th><th>Acceso</th></tr>
+          </thead>
+          <tbody id="tablaDocumentos">
+            <tr><td colspan="5">Cargando documentos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>Evaluaciones</h2>
-    <div class="empty">Las evaluaciones y sus observaciones aparecerán según los permisos del usuario que consulte este expediente.</div>
-  </section>
+    <section class="exp-card">
+      <h2>Historial del expediente</h2>
+      <div class="exp-table-wrap">
+        <table class="exp-table">
+          <thead>
+            <tr><th>Fecha</th><th>Movimiento</th><th>Responsable</th><th>Observaciones</th></tr>
+          </thead>
+          <tbody id="tablaHistorial">
+            <tr><td colspan="4">Cargando historial...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>Historial de actividad</h2>
-    <div class="empty">El sistema registrará las modificaciones, revisiones y movimientos del expediente con fecha y usuario responsable.</div>
-  </section>
+    <section class="exp-card">
+      <h2>Observaciones administrativas</h2>
+      <p id="observaciones" class="exp-muted">No hay observaciones disponibles.</p>
+    </section>
+  </main>
 
-  <a class="back" href="panel-admin.html">← Volver al panel administrativo</a>
-</main>
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    let expedienteActual=null;
+
+    function escapar(valor){
+      return String(valor??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
+
+    function mensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="exp-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function valor(...valores){
+      return valores.find(v=>v!==undefined&&v!==null&&String(v).trim()!=="")??"No registrado";
+    }
+
+    function pintarDatos(contenedor,campos){
+      contenedor.innerHTML=campos.map(c=>`
+        <div class="exp-item">
+          <small>${escapar(c.etiqueta)}</small>
+          <strong>${escapar(c.valor)}</strong>
+        </div>
+      `).join("");
+    }
+
+    function obtenerCodigo(){
+      return new URLSearchParams(location.search).get("codigo")||"";
+    }
+
+    function enlaceSeguro(url){
+      try{
+        const u=new URL(url);
+        return ["https:","http:"].includes(u.protocol)?u.href:"";
+      }catch(_){
+        return "";
+      }
+    }
+
+    function renderizar(exp){
+      const p=exp.proyecto||exp.datosProyecto||exp;
+      const lider=exp.lider||exp.responsable||{};
+      const integrantes=Array.isArray(exp.integrantes)?exp.integrantes:[];
+      const documentos=Array.isArray(exp.documentos)?exp.documentos:[];
+      const historial=Array.isArray(exp.historial)?exp.historial:[];
+
+      expedienteActual=exp;
+
+      document.getElementById("nombreProyecto").textContent=
+        valor(p.nombreProyecto,p.nombre);
+      document.getElementById("codigoProyecto").textContent=
+        "Código: "+valor(p.codigoProyecto,p.codigo);
+      document.getElementById("estadoProyecto").textContent=
+        valor(p.estado,"SIN ESTADO");
+
+      pintarDatos(document.getElementById("datosProyecto"),[
+        {etiqueta:"Área científica",valor:valor(p.areaCientifica,p.area)},
+        {etiqueta:"Nivel de participación",valor:valor(p.nivelParticipacion,p.nivel)},
+        {etiqueta:"Fecha de inscripción",valor:valor(p.fechaInscripcion,p.fechaRegistro)},
+        {etiqueta:"Última actualización",valor:valor(p.fechaActualizacion,p.actualizadoEn)},
+        {etiqueta:"Código de proyecto",valor:valor(p.codigoProyecto,p.codigo)},
+        {etiqueta:"Estado actual",valor:valor(p.estado)}
+      ]);
+
+      pintarDatos(document.getElementById("datosLider"),[
+        {etiqueta:"Nombre completo",valor:valor(lider.nombreCompleto,lider.nombre,p.nombreLider)},
+        {etiqueta:"Cédula",valor:valor(lider.cedula,p.cedulaLider)},
+        {etiqueta:"Correo electrónico",valor:valor(lider.correo,lider.email,p.correoLider)},
+        {etiqueta:"Teléfono",valor:valor(lider.telefono,p.telefonoLider)}
+      ]);
+
+      document.getElementById("tablaIntegrantes").innerHTML=integrantes.length?
+        integrantes.map((i,n)=>`
+          <tr>
+            <td>${n+1}</td>
+            <td>${escapar(valor(i.nombreCompleto,i.nombre))}</td>
+            <td>${escapar(valor(i.cedula))}</td>
+            <td>${n===0?"Líder":"Integrante"}</td>
+          </tr>
+        `).join("") :
+        '<tr><td colspan="4" class="exp-empty">No hay integrantes disponibles.</td></tr>';
+
+      document.getElementById("tablaDocumentos").innerHTML=documentos.length?
+        documentos.map(d=>{
+          const url=enlaceSeguro(d.url||d.enlace||d.urlDescarga);
+          return `<tr>
+            <td>${escapar(valor(d.nombre,d.nombreArchivo))}</td>
+            <td>${escapar(valor(d.tipo,d.tipoDocumento))}</td>
+            <td>${escapar(valor(d.fechaRegistro,d.fecha))}</td>
+            <td>${escapar(valor(d.version,"1"))}</td>
+            <td>${url?`<a class="exp-link" href="${escapar(url)}" target="_blank" rel="noopener noreferrer">Abrir documento</a>`:"No disponible"}</td>
+          </tr>`;
+        }).join("") :
+        '<tr><td colspan="5" class="exp-empty">No hay documentos registrados.</td></tr>';
+
+      document.getElementById("tablaHistorial").innerHTML=historial.length?
+        historial.map(h=>`
+          <tr>
+            <td>${escapar(valor(h.fecha,h.fechaHora))}</td>
+            <td>${escapar(valor(h.movimiento,h.accion,tipoMovimiento(h)))}</td>
+            <td>${escapar(valor(h.responsable,h.usuario))}</td>
+            <td>${escapar(valor(h.observaciones,h.detalle))}</td>
+          </tr>
+        `).join("") :
+        '<tr><td colspan="4" class="exp-empty">No hay movimientos disponibles.</td></tr>';
+
+      document.getElementById("observaciones").textContent=
+        valor(p.observaciones,exp.observaciones);
+    }
+
+    function tipoMovimiento(h){
+      return h.tipo||"Actualización del expediente";
+    }
+
+    async function cargarExpediente(){
+      const token=FERIA_API.obtenerToken("admin");
+      const codigo=obtenerCodigo();
+
+      if(!token){
+        mensaje("Debes iniciar sesión como administrador para consultar este expediente.","error");
+        return;
+      }
+      if(!codigo){
+        mensaje("Falta el código del proyecto en la dirección de esta página.","error");
+        return;
+      }
+
+      document.getElementById("codigoProyecto").textContent="Código: "+codigo;
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminObtenerExpediente",{
+          tokenSesion:token,
+          codigoProyecto:codigo
+        });
+        const datos=FERIA_API.obtenerDatos(resultado);
+        const expediente=datos.expediente||datos;
+        if(!expediente||!Object.keys(expediente).length){
+          throw new Error("El servidor no devolvió información para este expediente.");
+        }
+        renderizar(expediente);
+      }catch(error){
+        mensaje(error.message||"No fue posible cargar el expediente.","error");
+        document.getElementById("nombreProyecto").textContent="Expediente no disponible";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded",cargarExpediente);
+  </script>
 </body>
 </html>
