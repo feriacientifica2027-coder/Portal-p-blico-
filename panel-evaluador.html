@@ -5,242 +5,871 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b4e">
+
   <title>Panel de evaluación | Feria Científica 2027</title>
+
   <link rel="stylesheet" href="css/styles.css">
+
   <style>
-    :root{--navy:#102b4e;--blue:#1c5685;--bg:#f3f6fa;--line:#e2e8f0;--muted:#64748b}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:#1e293b;font-family:Arial,Helvetica,sans-serif}
-    .topbar{min-height:68px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 26px;gap:15px}
-    .brand{font-weight:700;line-height:1.35}.brand small{display:block;font-weight:400;color:#cbd5e1}
-    .top-actions{display:flex;align-items:center;gap:12px}
-    .user-label{font-size:.88rem;color:#e2e8f0}
-    button{cursor:pointer}
-    .logout{border:1px solid #ffffff80;background:transparent;color:white;padding:9px 13px;border-radius:8px}
-    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 68px)}
-    .sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px}
-    .side-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700;padding:8px 12px}
-    .nav-link{display:block;text-decoration:none;color:#475569;padding:11px 12px;border-radius:8px;margin:3px 0;font-size:.91rem}
-    .nav-link:hover,.nav-link.active{background:#eaf1f8;color:var(--navy);font-weight:700}
-    .main{padding:30px;min-width:0}
-    .heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;margin-bottom:24px}
-    h1{font-size:1.65rem;color:var(--navy);margin:0 0 7px}
-    .muted{color:var(--muted);line-height:1.5;margin:0}
-    .role-chip{background:#e5f5f1;color:#17665f;border-radius:30px;padding:8px 13px;font-size:.82rem;font-weight:700}
-    .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
-    .summary article,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
-    .summary span{display:block;color:var(--muted);font-size:.85rem;margin-bottom:9px}
-    .summary strong{font-size:1.7rem;color:var(--navy)}
-    .card{margin-bottom:20px}
-    .card h2{font-size:1.12rem;color:var(--navy);margin:0 0 14px}
-    .status{display:none;padding:12px 14px;border-radius:8px;margin-bottom:18px;font-size:.9rem}
-    .status.show{display:block}.status.error{background:#fee2e2;color:#991b1b}.status.info{background:#e0f2fe;color:#075985}.status.success{background:#dcfce7;color:#166534}
-    .project-list{display:grid;gap:12px}
-    .project{border:1px solid var(--line);border-radius:9px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-    .project h3{font-size:.98rem;color:var(--navy);margin:0 0 6px}
-    .project p{font-size:.83rem;color:var(--muted);margin:0;line-height:1.5}
-    .project a,.action{display:inline-block;background:var(--navy);color:white;text-decoration:none;border:0;border-radius:7px;padding:9px 13px;font-size:.85rem}
-    .project a:hover,.action:hover{background:var(--blue)}
-    .empty{padding:24px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:9px}
-    .qr-card{display:none;border-color:#b7d8d0;background:#f4fbf8}
-    .qr-card.visible{display:block}
-    .qr-card p{font-size:.9rem;color:#475569;line-height:1.6}
-    .qr-card a{display:inline-block;margin-top:7px;background:#17665f;color:white;text-decoration:none;padding:10px 14px;border-radius:7px}
-    .refresh{background:white;color:var(--navy);border:1px solid var(--line);padding:9px 13px;border-radius:7px}
-    @media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:9px;gap:5px}.side-title{display:none}.nav-link{white-space:nowrap}.main{padding:20px 14px}.summary{grid-template-columns:1fr 1fr}.topbar{padding:12px 14px}.user-label{display:none}}
-    @media(max-width:440px){.summary{grid-template-columns:1fr}.project{align-items:flex-start}.project a{width:100%;text-align:center}}
+    :root {
+      --navy: #102b4e;
+      --blue: #1c5685;
+      --bg: #f3f6fa;
+      --line: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #1e293b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .topbar {
+      min-height: 68px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 26px;
+      gap: 15px;
+    }
+
+    .brand {
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 400;
+      color: #cbd5e1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-label {
+      font-size: .88rem;
+      color: #e2e8f0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .logout {
+      border: 1px solid #ffffff80;
+      background: transparent;
+      color: white;
+      padding: 9px 13px;
+      border-radius: 8px;
+    }
+
+    .logout:hover {
+      background: #ffffff18;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      min-height: calc(100vh - 68px);
+    }
+
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--line);
+      padding: 22px 14px;
+    }
+
+    .side-title {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 8px 12px;
+    }
+
+    .nav-link {
+      display: block;
+      text-decoration: none;
+      color: #475569;
+      padding: 11px 12px;
+      border-radius: 8px;
+      margin: 3px 0;
+      font-size: .91rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #eaf1f8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .main {
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin: 0 0 7px;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .role-chip {
+      background: #e5f5f1;
+      color: #17665f;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary article,
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .summary span {
+      display: block;
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 9px;
+    }
+
+    .summary strong {
+      font-size: 1.7rem;
+      color: var(--navy);
+    }
+
+    .card {
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin: 0 0 14px;
+    }
+
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: .9rem;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status.info {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .project h3 {
+      font-size: .98rem;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+
+    .project p {
+      font-size: .83rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .project a {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-size: .85rem;
+    }
+
+    .project a:hover {
+      background: var(--blue);
+    }
+
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: #f8fafc;
+      border-radius: 9px;
+    }
+
+    .qr-card {
+      display: none;
+      border-color: #b7d8d0;
+      background: #f4fbf8;
+    }
+
+    .qr-card.visible {
+      display: block;
+    }
+
+    .qr-card p {
+      font-size: .9rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .qr-card a {
+      display: inline-block;
+      margin-top: 7px;
+      background: #17665f;
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 7px;
+    }
+
+    @media(max-width:760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: flex;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 9px;
+        gap: 5px;
+      }
+
+      .side-title {
+        display: none;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+      }
+
+      .main {
+        padding: 20px 14px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        padding: 12px 14px;
+      }
+
+      .user-label {
+        display: none;
+      }
+    }
+
+    @media(max-width:440px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        align-items: flex-start;
+      }
+
+      .project a {
+        width: 100%;
+        text-align: center;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header class="topbar">
-    <div class="brand">FERIA CIENTÍFICA 2027<small>Área de evaluación</small></div>
-    <div class="top-actions">
-      <span class="user-label" id="nombreUsuario">Evaluador</span>
-      <button class="logout" id="btnSalir" type="button">Cerrar sesión</button>
+
+    <div class="brand">
+      FERIA CIENTÍFICA 2027
+      <small>Área de evaluación</small>
     </div>
+
+    <div class="top-actions">
+
+      <span class="user-label" id="nombreUsuario">
+        Evaluador
+      </span>
+
+      <button class="logout" id="btnSalir" type="button">
+        Cerrar sesión
+      </button>
+
+    </div>
+
   </header>
 
+
   <div class="layout">
+
     <aside class="sidebar">
+
       <div class="side-title">Mi espacio</div>
-      <a class="nav-link active" href="panel-evaluador.html">▦ Mis proyectos</a>
-      <a class="nav-link" href="perfil.html">◉ Mi perfil</a>
-      <a class="nav-link" href="evaluacion.html">✓ Evaluación</a>
+
+      <a class="nav-link active" href="panel-evaluador.html">
+        ▦ Mis proyectos
+      </a>
+
+      <a class="nav-link" href="perfil.html">
+        ◉ Mi perfil
+      </a>
+
+      <a class="nav-link" href="evaluacion.html">
+        ✓ Evaluación
+      </a>
+
     </aside>
 
+
     <main class="main">
+
       <div class="heading">
+
         <div>
           <h1>Panel de evaluación</h1>
-          <p class="muted">Consulta tus asignaciones y registra las evaluaciones correspondientes.</p>
+
+          <p class="muted">
+            Consulta tus asignaciones y registra las evaluaciones correspondientes.
+          </p>
         </div>
-        <span class="role-chip" id="rolUsuario">Verificando rol…</span>
+
+        <span class="role-chip" id="rolUsuario">
+          Verificando rol…
+        </span>
+
       </div>
 
-      <div id="estado" class="status" role="status" aria-live="polite"></div>
+
+      <div
+        id="estado"
+        class="status"
+        role="status"
+        aria-live="polite"
+      ></div>
+
 
       <section class="summary">
-        <article><span>Proyectos asignados</span><strong id="totalAsignados">—</strong></article>
-        <article><span>Evaluaciones completadas</span><strong id="totalCompletadas">—</strong></article>
-        <article><span>Evaluaciones pendientes</span><strong id="totalPendientes">—</strong></article>
+
+        <article>
+          <span>Proyectos asignados</span>
+          <strong id="totalAsignados">—</strong>
+        </article>
+
+        <article>
+          <span>Evaluaciones completadas</span>
+          <strong id="totalCompletadas">—</strong>
+        </article>
+
+        <article>
+          <span>Evaluaciones pendientes</span>
+          <strong id="totalPendientes">—</strong>
+        </article>
+
       </section>
+
 
       <section class="card">
+
         <h2>Mis proyectos asignados</h2>
+
         <div id="listaProyectos" class="project-list">
-          <div class="empty">Cargando asignaciones…</div>
+
+          <div class="empty">
+            Cargando asignaciones…
+          </div>
+
         </div>
+
       </section>
+
 
       <section class="card qr-card" id="panelQR">
+
         <h2>Control de asistencia mediante QR</h2>
+
         <p>
-          Esta función está disponible exclusivamente para el evaluador universal.
-          Permite registrar la asistencia del líder del proyecto mediante la lectura
-          del código QR de su cédula. No se almacenan fotografías de documentos.
+          Esta función está disponible exclusivamente para el
+          evaluador universal. Permite registrar la asistencia
+          del líder del proyecto mediante la lectura del código
+          QR de su cédula. No se almacenan fotografías de documentos.
         </p>
-        <a href="asistencia.html">Abrir lector QR de asistencia</a>
+
+        <a href="asistencia.html">
+          Abrir lector QR de asistencia
+        </a>
+
       </section>
+
     </main>
+
   </div>
 
+
+  <script src="js/api.js"></script>
+
   <script>
-    "use strict";
+  "use strict";
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
-    const SESSION_KEY = "feria2027_sesion";
+  /* =====================================================
+     PANEL DE EVALUACIÓN
+     AUTENTICACIÓN CENTRAL FERIA_API
+  ===================================================== */
 
-    function leerSesion() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      } catch (_) {
-        return null;
+  const EVALUADOR_ROLES = [
+    "EVALUADOR",
+    "EVALUADOR_UNIVERSAL"
+  ];
+
+  let sesionEvaluador = null;
+
+
+  /* =====================================================
+     MENSAJES
+  ===================================================== */
+
+  function mostrarEstado(texto, tipo = "info") {
+
+    const elemento = document.getElementById("estado");
+
+    elemento.textContent = texto;
+
+    elemento.className = "status show " + tipo;
+
+  }
+
+
+  /* =====================================================
+     COMUNICACIÓN CON EL BACKEND
+  ===================================================== */
+
+  async function llamarAPIEvaluador(accion, extra = {}) {
+
+    if (!sesionEvaluador?.token) {
+
+      throw new Error(
+        "La sesión de evaluación no está disponible."
+      );
+
+    }
+
+    const respuesta = await FERIA_API.ejecutar(
+      accion,
+      {
+        ...extra,
+        tokenSesion: sesionEvaluador.token
       }
+    );
+
+    return FERIA_API.obtenerDatos(respuesta);
+
+  }
+
+
+  /* =====================================================
+     PROTECCIÓN DE TEXTO HTML
+  ===================================================== */
+
+  function escaparHTML(valor) {
+
+    return String(valor ?? "").replace(
+      /[&<>"']/g,
+      caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[caracter]
+    );
+
+  }
+
+
+  /* =====================================================
+     OBTENER LISTA DE PROYECTOS
+  ===================================================== */
+
+  function obtenerArray(datos) {
+
+    if (Array.isArray(datos)) {
+      return datos;
     }
 
-    function mostrarEstado(texto, tipo) {
-      const el = document.getElementById("estado");
-      el.textContent = texto;
-      el.className = "status show " + tipo;
+    if (Array.isArray(datos.asignaciones)) {
+      return datos.asignaciones;
     }
 
-    async function llamarAPI(accion, extra = {}) {
-      const sesion = leerSesion();
-      if (!sesion?.token) throw new Error("Sesión no válida. Inicia sesión nuevamente.");
+    if (Array.isArray(datos.proyectos)) {
+      return datos.proyectos;
+    }
 
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({accion, token:sesion.token, ...extra})
-      });
+    if (Array.isArray(datos.registros)) {
+      return datos.registros;
+    }
 
-      if (!response.ok) throw new Error("No se pudo conectar con el servidor.");
-      const result = await response.json();
-      if (!result || result.correcto !== true) {
-        throw new Error(result?.mensaje || "No se pudieron obtener las asignaciones.");
+    return [];
+
+  }
+
+
+  /* =====================================================
+     MOSTRAR PROYECTOS
+  ===================================================== */
+
+  function renderizarProyectos(datos) {
+
+    const proyectos = obtenerArray(datos);
+
+    const contenedor = document.getElementById("listaProyectos");
+
+
+    document.getElementById("totalAsignados").textContent =
+      proyectos.length;
+
+
+    const completadas = proyectos.filter(proyecto =>
+
+      proyecto.evaluacionCompletada === true ||
+
+      String(
+        proyecto.estadoEvaluacion ||
+        proyecto.estado ||
+        ""
+      ).toUpperCase() === "COMPLETADA"
+
+    ).length;
+
+
+    document.getElementById("totalCompletadas").textContent =
+      completadas;
+
+
+    document.getElementById("totalPendientes").textContent =
+      Math.max(0, proyectos.length - completadas);
+
+
+    if (!proyectos.length) {
+
+      contenedor.innerHTML =
+        '<div class="empty">Todavía no tienes proyectos asignados.</div>';
+
+      return;
+
+    }
+
+
+    contenedor.innerHTML = proyectos.map(proyecto => {
+
+      const codigo =
+        proyecto.codigoProyecto ||
+        proyecto.codigo ||
+        "";
+
+      const nombre =
+        proyecto.nombreProyecto ||
+        proyecto.nombre ||
+        "Proyecto sin título";
+
+      const area =
+        proyecto.areaCientifica ||
+        proyecto.area ||
+        "Área no especificada";
+
+      const nivel =
+        proyecto.nivel ||
+        proyecto.nivelParticipacion ||
+        "No especificado";
+
+      const estado =
+        proyecto.estadoEvaluacion ||
+        proyecto.estado ||
+        "Pendiente";
+
+
+      return `
+        <article class="project">
+
+          <div>
+
+            <h3>${escaparHTML(nombre)}</h3>
+
+            <p>
+              Código: ${escaparHTML(codigo)}
+              · ${escaparHTML(area)}
+              · ${escaparHTML(nivel)}
+            </p>
+
+            <p>
+              Estado de evaluación: ${escaparHTML(estado)}
+            </p>
+
+          </div>
+
+          <a href="evaluacion.html?codigo=${encodeURIComponent(codigo)}">
+            Abrir evaluación
+          </a>
+
+        </article>
+      `;
+
+    }).join("");
+
+  }
+
+
+  /* =====================================================
+     CARGAR ASIGNACIONES
+  ===================================================== */
+
+  async function cargarAsignaciones() {
+
+    const contenedor =
+      document.getElementById("listaProyectos");
+
+
+    contenedor.innerHTML =
+      '<div class="empty">Cargando asignaciones…</div>';
+
+
+    try {
+
+      const datos = await llamarAPIEvaluador(
+        "evaluadorListarAsignaciones"
+      );
+
+      renderizarProyectos(datos);
+
+    } catch (error) {
+
+      contenedor.innerHTML =
+        '<div class="empty">No fue posible cargar las asignaciones.</div>';
+
+      mostrarEstado(
+        FERIA_API.obtenerError(error),
+        "error"
+      );
+
+    }
+
+  }
+
+
+  /* =====================================================
+     CERRAR SESIÓN
+  ===================================================== */
+
+  async function cerrarSesionEvaluador() {
+
+    const token = sesionEvaluador?.token;
+
+
+    try {
+
+      if (token) {
+
+        await FERIA_API.ejecutar(
+          "cerrarSesion",
+          {
+            tokenSesion: token
+          }
+        );
+
       }
-      return result.datos || {};
-    }
 
-    function escaparHTML(valor) {
-      return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-      })[caracter]);
-    }
+    } catch (error) {
 
-    function obtenerArray(datos) {
-      if (Array.isArray(datos)) return datos;
-      return datos.asignaciones || datos.proyectos || datos.registros || [];
-    }
+      // Se elimina la sesión local aunque falle la comunicación.
 
-    function renderizarProyectos(datos) {
-      const proyectos = obtenerArray(datos);
-      const contenedor = document.getElementById("listaProyectos");
+    } finally {
 
-      document.getElementById("totalAsignados").textContent = proyectos.length;
+      FERIA_API.cerrarSesionLocal("evaluator");
 
-      const completadas = proyectos.filter(p =>
-        p.evaluacionCompletada === true ||
-        String(p.estadoEvaluacion || p.estado || "").toUpperCase() === "COMPLETADA"
-      ).length;
-
-      document.getElementById("totalCompletadas").textContent = completadas;
-      document.getElementById("totalPendientes").textContent =
-        Math.max(0, proyectos.length - completadas);
-
-      if (!proyectos.length) {
-        contenedor.innerHTML = '<div class="empty">Todavía no tienes proyectos asignados.</div>';
-        return;
-      }
-
-      contenedor.innerHTML = proyectos.map(proyecto => {
-        const codigo = proyecto.codigoProyecto || proyecto.codigo || "";
-        const nombre = proyecto.nombreProyecto || proyecto.nombre || "Proyecto sin título";
-        const area = proyecto.areaCientifica || proyecto.area || "Área no especificada";
-        const nivel = proyecto.nivel || proyecto.nivelParticipacion || "No especificado";
-        const estado = proyecto.estadoEvaluacion || proyecto.estado || "Pendiente";
-
-        return `
-          <article class="project">
-            <div>
-              <h3>${escaparHTML(nombre)}</h3>
-              <p>Código: ${escaparHTML(codigo)} · ${escaparHTML(area)} · ${escaparHTML(nivel)}</p>
-              <p>Estado de evaluación: ${escaparHTML(estado)}</p>
-            </div>
-            <a href="evaluacion.html?codigo=${encodeURIComponent(codigo)}">Abrir evaluación</a>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function cargarAsignaciones() {
-      const contenedor = document.getElementById("listaProyectos");
-      contenedor.innerHTML = '<div class="empty">Cargando asignaciones…</div>';
-
-      try {
-        const datos = await llamarAPI("evaluadorListarAsignaciones");
-        renderizarProyectos(datos);
-      } catch (error) {
-        contenedor.innerHTML = '<div class="empty">No fue posible cargar las asignaciones.</div>';
-        mostrarEstado(error.message, "error");
-      }
-    }
-
-    async function cerrarSesion() {
-      try {
-        await llamarAPI("cerrarSesion");
-      } catch (_) {
-        // Se elimina la sesión local aunque falle la comunicación.
-      }
-      sessionStorage.removeItem(SESSION_KEY);
       window.location.replace("acceso-evaluador.html");
+
     }
 
-    function prepararPanel() {
-      const sesion = leerSesion();
-      const rol = String(sesion?.rol || "").toUpperCase();
+  }
 
-      if (!sesion?.token || !["EVALUADOR","EVALUADOR_UNIVERSAL"].includes(rol)) {
-        window.location.replace("acceso-evaluador.html");
-        return;
-      }
 
-      const usuario = sesion.usuario || {};
-      document.getElementById("nombreUsuario").textContent =
-        usuario.nombre || usuario.nombreCompleto || usuario.correo || "Evaluador";
+  /* =====================================================
+     INICIALIZAR PANEL
+  ===================================================== */
 
-      document.getElementById("rolUsuario").textContent =
-        rol === "EVALUADOR_UNIVERSAL" ? "Evaluador universal" : "Evaluador";
+  async function prepararPanelEvaluador() {
 
-      if (rol === "EVALUADOR_UNIVERSAL") {
-        document.getElementById("panelQR").classList.add("visible");
-      }
+    if (!window.FERIA_API) {
 
-      cargarAsignaciones();
+      mostrarEstado(
+        "No se pudo cargar la API central del portal.",
+        "error"
+      );
+
+      return;
+
     }
 
-    document.getElementById("btnSalir").addEventListener("click", cerrarSesion);
-    document.addEventListener("DOMContentLoaded", prepararPanel);
+
+    const token = FERIA_API.obtenerToken("evaluator");
+
+    const usuario = FERIA_API.obtenerUsuario("evaluator");
+
+    const rol = String(
+      usuario.rol || ""
+    ).trim().toUpperCase();
+
+
+    if (
+      !token ||
+      !EVALUADOR_ROLES.includes(rol)
+    ) {
+
+      FERIA_API.cerrarSesionLocal("evaluator");
+
+      window.location.replace("acceso-evaluador.html");
+
+      return;
+
+    }
+
+
+    sesionEvaluador = {
+      token,
+      usuario,
+      rol
+    };
+
+
+    /* Verificación real en Apps Script */
+
+    const valida = await FERIA_API.verificarSesion("evaluator");
+
+    if (!valida) {
+
+      window.location.replace("acceso-evaluador.html");
+
+      return;
+
+    }
+
+
+    document.getElementById("nombreUsuario").textContent =
+      usuario.nombre ||
+      usuario.nombreCompleto ||
+      usuario.correo ||
+      "Evaluador";
+
+
+    document.getElementById("rolUsuario").textContent =
+      rol === "EVALUADOR_UNIVERSAL"
+        ? "Evaluador universal"
+        : "Evaluador";
+
+
+    /* Acceso QR exclusivo del evaluador universal */
+
+    if (rol === "EVALUADOR_UNIVERSAL") {
+
+      document.getElementById("panelQR")
+        .classList.add("visible");
+
+    }
+
+
+    await cargarAsignaciones();
+
+  }
+
+
+  /* =====================================================
+     EVENTOS
+  ===================================================== */
+
+  document.getElementById("btnSalir").addEventListener(
+    "click",
+    cerrarSesionEvaluador
+  );
+
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    prepararPanelEvaluador
+  );
+
   </script>
+
 </body>
 </html>
