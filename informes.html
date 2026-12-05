@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,117 +6,399 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Informes | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1150px;margin:40px auto;padding:24px}
-    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
-    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-    .report{border:1px solid #e2e8f0;border-radius:12px;padding:18px}
-    .report h3{margin:0 0 10px}
-    .report p{color:#64748b}
-    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-    input,select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;min-width:600px;border-collapse:collapse}
-    th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
-    th{background:#f8fafc}
-    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+    .report-container{max-width:1200px;margin:30px auto;padding:0 18px}
+    .report-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .report-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+    .report-field{display:flex;flex-direction:column;gap:7px}
+    .report-field label{font-weight:600;font-size:14px}
+    .report-field input,.report-field select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .report-button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .report-button.secondary{background:#e8eef5;color:#123b66}
+    .report-button:disabled{opacity:.55;cursor:not-allowed}
+    .report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .report-muted{color:#64748b;font-size:13px}
+    .report-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .report-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .report-message.error{display:block;background:#fdecec;color:#922b2b}
+    .report-table-wrap{overflow-x:auto}
+    .report-table{width:100%;border-collapse:collapse;min-width:700px}
+    .report-table th,.report-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:13px}
+    .report-table th{background:#f5f7fa}
+    .report-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+    .report-kpi{background:#f4f7fb;border-radius:10px;padding:15px}
+    .report-kpi strong{display:block;font-size:25px;color:#123b66}
+    .report-kpi span{font-size:13px;color:#64748b}
+    @media(max-width:600px){.report-container{padding:0 10px}.report-card{padding:15px}}
+    @media print{
+      body{background:#fff!important}
+      .no-print,.report-header button,.report-actions,.report-filters{display:none!important}
+      .report-container{max-width:none;margin:0;padding:0}
+      .report-card{box-shadow:none;border:0;padding:5px}
+      .report-table{min-width:0}
+      .report-table th,.report-table td{font-size:10px;padding:6px}
+      h1{font-size:20px}
+    }
   </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="index.html">Feria Científica 2027</a>
-    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
-  </div>
-</header>
+  <main class="report-container">
+    <header class="report-header no-print">
+      <div>
+        <p class="report-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Informes institucionales</h1>
+        <p class="report-muted">Consulta, organiza y exporta información de la feria.</p>
+      </div>
+      <button class="report-button secondary" onclick="location.href='panel-admin.html'">Volver al panel</button>
+    </header>
 
-<main class="module">
-  <div class="head">
-    <div>
-      <p>DOCUMENTACIÓN INSTITUCIONAL</p>
-      <h1>Informes y documentos</h1>
-      <p>Consulta y generación de informes de la feria científica.</p>
-    </div>
-    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
-  </div>
+    <div id="mensaje" class="report-message no-print"></div>
 
-  <div class="notice">
-    <strong>Conexión pendiente:</strong> todavía no se generan archivos PDF ni se recuperan documentos de Google Drive.
-  </div>
+    <section class="report-card report-filters no-print">
+      <h2>Configuración del informe</h2>
+      <div class="report-grid">
+        <div class="report-field">
+          <label for="modulo">Tipo de informe *</label>
+          <select id="modulo">
+            <option value="PROYECTOS">Proyectos</option>
+            <option value="INTEGRANTES">Integrantes</option>
+            <option value="USUARIOS">Usuarios institucionales</option>
+            <option value="PROGRAMACION">Programación</option>
+            <option value="ASISTENCIA">Asistencia</option>
+            <option value="EVALUACIONES">Evaluaciones</option>
+            <option value="EDICIONES">Ediciones</option>
+          </select>
+        </div>
+        <div class="report-field">
+          <label for="fechaInicio">Desde</label>
+          <input type="date" id="fechaInicio">
+        </div>
+        <div class="report-field">
+          <label for="fechaFin">Hasta</label>
+          <input type="date" id="fechaFin">
+        </div>
+        <div class="report-field">
+          <label for="busqueda">Buscar en resultados</label>
+          <input type="search" id="busqueda" placeholder="Código, nombre, estado..." oninput="renderizarTabla()">
+        </div>
+      </div>
+      <div class="report-actions">
+        <button class="report-button" id="btnGenerar" onclick="generarInforme()">Generar informe</button>
+        <button class="report-button secondary" onclick="limpiarFiltros()">Limpiar filtros</button>
+      </div>
+      <p class="report-muted">Los módulos sensibles, como evaluaciones y datos personales, solo estarán disponibles si el servidor autoriza la consulta.</p>
+    </section>
 
-  <section class="card">
-    <h2>Tipos de informes</h2>
-    <div class="grid">
-      <article class="report">
-        <h3>Informe general</h3>
-        <p>Resumen de participación, proyectos inscritos y resultados generales.</p>
-      </article>
-      <article class="report">
-        <h3>Informe de evaluaciones</h3>
-        <p>Consolidado de las calificaciones y evaluaciones registradas.</p>
-      </article>
-      <article class="report">
-        <h3>Informe por área</h3>
-        <p>Información organizada según las áreas científicas participantes.</p>
-      </article>
-      <article class="report">
-        <h3>Informe de evaluadores</h3>
-        <p>Distribución de asignaciones y estado de las evaluaciones.</p>
-      </article>
-      <article class="report">
-        <h3>Informe de participantes</h3>
-        <p>Relación de proyectos y equipos inscritos.</p>
-      </article>
-      <article class="report">
-        <h3>Resultados finales</h3>
-        <p>Consolidado de resultados y reconocimientos autorizados.</p>
-      </article>
-    </div>
-  </section>
+    <section class="report-card" id="areaInforme">
+      <div class="report-header">
+        <div>
+          <h2 id="tituloInforme">Informe institucional</h2>
+          <p class="report-muted" id="subtituloInforme">Genera un informe para visualizar sus resultados.</p>
+        </div>
+      </div>
 
-  <section class="card">
-    <h2>Generación de informes</h2>
-    <div class="filters">
-      <select aria-label="Seleccionar edición">
-        <option value="">Seleccionar edición</option>
-        <option>Feria Científica 2027</option>
-      </select>
-      <select aria-label="Tipo de informe">
-        <option value="">Tipo de informe</option>
-        <option>General</option>
-        <option>Evaluaciones</option>
-        <option>Por área</option>
-        <option>Evaluadores</option>
-        <option>Participantes</option>
-        <option>Resultados finales</option>
-      </select>
-    </div>
-    <p>La generación de documentos estará disponible cuando se conecte el servidor.</p>
-  </section>
+      <div class="report-summary">
+        <div class="report-kpi"><span>Registros encontrados</span><strong id="totalRegistros">0</strong></div>
+        <div class="report-kpi"><span>Tipo de informe</span><strong id="tipoInforme" style="font-size:17px">—</strong></div>
+        <div class="report-kpi"><span>Fecha de generación</span><strong id="fechaInforme" style="font-size:15px">—</strong></div>
+      </div>
 
-  <section class="card">
-    <h2>Documentos generados</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Documento</th>
-            <th>Edición</th>
-            <th>Fecha</th>
-            <th>Generado por</th>
-            <th>Archivo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="5">No hay documentos disponibles.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</main>
-<script src="js/main.js"></script>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead id="encabezadoTabla">
+            <tr><th>Información</th></tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+            <tr><td>Selecciona un informe y pulsa Generar informe.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="report-card no-print">
+      <h2>Exportar informe</h2>
+      <p class="report-muted">Puedes descargar los datos filtrados como CSV, compatible con Excel, o imprimir el informe y seleccionar «Guardar como PDF».</p>
+      <div class="report-actions">
+        <button class="report-button" id="btnCSV" onclick="exportarCSV()" disabled>Exportar a CSV / Excel</button>
+        <button class="report-button secondary" id="btnPDF" onclick="imprimirPDF()" disabled>Imprimir / Guardar PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    let registrosOriginales=[];
+    let registrosFiltrados=[];
+    let columnas=[];
+    let moduloActual="";
+
+    const CONFIGURACION={
+      PROYECTOS:{
+        titulo:"Informe de proyectos",
+        columnas:[
+          ["codigo","Código"],
+          ["nombreProyecto","Proyecto"],
+          ["areaCientifica","Área científica"],
+          ["nivelParticipacion","Nivel"],
+          ["estado","Estado"],
+          ["fechaInscripcion","Fecha de inscripción"]
+        ]
+      },
+      INTEGRANTES:{
+        titulo:"Informe de integrantes",
+        columnas:[
+          ["codigoProyecto","Código del proyecto"],
+          ["nombreCompleto","Nombre completo"],
+          ["cedula","Cédula"],
+          ["tipo","Tipo"]
+        ]
+      },
+      USUARIOS:{
+        titulo:"Informe de usuarios institucionales",
+        columnas:[
+          ["nombre","Nombre"],
+          ["correo","Correo"],
+          ["rol","Rol"],
+          ["estado","Estado"]
+        ]
+      },
+      PROGRAMACION:{
+        titulo:"Informe de programación",
+        columnas:[
+          ["codigoProyecto","Código"],
+          ["nombreProyecto","Proyecto"],
+          ["fecha","Fecha"],
+          ["horaInicio","Hora"],
+          ["jornada","Jornada"],
+          ["ubicacion","Ubicación"],
+          ["stand","Stand"],
+          ["estado","Estado"]
+        ]
+      },
+      ASISTENCIA:{
+        titulo:"Informe de asistencia",
+        columnas:[
+          ["codigoProyecto","Código del proyecto"],
+          ["nombreProyecto","Proyecto"],
+          ["cedulaLider","Cédula del líder"],
+          ["fecha","Fecha"],
+          ["hora","Hora"],
+          ["responsable","Responsable"]
+        ]
+      },
+      EVALUACIONES:{
+        titulo:"Informe de evaluaciones",
+        columnas:[
+          ["codigoProyecto","Código"],
+          ["nombreProyecto","Proyecto"],
+          ["evaluador","Evaluador"],
+          ["total","Puntuación"],
+          ["fecha","Fecha de evaluación"],
+          ["estado","Estado"]
+        ]
+      },
+      EDICIONES:{
+        titulo:"Informe de ediciones",
+        columnas:[
+          ["nombre","Nombre"],
+          ["anio","Año"],
+          ["fechaInicio","Fecha de inicio"],
+          ["fechaCierre","Fecha de cierre"],
+          ["estado","Estado"]
+        ]
+      }
+    };
+
+    function escapar(v){
+      return String(v??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
+
+    function mostrarMensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="report-message no-print "+tipo;
+    }
+
+    function obtenerLista(resultado,modulo){
+      const datos=FERIA_API.obtenerDatos(resultado);
+      const clave=modulo.toLowerCase();
+      for(const k of [clave,"registros","lista","items"]){
+        if(Array.isArray(datos[k])) return datos[k];
+      }
+      return Array.isArray(resultado)?resultado:[];
+    }
+
+    function obtenerFecha(r){
+      return r.fechaInscripcion||r.fechaRegistro||r.fecha||r.fechaHora||r.creadoEn||"";
+    }
+
+    function filtrarRegistros(){
+      const texto=document.getElementById("busqueda").value.trim().toLowerCase();
+      const desde=document.getElementById("fechaInicio").value;
+      const hasta=document.getElementById("fechaFin").value;
+
+      registrosFiltrados=registrosOriginales.filter(r=>{
+        const contenido=Object.values(r).join(" ").toLowerCase();
+        if(texto&&!contenido.includes(texto)) return false;
+
+        const fecha=String(obtenerFecha(r)).slice(0,10);
+        if(desde&&fecha&&fecha<desde) return false;
+        if(hasta&&fecha&&fecha>hasta) return false;
+
+        return true;
+      });
+    }
+
+    function renderizarTabla(){
+      if(!moduloActual) return;
+      filtrarRegistros();
+
+      const config=CONFIGURACION[moduloActual];
+      document.getElementById("encabezadoTabla").innerHTML=
+        "<tr>"+columnas.map(c=>`<th>${escapar(c[1])}</th>`).join("")+"</tr>";
+
+      const tbody=document.getElementById("cuerpoTabla");
+      if(!registrosFiltrados.length){
+        tbody.innerHTML=`<tr><td colspan="${columnas.length}">No hay registros que coincidan con los filtros.</td></tr>`;
+      }else{
+        tbody.innerHTML=registrosFiltrados.map(r=>
+          "<tr>"+columnas.map(c=>`<td>${escapar(r[c[0]])}</td>`).join("")+"</tr>"
+        ).join("");
+      }
+
+      document.getElementById("totalRegistros").textContent=
+        registrosFiltrados.length.toLocaleString("es-PA");
+      document.getElementById("tipoInforme").textContent=moduloActual;
+    }
+
+    async function generarInforme(){
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token){
+        mostrarMensaje("No hay una sesión administrativa activa.","error");
+        return;
+      }
+
+      const modulo=document.getElementById("modulo").value;
+      const desde=document.getElementById("fechaInicio").value;
+      const hasta=document.getElementById("fechaFin").value;
+
+      if(desde&&hasta&&desde>hasta){
+        mostrarMensaje("La fecha inicial no puede ser posterior a la fecha final.","error");
+        return;
+      }
+
+      const boton=document.getElementById("btnGenerar");
+      boton.disabled=true;
+      boton.textContent="Generando...";
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminListar",{
+          tokenSesion:token,
+          modulo,
+          filtros:{fechaInicio:desde,fechaFin:hasta}
+        });
+
+        registrosOriginales=obtenerLista(resultado,modulo);
+        moduloActual=modulo;
+        columnas=CONFIGURACION[modulo].columnas;
+
+        document.getElementById("tituloInforme").textContent=
+          CONFIGURACION[modulo].titulo;
+        document.getElementById("subtituloInforme").textContent=
+          "Información consultada desde la base de datos institucional.";
+        document.getElementById("fechaInforme").textContent=
+          new Date().toLocaleDateString("es-PA",{timeZone:"America/Panama"});
+
+        renderizarTabla();
+
+        document.getElementById("btnCSV").disabled=false;
+        document.getElementById("btnPDF").disabled=false;
+
+        mostrarMensaje("Informe generado correctamente.","success");
+      }catch(error){
+        registrosOriginales=[];
+        registrosFiltrados=[];
+        moduloActual="";
+        document.getElementById("cuerpoTabla").innerHTML=
+          '<tr><td>No fue posible generar el informe.</td></tr>';
+        document.getElementById("btnCSV").disabled=true;
+        document.getElementById("btnPDF").disabled=true;
+        mostrarMensaje(error.message||"Error al generar el informe.","error");
+      }finally{
+        boton.disabled=false;
+        boton.textContent="Generar informe";
+      }
+    }
+
+    function descargarArchivo(contenido,nombre,tipo){
+      const blob=new Blob([contenido],{type:tipo});
+      const url=URL.createObjectURL(blob);
+      const enlace=document.createElement("a");
+      enlace.href=url;
+      enlace.download=nombre;
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportarCSV(){
+      if(!registrosFiltrados.length||!columnas.length){
+        mostrarMensaje("No hay registros para exportar.","error");
+        return;
+      }
+
+      const separar=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+      const filas=[
+        columnas.map(c=>separar(c[1])).join(","),
+        ...registrosFiltrados.map(r=>
+          columnas.map(c=>separar(r[c[0]])).join(",")
+        )
+      ];
+
+      const contenido="\uFEFF"+filas.join("\r\n");
+      const fecha=new Date().toISOString().slice(0,10);
+      descargarArchivo(contenido,"Feria2027_"+moduloActual+"_"+fecha+".csv","text/csv;charset=utf-8");
+      mostrarMensaje("Archivo CSV generado correctamente.","success");
+    }
+
+    function imprimirPDF(){
+      if(!registrosFiltrados.length){
+        mostrarMensaje("No hay información para imprimir.","error");
+        return;
+      }
+      window.print();
+    }
+
+    function limpiarFiltros(){
+      document.getElementById("fechaInicio").value="";
+      document.getElementById("fechaFin").value="";
+      document.getElementById("busqueda").value="";
+      renderizarTabla();
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      document.getElementById("modulo").addEventListener("change",()=>{
+        registrosOriginales=[];
+        registrosFiltrados=[];
+        moduloActual="";
+        columnas=[];
+        document.getElementById("cuerpoTabla").innerHTML=
+          '<tr><td>Genera el informe para visualizar los resultados.</td></tr>';
+        document.getElementById("encabezadoTabla").innerHTML=
+          "<tr><th>Información</th></tr>";
+        document.getElementById("totalRegistros").textContent="0";
+        document.getElementById("tipoInforme").textContent="—";
+        document.getElementById("fechaInforme").textContent="—";
+        document.getElementById("btnCSV").disabled=true;
+        document.getElementById("btnPDF").disabled=true;
+      });
+    });
+  </script>
 </body>
 </html>
