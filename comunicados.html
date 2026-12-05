@@ -2,152 +2,353 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<meta name="description" content="Información sobre las comunicaciones oficiales de la Feria Científica 2027.">
-<title>Comunicaciones oficiales | Feria Científica 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<style>
-.page-hero{background:var(--navy);color:white;padding:65px 0}
-.page-hero h1{font-family:var(--font-heading);font-size:clamp(38px,5vw,58px);font-weight:500;margin-top:15px}
-.page-hero p{max-width:700px;color:#d8e0e6;font-size:14px;line-height:1.9;margin-top:15px}
-.communication-section{padding:65px 0 90px;background:var(--cream)}
-.communication-wrap{max-width:950px;margin:auto}
-.intro-heading{margin-bottom:30px}
-.intro-heading h2{font-family:var(--font-heading);font-size:31px;color:var(--navy);font-weight:500;margin-top:10px}
-.intro-heading p{font-size:13px;color:var(--gray);line-height:1.9;margin-top:10px}
-.communication-card{background:white;border:1px solid var(--gray-light);padding:28px;margin-bottom:18px}
-.communication-card h3{font-family:var(--font-heading);font-size:22px;color:var(--navy);font-weight:500;margin-bottom:10px}
-.communication-card p{font-size:13px;color:var(--gray);line-height:1.9}
-.mail-types{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
-.mail-type{padding:19px;background:#f8f9f8;border:1px solid #e9ece8}
-.mail-type strong{display:block;color:var(--navy);font-size:13px;margin-bottom:7px}
-.mail-type span{font-size:11px;color:var(--gray);line-height:1.8}
-.mail-icon{font-size:24px;color:var(--gold);margin-bottom:12px}
-.note{padding:18px 20px;background:#fbf6eb;border-left:3px solid var(--gold);font-size:12px;color:#705d3d;line-height:1.8;margin-top:20px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-@media(max-width:650px){.mail-types{grid-template-columns:1fr}.communication-card{padding:22px 18px}.communication-section{padding:45px 0 65px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de comunicaciones | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .com-container{max-width:1150px;margin:30px auto;padding:0 18px}
+    .com-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .com-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .com-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .com-field{display:flex;flex-direction:column;gap:7px}
+    .com-field label{font-weight:600;font-size:14px}
+    .com-field input,.com-field select,.com-field textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .com-field textarea{min-height:150px;resize:vertical}
+    .com-button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .com-button.secondary{background:#e8eef5;color:#123b66}
+    .com-button.danger{background:#a52a2a}
+    .com-button:disabled{opacity:.55;cursor:not-allowed}
+    .com-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .com-muted{color:#64748b;font-size:13px}
+    .com-message{display:none;padding:12px;border-radius:8px;margin:12px 0}
+    .com-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .com-message.error{display:block;background:#fdecec;color:#922b2b}
+    .com-warning{padding:13px;background:#fff7e6;border:1px solid #f2d49a;border-radius:9px;color:#76520a;font-size:13px}
+    .com-table-wrap{overflow-x:auto}
+    .com-table{width:100%;border-collapse:collapse;min-width:650px}
+    .com-table th,.com-table td{padding:11px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:13px}
+    .com-table th{background:#f5f7fa}
+    .com-recipient-list{max-height:300px;overflow:auto;border:1px solid #e5e7eb;border-radius:9px;padding:10px}
+    .com-recipient{display:flex;gap:10px;align-items:flex-start;padding:9px;border-bottom:1px solid #edf0f3}
+    .com-recipient:last-child{border-bottom:0}
+    .com-recipient input{margin-top:4px}
+    .com-recipient span{display:block}
+    .com-count{font-weight:700;color:#123b66}
+    @media(max-width:600px){.com-container{padding:0 10px}.com-card{padding:15px}}
+  </style>
 </head>
 <body>
+  <main class="com-container">
+    <header class="com-header">
+      <div>
+        <p class="com-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Centro de comunicaciones</h1>
+        <p class="com-muted">Envío manual de correos institucionales.</p>
+      </div>
+      <button class="com-button secondary" onclick="location.href='panel-admin.html'">Volver al panel</button>
+    </header>
 
-<div class="topbar">
-<div class="container topbar-content">
-<span>Instituto Benigno Jiménez Garay</span>
-<span>Feria Científica 2027</span>
-</div>
-</div>
+    <div id="mensaje" class="com-message"></div>
 
-<header class="site-header">
-<div class="container header-content">
-<a href="index.html" class="brand">
-<div class="brand-symbol"><span>FC</span><small>2027</small></div>
-<div class="brand-text">
-<strong>FERIA CIENTÍFICA</strong>
-<span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
-</div>
-</a>
-<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
-<nav class="main-navigation" id="mainNavigation">
-<a href="index.html" class="nav-link">Inicio</a>
-<a href="convocatoria.html" class="nav-link">Convocatoria</a>
-<a href="areas.html" class="nav-link">Áreas científicas</a>
-<a href="inscripcion.html" class="nav-link">Inscripciones</a>
-<a href="consulta.html" class="nav-link">Consultar proyecto</a>
-<a href="correcciones.html" class="nav-link">Correcciones</a>
-</nav>
-</div>
-</header>
+    <section class="com-card">
+      <h2>Nuevo comunicado</h2>
+      <div class="com-warning">
+        Este módulo envía comunicaciones manuales. No reemplaza los cuatro correos automáticos: inscripción recibida, aprobación, rechazo y solicitud de corrección. Los destinatarios recibirán el mensaje una sola vez por envío confirmado, según la validación del servidor.
+      </div>
 
-<main>
-<section class="page-hero">
-<div class="container">
-<span class="section-label light-label">INFORMACIÓN INSTITUCIONAL</span>
-<h1>Comunicaciones oficiales</h1>
-<p>La Feria Científica 2027 utilizará el correo electrónico como medio de comunicación oficial con los participantes registrados.</p>
-</div>
-</section>
+      <form id="formComunicado">
+        <div class="com-grid" style="margin-top:18px">
+          <div class="com-field">
+            <label for="segmento">Segmento de destinatarios *</label>
+            <select id="segmento" required>
+              <option value="SELECCION_MANUAL">Selección manual</option>
+              <option value="LIDERES">Líderes de proyectos</option>
+              <option value="EVALUADORES">Evaluadores</option>
+              <option value="ADMINISTRADORES">Administradores</option>
+              <option value="TODOS_ACTIVOS">Todos los usuarios activos autorizados</option>
+            </select>
+          </div>
+          <div class="com-field">
+            <label for="asunto">Asunto del correo *</label>
+            <input id="asunto" required maxlength="180" placeholder="Asunto del comunicado">
+          </div>
+        </div>
 
-<section class="communication-section">
-<div class="container communication-wrap">
+        <div class="com-field" style="margin-top:18px">
+          <label>Destinatarios individuales</label>
+          <p class="com-muted">La selección manual permite escoger destinatarios específicos. Para los segmentos, el servidor determinará los destinatarios elegibles.</p>
+          <div class="com-actions" style="margin:0 0 10px">
+            <button class="com-button secondary" type="button" onclick="seleccionarTodos(true)">Seleccionar todos</button>
+            <button class="com-button secondary" type="button" onclick="seleccionarTodos(false)">Quitar selección</button>
+            <button class="com-button secondary" type="button" onclick="cargarDestinatarios()">Actualizar destinatarios</button>
+          </div>
+          <div id="listaDestinatarios" class="com-recipient-list">
+            <p class="com-muted">Cargando destinatarios...</p>
+          </div>
+          <p class="com-muted">Seleccionados: <span id="totalSeleccionados" class="com-count">0</span></p>
+        </div>
 
-<div class="intro-heading">
-<span class="section-label">COMUNICACIÓN DIRECTA</span>
-<h2>Información importante para los participantes</h2>
-<p>Los mensajes relacionados con el estado de inscripción y las decisiones administrativas serán enviados al correo electrónico registrado por el líder del proyecto.</p>
-</div>
+        <div class="com-field" style="margin-top:18px">
+          <label for="mensajeCorreo">Contenido del comunicado *</label>
+          <textarea id="mensajeCorreo" required maxlength="12000" placeholder="Escribe aquí el contenido del correo institucional."></textarea>
+        </div>
 
-<article class="communication-card">
-<div class="mail-icon">✉</div>
-<h3>Notificaciones automáticas</h3>
-<p>El sistema enviará correos electrónicos al líder del proyecto cuando se produzcan los siguientes eventos:</p>
+        <div class="com-field" style="margin-top:18px">
+          <label for="adjuntos">Archivos adjuntos (opcional)</label>
+          <input type="file" id="adjuntos" multiple>
+          <p class="com-muted">Se admite un máximo de 5 MB en total por envío. El servidor deberá verificar el tipo, tamaño y seguridad de cada archivo.</p>
+          <div id="listaAdjuntos" class="com-muted"></div>
+        </div>
 
-<div class="mail-types">
-<div class="mail-type">
-<strong>01. Inscripción recibida</strong>
-<span>Confirmación de que el sistema recibió la inscripción del proyecto.</span>
-</div>
+        <div class="com-actions">
+          <button class="com-button" id="btnEnviar" type="submit">Enviar comunicado</button>
+          <button class="com-button secondary" type="reset">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
 
-<div class="mail-type">
-<strong>02. Proyecto aprobado</strong>
-<span>Comunicación oficial de aprobación del proyecto.</span>
-</div>
+    <section class="com-card">
+      <div class="com-header">
+        <div>
+          <h2>Historial de comunicados</h2>
+          <p class="com-muted">Registro de envíos manuales y sus resultados.</p>
+        </div>
+        <button class="com-button secondary" onclick="cargarHistorial()">Actualizar historial</button>
+      </div>
 
-<div class="mail-type">
-<strong>03. Proyecto rechazado</strong>
-<span>Comunicación de la decisión administrativa correspondiente.</span>
-</div>
+      <div class="com-table-wrap">
+        <table class="com-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Asunto</th>
+              <th>Segmento</th>
+              <th>Destinatarios</th>
+              <th>Enviados</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaHistorial">
+            <tr><td colspan="6">Cargando historial...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-<div class="mail-type">
-<strong>04. Solicitud de corrección</strong>
-<span>Notificación para consultar las observaciones y entregar los documentos requeridos.</span>
-</div>
-</div>
-</article>
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
 
-<article class="communication-card">
-<div class="mail-icon">◎</div>
-<h3>Comunicados institucionales</h3>
-<p>La administración podrá enviar comunicaciones generales por correo electrónico a los destinatarios registrados. Estos envíos podrán dirigirse a grupos específicos o a destinatarios seleccionados, según la finalidad del mensaje.</p>
-<p>La plataforma no tendrá un muro público de avisos ni un sistema de notificaciones internas para participantes.</p>
-</article>
+    let destinatarios=[];
+    let historial=[];
 
-<article class="communication-card">
-<div class="mail-icon">✓</div>
-<h3>Recomendaciones</h3>
-<ul style="padding-left:20px;margin-top:12px;color:var(--gray);font-size:12px;line-height:2">
-<li>Escribe correctamente el correo electrónico durante la inscripción.</li>
-<li>Revisa periódicamente la bandeja de entrada.</li>
-<li>Comprueba también la carpeta de correo no deseado.</li>
-<li>Conserva los mensajes oficiales relacionados con tu proyecto.</li>
-<li>Guarda el código único de inscripción para consultar tu expediente.</li>
-</ul>
-</article>
+    function escapar(v){
+      return String(v??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
 
-<div class="note">
-<strong>Importante:</strong> la recepción de un correo electrónico depende también del servicio de correo del destinatario. Para verificar el estado de un proyecto, utiliza siempre el código de inscripción en la consulta oficial.
-</div>
+    function mostrarMensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="com-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
 
-<div class="actions">
-<a href="consulta.html" class="btn btn-primary">Consultar proyecto <span>→</span></a>
-<a href="correcciones.html" class="btn btn-outline" style="color:var(--navy);border-color:var(--navy)">Entregar correcciones</a>
-</div>
+    function datosDe(resultado){
+      return FERIA_API.obtenerDatos(resultado);
+    }
 
-</div>
-</section>
-</main>
+    function listaDe(resultado,claves){
+      const datos=datosDe(resultado);
+      for(const clave of claves){
+        if(Array.isArray(datos[clave])) return datos[clave];
+      }
+      return Array.isArray(resultado)?resultado:[];
+    }
 
-<footer class="site-footer">
-<div class="container footer-bottom-content">
-<span>© 2027 Instituto Benigno Jiménez Garay.</span>
-<span>FERIA CIENTÍFICA 2027</span>
-</div>
-</footer>
+    function actualizarContador(){
+      const cantidad=document.querySelectorAll(".destinatario-check:checked").length;
+      document.getElementById("totalSeleccionados").textContent=cantidad;
+    }
 
-<script src="js/main.js" defer></script>
+    function renderizarDestinatarios(){
+      const contenedor=document.getElementById("listaDestinatarios");
+      if(!destinatarios.length){
+        contenedor.innerHTML='<p class="com-muted">No hay destinatarios disponibles.</p>';
+        actualizarContador();
+        return;
+      }
+
+      contenedor.innerHTML=destinatarios.map((d,i)=>{
+        const id=d.id||d.ID||d.usuarioId||d.codigoProyecto||"";
+        const nombre=d.nombreCompleto||d.nombre||d.nombreLider||"Destinatario";
+        const correo=d.correo||d.email||"";
+        const rol=d.rol||d.tipo||"";
+        return `<label class="com-recipient">
+          <input class="destinatario-check" type="checkbox" value="${escapar(id)}" onchange="actualizarContador()">
+          <span><strong>${escapar(nombre)}</strong><br>
+          <span class="com-muted">${escapar(correo)} · ${escapar(rol)}</span></span>
+        </label>`;
+      }).join("");
+
+      actualizarContador();
+    }
+
+    function seleccionarTodos(valor){
+      document.querySelectorAll(".destinatario-check").forEach(c=>c.checked=valor);
+      actualizarContador();
+    }
+
+    async function cargarDestinatarios(){
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token) return;
+
+      document.getElementById("listaDestinatarios").innerHTML=
+        '<p class="com-muted">Consultando destinatarios...</p>';
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminListarDestinatariosComunicado",{
+          tokenSesion:token
+        });
+        destinatarios=listaDe(resultado,["destinatarios","usuarios","lideres","registros"]);
+        renderizarDestinatarios();
+      }catch(error){
+        document.getElementById("listaDestinatarios").innerHTML=
+          '<p class="com-muted">No fue posible cargar los destinatarios. Comprueba los permisos o inténtalo nuevamente.</p>';
+      }
+    }
+
+    async function cargarHistorial(){
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token) return;
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminListarComunicados",{
+          tokenSesion:token
+        });
+        historial=listaDe(resultado,["comunicados","historial","registros"]);
+        renderizarHistorial();
+      }catch(error){
+        document.getElementById("tablaHistorial").innerHTML=
+          '<tr><td colspan="6">No fue posible consultar el historial.</td></tr>';
+      }
+    }
+
+    function renderizarHistorial(){
+      const tbody=document.getElementById("tablaHistorial");
+      if(!historial.length){
+        tbody.innerHTML='<tr><td colspan="6">No hay comunicados registrados.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML=historial.map(h=>`
+        <tr>
+          <td>${escapar(h.fecha||h.fechaHora||"")}</td>
+          <td>${escapar(h.asunto||"")}</td>
+          <td>${escapar(h.segmento||"")}</td>
+          <td>${Number(h.totalDestinatarios||h.destinatarios||0)}</td>
+          <td>${Number(h.enviados||h.totalEnviados||0)}</td>
+          <td>${escapar(h.estado||"REGISTRADO")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function leerArchivo(file){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>{
+          const resultado=String(reader.result||"");
+          resolve({
+            nombre:file.name,
+            tipo:file.type||"application/octet-stream",
+            contenidoBase64:resultado.split(",")[1]||""
+          });
+        };
+        reader.onerror=()=>reject(new Error("No se pudo leer el archivo "+file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("adjuntos").addEventListener("change",event=>{
+      const archivos=Array.from(event.target.files||[]);
+      const total=archivos.reduce((s,f)=>s+f.size,0);
+      document.getElementById("listaAdjuntos").textContent=
+        archivos.length+" archivo(s) seleccionados · "+(total/1024/1024).toFixed(2)+" MB";
+      if(total>5*1024*1024){
+        mostrarMensaje("Los adjuntos superan el límite total de 5 MB.","error");
+      }
+    });
+
+    document.getElementById("formComunicado").addEventListener("submit",async event=>{
+      event.preventDefault();
+
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token){
+        mostrarMensaje("No hay una sesión administrativa activa.","error");
+        return;
+      }
+
+      const segmento=document.getElementById("segmento").value;
+      const asunto=document.getElementById("asunto").value.trim();
+      const contenido=document.getElementById("mensajeCorreo").value.trim();
+      const seleccionados=Array.from(document.querySelectorAll(".destinatario-check:checked")).map(c=>c.value);
+      const archivos=Array.from(document.getElementById("adjuntos").files||[]);
+      const totalBytes=archivos.reduce((s,f)=>s+f.size,0);
+
+      if(!asunto||!contenido){
+        mostrarMensaje("Completa el asunto y el contenido del comunicado.","error");
+        return;
+      }
+      if(segmento==="SELECCION_MANUAL"&&!seleccionados.length){
+        mostrarMensaje("Selecciona al menos un destinatario.","error");
+        return;
+      }
+      if(totalBytes>5*1024*1024){
+        mostrarMensaje("Los adjuntos superan el límite total de 5 MB.","error");
+        return;
+      }
+      if(!confirm("¿Confirmas el envío manual de este comunicado? Esta acción enviará correos reales.")){
+        return;
+      }
+
+      const boton=document.getElementById("btnEnviar");
+      boton.disabled=true;
+      boton.textContent="Preparando envío...";
+
+      try{
+        const adjuntos=await Promise.all(archivos.map(leerArchivo));
+        boton.textContent="Enviando...";
+        await FERIA_API.ejecutar("adminEnviarComunicado",{
+          tokenSesion:token,
+          datos:{
+            segmento,
+            asunto,
+            contenido,
+            destinatariosIds:segmento==="SELECCION_MANUAL"?seleccionados:[],
+            adjuntos
+          }
+        });
+
+        mostrarMensaje("La solicitud de envío fue procesada. Consulta el historial para verificar el resultado.","success");
+        event.currentTarget.reset();
+        document.getElementById("listaAdjuntos").textContent="";
+        seleccionarTodos(false);
+        await cargarHistorial();
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible enviar el comunicado.","error");
+      }finally{
+        boton.disabled=false;
+        boton.textContent="Enviar comunicado";
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      cargarDestinatarios();
+      cargarHistorial();
+    });
+  </script>
 </body>
 </html>
