@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <title>Asignaciones | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    :root{--navy:#17364d;--gold:#b18a48;--line:#e3e9ee;--muted:#71808c}
+    *{box-sizing:border-box}
+    body{background:#f5f7f9}
+    .module{max-width:1250px;margin:auto;padding:38px 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    h1,h2{color:var(--navy)}
+    .head h1{font:700 clamp(28px,4vw,39px) "Playfair Display",serif;margin:0 0 8px}
+    .head p{color:var(--muted);line-height:1.7;margin:0}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;margin:0 0 15px}
+    .notice{padding:14px 16px;background:#fff7e9;border-left:4px solid var(--gold);border-radius:7px;color:#745b32;font-size:13px;line-height:1.7;margin-top:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .field label{display:block;font-size:12px;font-weight:700;color:#344f63;margin-bottom:7px}
+    .field input,.field select{width:100%;padding:12px;border:1px solid #d7e0e7;border-radius:7px;background:#fff;color:var(--navy);font:14px Arial}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{border:0;border-radius:7px;padding:12px 17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .primary{background:var(--navy);color:white}
+    .secondary{background:#edf2f5;color:var(--navy)}
+    .danger{background:#fae9e7;color:#9d3028}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px}
+    .stat span{display:block;color:var(--muted);font-size:12px}
+    .stat strong{display:block;color:var(--navy);font-size:25px;margin-top:7px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:850px}
+    th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+    th{background:#f6f8fa;color:#40586a}
+    td{color:#526675}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f5;font-size:11px;font-weight:700}
+    .status.ok{background:#e6f4ea;color:#267344}
+    .status.warn{background:#fff2d9;color:#8b641c}
+    .empty{text-align:center;padding:25px;color:var(--muted)}
+    .message{padding:12px;border-radius:7px;margin-top:14px;font-size:13px;display:none}
+    .message.error{display:block;background:#fff0ef;color:#9d3028}
+    .message.success{display:block;background:#eaf6ed;color:#267344}
+    .small{font-size:11px;color:var(--muted);line-height:1.6}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.module{padding:25px 14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.stats{gap:8px}.stat{padding:13px}}
+  </style>
+</head>
+<body>
+<header class="auth-header">
+  <a href="index.html" class="auth-brand">
+    <span class="auth-brand-mark">IB</span>
+    <span><strong>Feria Científica 2027</strong><small>Asignación de evaluadores</small></span>
+  </a>
+  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
+</header>
+
+<main class="module">
+  <section class="head">
+    <div>
+      <h1>Asignación de evaluadores</h1>
+      <p>Distribución, validación y confirmación de los equipos evaluadores.</p>
+    </div>
+    <a class="btn secondary" href="panel-admin.html">Volver al panel</a>
+  </section>
+
+  <div class="notice">
+    <strong>Regla institucional:</strong> cada proyecto debe contar con tres evaluadores distintos. Antes de confirmar, el servidor deberá comprobar disponibilidad, conflictos de horario, estado de los usuarios y distribución de carga.
+  </div>
+
+  <section class="stats">
+    <article class="stat"><span>Proyectos por asignar</span><strong id="statPendientes">—</strong></article>
+    <article class="stat"><span>Asignaciones completas</span><strong id="statCompletas">—</strong></article>
+    <article class="stat"><span>Evaluadores activos</span><strong id="statEvaluadores">—</strong></article>
+    <article class="stat"><span>Conflictos detectados</span><strong id="statConflictos">—</strong></article>
+  </section>
+
+  <section class="panel">
+    <h2>Generar propuesta automática</h2>
+    <p class="small">La propuesta no se publicará hasta que la administración la revise y confirme. El algoritmo definitivo se ejecutará y validará en el backend.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="filtroEdicion">Edición</label>
+        <select id="filtroEdicion"><option value="">Edición activa</option></select>
+      </div>
+      <div class="field">
+        <label for="evaluadoresPorProyecto">Evaluadores por proyecto</label>
+        <input id="evaluadoresPorProyecto" type="number" value="3" min="3" max="3" readonly>
+      </div>
+      <div class="field">
+        <label for="criterioDistribucion">Distribución</label>
+        <select id="criterioDistribucion">
+          <option value="EQUILIBRADA">Carga equilibrada</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnGenerar" type="button">Generar propuesta</button>
+      <button class="btn secondary" id="btnRecargar" type="button">Actualizar información</button>
+    </div>
+    <div id="mensajeGeneracion" class="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Asignaciones registradas</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="buscar">Buscar proyecto o código</label>
+        <input id="buscar" type="search" placeholder="Nombre o código">
+      </div>
+      <div class="field">
+        <label for="estadoFiltro">Estado</label>
+        <select id="estadoFiltro">
+          <option value="">Todos</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="PROPUESTA">Propuesta</option>
+          <option value="CONFIRMADA">Confirmada</option>
+          <option value="CONFLICTO">Con conflicto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fechaFiltro">Fecha de evaluación</label>
+        <input id="fechaFiltro" type="date">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="btnFiltrar" type="button">Aplicar filtros</button>
+      <button class="btn secondary" id="btnLimpiar" type="button">Limpiar</button>
+    </div>
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Horario</th>
+            <th>Evaluador 1</th>
+            <th>Evaluador 2</th>
+            <th>Evaluador 3</th>
+            <th>Validación</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tablaAsignaciones">
+          <tr><td colspan="8" class="empty">Cargando asignaciones...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnConfirmar" type="button">Confirmar propuesta seleccionada</button>
+    </div>
+    <p class="small">La confirmación afecta asignaciones reales. Solo se habilitará si el backend valida que la propuesta no presenta conflictos.</p>
+    <div id="mensajeTabla" class="message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Reglas de validación</h2>
+    <ul class="small">
+      <li>Exactamente tres evaluadores diferentes por proyecto.</li>
+      <li>Solo evaluadores activos y autorizados.</li>
+      <li>Un evaluador no puede tener dos proyectos en el mismo intervalo.</li>
+      <li>Se respetan las disponibilidades y restricciones registradas.</li>
+      <li>Se procura una distribución equilibrada de proyectos.</li>
+      <li>La confirmación y cada modificación quedan registradas en auditoría.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+"use strict";
+(() => {
+  const API = window.FERIA_API;
+  const $ = id => document.getElementById(id);
+  let asignaciones = [];
+  let seleccionActual = null;
+
+  function mensaje(id, texto, tipo="error") {
+    const el = $(id);
+    el.textContent = texto;
+    el.className = "message " + tipo;
+  }
+
+  function ocultarMensaje(id) {
+    $(id).className = "message";
+    $(id).textContent = "";
+  }
+
+  function escapar(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  function listaDesde(datos, claves) {
+    for (const clave of claves) {
+      if (Array.isArray(datos?.[clave])) return datos[clave];
+    }
+    return [];
+  }
+
+  function fechaHora(item) {
+    const fecha = item.fechaEvaluacion || item.fecha || "";
+    const hora = item.horaInicio || item.hora || "";
+    return [fecha, hora].filter(Boolean).join(" · ") || "Sin programar";
+  }
+
+  function renderizar() {
+    const texto = $("buscar").value.trim().toLowerCase();
+    const estado = $("estadoFiltro").value;
+    const fecha = $("fechaFiltro").value;
+    const filtradas = asignaciones.filter(a => {
+      const coincideTexto = !texto ||
+        String(a.codigoProyecto || a.codigo || "").toLowerCase().includes(texto) ||
+        String(a.nombreProyecto || a.proyecto || "").toLowerCase().includes(texto);
+      const coincideEstado = !estado || String(a.estado || "").toUpperCase() === estado;
+      const coincideFecha = !fecha || String(a.fechaEvaluacion || a.fecha || "").startsWith(fecha);
+      return coincideTexto && coincideEstado && coincideFecha;
+    });
+
+    $("tablaAsignaciones").innerHTML = filtradas.length ? filtradas.map(a => {
+      const evaluadores = Array.isArray(a.evaluadores) ? a.evaluadores : [];
+      const estadoTexto = String(a.estado || "PENDIENTE").toUpperCase();
+      const validacion = a.validacion || a.resultadoValidacion || "Pendiente de validar";
+      const clase = estadoTexto === "CONFIRMADA" ? "ok" :
+        estadoTexto === "CONFLICTO" ? "warn" : "";
+      return `<tr>
+        <td>${escapar(a.codigoProyecto || a.codigo || "—")}</td>
+        <td>${escapar(a.nombreProyecto || a.proyecto || "Sin nombre")}</td>
+        <td>${escapar(fechaHora(a))}</td>
+        <td>${escapar(evaluadores[0]?.nombre || a.evaluador1 || "—")}</td>
+        <td>${escapar(evaluadores[1]?.nombre || a.evaluador2 || "—")}</td>
+        <td>${escapar(evaluadores[2]?.nombre || a.evaluador3 || "—")}</td>
+        <td>${escapar(validacion)}</td>
+        <td><label class="status ${clase}">${escapar(estadoTexto)}</label></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="8" class="empty">No hay asignaciones que coincidan con los filtros.</td></tr>';
+
+    const completas = asignaciones.filter(a =>
+      (Array.isArray(a.evaluadores) && a.evaluadores.length === 3) ||
+      (a.evaluador1 && a.evaluador2 && a.evaluador3)
+    ).length;
+    $("statCompletas").textContent = completas;
+    $("statPendientes").textContent = Math.max(0, asignaciones.length - completas);
+    $("statConflictos").textContent = asignaciones.filter(a =>
+      String(a.estado || "").toUpperCase() === "CONFLICTO" || a.tieneConflicto === true
+    ).length;
+    $("statEvaluadores").textContent = window.__totalEvaluadores ?? "—";
+  }
+
+  async function cargar() {
+    if (!API) return mensaje("mensajeTabla", "No se encontró js/api.js.");
+    const token = API.obtenerToken("admin");
+    if (!token) {
+      location.href = "acceso-admin.html";
+      return;
+    }
+
+    $("tablaAsignaciones").innerHTML = '<tr><td colspan="8" class="empty">Consultando el servidor...</td></tr>';
+    try {
+      const [rAsignaciones, rEvaluadores] = await Promise.all([
+        API.ejecutar("adminListar", {tokenSesion:token, modulo:"ASIGNACIONES"}),
+        API.ejecutar("adminListar", {tokenSesion:token, modulo:"EVALUADORES"})
+      ]);
+      const dA = API.obtenerDatos(rAsignaciones);
+      const dE = API.obtenerDatos(rEvaluadores);
+      asignaciones = listaDesde(dA, ["asignaciones","registros","lista","items"]);
+      const evaluadores = listaDesde(dE, ["evaluadores","usuarios","registros","lista","items"]);
+      window.__totalEvaluadores = evaluadores.length;
+      renderizar();
+    } catch (error) {
+      $("tablaAsignaciones").innerHTML = '<tr><td colspan="8" class="empty">No fue posible cargar los datos.</td></tr>';
+      mensaje("mensajeTabla", error.message || "Error al consultar las asignaciones.");
+    }
+  }
+
+  async function generar() {
+    ocultarMensaje("mensajeGeneracion");
+    const btn = $("btnGenerar");
+    btn.disabled = true;
+    btn.textContent = "Generando...";
+    try {
+      const resultado = await API.ejecutar("adminGenerarPropuestaAsignaciones", {
+        tokenSesion: API.obtenerToken("admin"),
+        edicion: $("filtroEdicion").value || "",
+        evaluadoresPorProyecto: 3,
+        distribucion: "EQUILIBRADA"
+      });
+      const datos = API.obtenerDatos(resultado);
+      seleccionActual = datos.idPropuesta || datos.propuestaId || null;
+      mensaje("mensajeGeneracion",
+        resultado.mensaje || "La propuesta fue generada. Revisa los resultados antes de confirmarla.",
+        "success");
+      await cargar();
+    } catch (error) {
+      mensaje("mensajeGeneracion", error.message || "No se pudo generar la propuesta.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Generar propuesta";
+    }
+  }
+
+  async function confirmar() {
+    ocultarMensaje("mensajeTabla");
+    if (!seleccionActual) {
+      mensaje("mensajeTabla", "Primero genera una propuesta. El servidor debe devolver el identificador de la propuesta.");
+      return;
+    }
+    if (!confirm("¿Confirmas la propuesta de asignaciones? Esta acción afectará la distribución oficial de evaluadores.")) return;
+    const btn = $("btnConfirmar");
+    btn.disabled = true;
+    try {
+      const resultado = await API.ejecutar("adminConfirmarAsignaciones", {
+        tokenSesion: API.obtenerToken("admin"),
+        idPropuesta: seleccionActual
+      });
+      seleccionActual = null;
+      mensaje("mensajeTabla", resultado.mensaje || "Asignaciones confirmadas correctamente.", "success");
+      await cargar();
+    } catch (error) {
+      mensaje("mensajeTabla", error.message || "No fue posible confirmar las asignaciones.");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  $("btnGenerar").addEventListener("click", generar);
+  $("btnRecargar").addEventListener("click", cargar);
+  $("btnFiltrar").addEventListener("click", renderizar);
+  $("btnLimpiar").addEventListener("click", () => {
+    $("buscar").value = "";
+    $("estadoFiltro").value = "";
+    $("fechaFiltro").value = "";
+    renderizar();
+  });
+  $("btnConfirmar").addEventListener("click", confirmar);
+  $("buscar").addEventListener("keydown", e => { if (e.key === "Enter") renderizar(); });
+  cargar();
+})();
+</script>
+</body>
+</html>
