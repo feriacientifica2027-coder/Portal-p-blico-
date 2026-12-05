@@ -2,164 +2,205 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102d46">
-<meta name="description" content="Acceso para evaluadores de la Feria Científica 2027.">
-<title>Acceso de evaluadores | Feria Científica 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/auth.css">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<style>
-.auth-google-button{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
-.auth-google-button:disabled{opacity:.65;cursor:wait}
-.auth-status{min-height:35px}
-.google-letter{font-weight:700;font-size:19px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b4e">
+  <title>Acceso de evaluadores | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    .auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:linear-gradient(135deg,#102b4e,#17665f)}
+    .auth-card{width:100%;max-width:470px;background:#fff;border-radius:18px;padding:36px;box-shadow:0 18px 55px #06182d45}
+    .auth-brand{text-align:center;margin-bottom:28px}
+    .auth-brand img{width:76px;height:76px;object-fit:contain;margin-bottom:12px}
+    .auth-brand h1{font-size:1.35rem;color:#102b4e;margin:0}
+    .auth-brand p{color:#64748b;margin:8px 0 0}
+    .auth-tag{display:inline-block;background:#e5f5f1;color:#17665f;padding:6px 12px;border-radius:30px;font-size:.78rem;font-weight:700;margin-bottom:16px}
+    .auth-description{color:#475569;line-height:1.6;text-align:center;margin-bottom:24px}
+    .google-area{display:flex;justify-content:center;min-height:46px;margin:22px 0}
+    .auth-message{display:none;padding:12px 14px;border-radius:9px;margin:16px 0;font-size:.92rem;line-height:1.5}
+    .auth-message.show{display:block}
+    .auth-message.error{background:#fee2e2;color:#991b1b}
+    .auth-message.success{background:#dcfce7;color:#166534}
+    .auth-message.info{background:#e0f2fe;color:#075985}
+    .auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;font-size:.9rem}
+    .auth-links a{color:#17665f;text-decoration:none;font-weight:600}
+    .auth-links a:hover{text-decoration:underline}
+    .auth-security{border-top:1px solid #e2e8f0;margin-top:26px;padding-top:18px;color:#64748b;font-size:.8rem;line-height:1.5;text-align:center}
+    .auth-loading{display:none;text-align:center;color:#17665f;font-weight:600;margin:14px 0}
+    .auth-loading.show{display:block}
+    @media(max-width:480px){.auth-card{padding:26px 20px}.auth-links{justify-content:center}}
+  </style>
 </head>
-<body class="auth-page">
-<header class="auth-header">
-<a href="index.html" class="auth-brand">
-<span class="auth-brand-mark">IB</span>
-<span><strong>Instituto Benigno Jiménez Garay</strong><small>Feria Científica 2027</small></span>
-</a>
-<a href="index.html" class="auth-back-link"><span aria-hidden="true">←</span> Volver al inicio</a>
-</header>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="titulo">
+      <header class="auth-brand">
+        <img src="assets/logo.png" alt="Logo institucional"
+             onerror="this.style.display='none'">
+        <span class="auth-tag">ÁREA DE EVALUACIÓN</span>
+        <h1 id="titulo">Acceso de evaluadores</h1>
+        <p>Feria Científica 2027</p>
+      </header>
 
-<main class="auth-main">
-<section class="auth-card">
-<div class="auth-icon auth-icon-evaluator" aria-hidden="true">
-<svg viewBox="0 0 24 24" fill="none">
-<path d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V18.5C20 19.33 19.33 20 18.5 20H5.5C4.67 20 4 19.33 4 18.5V5.5Z" stroke="currentColor" stroke-width="1.7"/>
-<path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-</svg>
-</div>
-<span class="auth-eyebrow">ÁREA DE EVALUACIÓN</span>
-<h1>Evaluadores</h1>
-<p class="auth-description">Accede a tu espacio de evaluación para consultar los proyectos que te han sido asignados y registrar las calificaciones correspondientes.</p>
-<div class="auth-divider"></div>
-<div class="auth-information">
-<strong>Acceso para docentes evaluadores</strong>
-<p>Cada evaluador podrá consultar únicamente los expedientes de los proyectos que tenga asignados.</p>
-</div>
-<button type="button" id="googleLoginButton" class="auth-google-button">
-<span class="google-letter">G</span>
-<span>Continuar con Google</span>
-</button>
-<p id="authStatus" class="auth-status" role="status" aria-live="polite">Conectando con el sistema de autenticación...</p>
-<div class="auth-security"><span aria-hidden="true">🔒</span> Tus proyectos asignados estarán protegidos.</div>
-<a href="acceso-admin.html" class="auth-switch-link">¿Eres administrador? Accede desde aquí</a>
-</section>
-</main>
+      <p class="auth-description">
+        Ingresa con la cuenta de Google registrada por la coordinación.
+        El sistema mostrará únicamente los proyectos y herramientas
+        correspondientes a tus permisos.
+      </p>
 
-<footer class="auth-footer">
-<p>© 2027 Instituto Benigno Jiménez Garay</p>
-<p>Feria Científica 2027 · Plataforma institucional</p>
-</footer>
+      <div id="mensaje" class="auth-message" role="alert" aria-live="polite"></div>
+      <div id="cargando" class="auth-loading" aria-live="polite">
+        Verificando credenciales y asignaciones…
+      </div>
 
-<script>
-"use strict";
+      <div class="google-area">
+        <div id="googleButton"></div>
+      </div>
 
-const GOOGLE_CLIENT_ID = "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com";
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
+      <div class="auth-links">
+        <a href="index.html">← Volver al inicio</a>
+        <a href="acceso-admin.html">Acceso administrativo</a>
+      </div>
 
-const loginButton = document.getElementById("googleLoginButton");
-const statusElement = document.getElementById("authStatus");
+      <footer class="auth-security">
+        Los evaluadores solo podrán consultar los proyectos que tengan
+        asignados. El evaluador universal contará con las funciones
+        adicionales autorizadas por la coordinación.
+      </footer>
+    </section>
+  </main>
 
-function estado(mensaje, error = false) {
-    statusElement.textContent = mensaje;
-    statusElement.style.color = error ? "#a33b35" : "";
-}
+  <script>
+    "use strict";
 
-async function llamarBackend(datos) {
-    const response = await fetch(BACKEND_URL, {
-        method: "POST",
-        headers: {"Content-Type": "text/plain;charset=utf-8"},
-        body: JSON.stringify(datos)
-    });
-    if (!response.ok) throw new Error("Error de conexión: " + response.status);
-    return response.json();
-}
+    const FERIA_AUTH = {
+      clientId: "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com",
+      apiUrl: "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec",
+      action: "iniciarSesionEvaluador",
+      allowedRoles: [
+        "EVALUADOR",
+        "EVALUADOR_UNIVERSAL"
+      ],
+      storageKey: "feria2027_sesion"
+    };
 
-function guardarSesion(datos) {
-    const sesion = datos.sesion || {};
-    const usuario = datos.usuario || {};
-    const token = sesion.tokenSesion || sesion.token;
+    const mensaje = document.getElementById("mensaje");
+    const cargando = document.getElementById("cargando");
+    const googleButton = document.getElementById("googleButton");
 
-    if (!token) throw new Error("El servidor no devolvió un token de sesión.");
+    function mostrarMensaje(texto, tipo) {
+      mensaje.textContent = texto;
+      mensaje.className = "auth-message show " + tipo;
+    }
 
-    sessionStorage.setItem("FERIA_EVALUADOR_SESSION", JSON.stringify({
-        tokenSesion: token
-    }));
-    sessionStorage.setItem("FERIA_EVALUADOR_USER", JSON.stringify(usuario));
-}
+    function mostrarCarga(visible) {
+      cargando.classList.toggle("show", visible);
+      googleButton.style.pointerEvents = visible ? "none" : "auto";
+      googleButton.style.opacity = visible ? ".55" : "1";
+    }
 
-async function procesarCredencial(response) {
-    loginButton.disabled = true;
-    estado("Verificando tu identidad con el servidor...");
+    function normalizarRol(rol) {
+      return String(rol || "").trim().toUpperCase();
+    }
 
-    try {
-        const resultado = await llamarBackend({
-            accion: "iniciarSesionEvaluador",
+    async function iniciarSesionGoogle(response) {
+      if (!response || !response.credential) {
+        mostrarMensaje("No se recibió una credencial válida de Google.", "error");
+        return;
+      }
+
+      mostrarCarga(true);
+      mostrarMensaje("Verificando tu registro como evaluador…", "info");
+
+      try {
+        const respuesta = await fetch(FERIA_AUTH.apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: FERIA_AUTH.action,
             idToken: response.credential
+          }),
+          redirect: "follow"
         });
 
-        if (resultado.correcto !== true) {
-            throw new Error(resultado.mensaje || "No fue posible autorizar el acceso.");
+        if (!respuesta.ok) {
+          throw new Error("No fue posible comunicarse con el servidor.");
+        }
+
+        const resultado = await respuesta.json();
+
+        if (!resultado || resultado.correcto !== true) {
+          throw new Error(resultado?.mensaje || "No se pudo validar tu acceso.");
         }
 
         const datos = resultado.datos || {};
-        const usuario = datos.usuario || {};
-        const rol = String(usuario.rol || "").toUpperCase();
+        const rol = normalizarRol(datos.rol || datos.usuario?.rol);
 
-        if (!["EVALUADOR", "EVALUADOR_UNIVERSAL"].includes(rol)) {
-            throw new Error("Tu cuenta no tiene un rol de evaluador autorizado.");
+        if (!FERIA_AUTH.allowedRoles.includes(rol)) {
+          throw new Error("Esta cuenta no tiene un rol de evaluador autorizado.");
         }
 
-        guardarSesion(datos);
-        estado("Acceso autorizado. Abriendo tu panel...");
-        location.replace("panel-evaluador.html");
+        const sesion = {
+          token: datos.token || datos.sesion || "",
+          usuario: datos.usuario || datos,
+          rol: rol,
+          fechaInicio: new Date().toISOString()
+        };
 
-    } catch (error) {
-        console.error(error);
-        estado(error.message || "No se pudo iniciar sesión.", true);
-        loginButton.disabled = false;
+        if (!sesion.token) {
+          throw new Error("El servidor no devolvió un identificador de sesión válido. Contacta al administrador.");
+        }
+
+        sessionStorage.setItem(FERIA_AUTH.storageKey, JSON.stringify(sesion));
+        mostrarMensaje("Acceso autorizado. Abriendo el panel de evaluación…", "success");
+
+        window.location.replace("panel-evaluador.html");
+
+      } catch (error) {
+        mostrarCarga(false);
+        mostrarMensaje(error.message || "Ocurrió un error al iniciar sesión.", "error");
+      }
     }
-}
 
-function iniciarGoogle() {
-    if (!window.google || !google.accounts || !google.accounts.id) {
-        estado("No se pudo cargar Google Identity. Recarga la página.", true);
+    function inicializarGoogle() {
+      if (!window.google?.accounts?.id) {
+        mostrarMensaje("No se pudo cargar el servicio de autenticación de Google.", "error");
         return;
-    }
+      }
 
-    google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: procesarCredencial,
+      google.accounts.id.initialize({
+        client_id: FERIA_AUTH.clientId,
+        callback: iniciarSesionGoogle,
         auto_select: false,
         cancel_on_tap_outside: true
-    });
+      });
 
-    loginButton.addEventListener("click", () => {
-        estado("Abriendo autenticación de Google...");
-        google.accounts.id.prompt();
-    });
-
-    estado("Puedes iniciar sesión con tu cuenta institucional.");
-}
-
-function esperarGoogle() {
-    if (window.google && google.accounts && google.accounts.id) {
-        iniciarGoogle();
-        return;
+      google.accounts.id.renderButton(googleButton, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        text: "signin_with",
+        shape: "rectangular",
+        logo_alignment: "left",
+        width: 280
+      });
     }
-    setTimeout(esperarGoogle, 250);
-}
 
-esperarGoogle();
-</script>
+    window.addEventListener("load", () => {
+      let intentos = 0;
+      const esperarGoogle = setInterval(() => {
+        intentos++;
+        if (window.google?.accounts?.id) {
+          clearInterval(esperarGoogle);
+          inicializarGoogle();
+        } else if (intentos >= 30) {
+          clearInterval(esperarGoogle);
+          mostrarMensaje("El servicio de Google no está disponible. Recarga la página e inténtalo nuevamente.", "error");
+        }
+      }, 300);
+    });
+  </script>
 </body>
 </html>
