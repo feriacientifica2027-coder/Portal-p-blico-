@@ -3,87 +3,364 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Programación | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1100px;margin:auto;padding:42px 20px 65px}
-    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
-    .head p{color:#71808c;line-height:1.7}
-    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-    .panel{padding:23px;margin-top:18px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}
-    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-    .info{padding:16px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
-    .info strong{display:block;color:#17364d;font-size:13px;margin-bottom:6px}
-    .info p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
-    .empty{padding:25px;text-align:center;color:#71808c;background:#f8fafb;border:1px dashed #cbd5df;border-radius:8px;font-size:13px;line-height:1.7}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;min-width:650px;border-collapse:collapse}
-    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
-    th{background:#f8fafb;color:#344f63}
-    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
-    @media(max-width:600px){.module{padding:30px 15px}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+    .module-container{max-width:1200px;margin:35px auto;padding:0 20px}
+    .module-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .module-header h1{margin:0}
+    .module-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .module-field{display:flex;flex-direction:column;gap:7px}
+    .module-field label{font-weight:600;font-size:14px}
+    .module-field input,.module-field select,.module-field textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .module-field textarea{min-height:85px;resize:vertical}
+    .module-button{border:0;border-radius:8px;padding:11px 17px;font-weight:600;cursor:pointer;background:#123b66;color:#fff}
+    .module-button.secondary{background:#e8eef5;color:#123b66}
+    .module-button.danger{background:#a52a2a}
+    .module-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .module-table-wrap{overflow-x:auto}
+    .module-table{width:100%;border-collapse:collapse;min-width:760px}
+    .module-table th,.module-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px}
+    .module-table th{background:#f5f7fa}
+    .module-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8eef5;color:#123b66;font-size:12px;font-weight:700}
+    .module-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .module-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .module-message.error{display:block;background:#fdecec;color:#922b2b}
+    .module-muted{color:#64748b;font-size:13px}
+    .module-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+    .summary-item{padding:17px;background:#f4f7fb;border-radius:10px}
+    .summary-item strong{display:block;font-size:25px;color:#123b66}
+    @media(max-width:600px){.module-container{padding:0 12px}.module-card{padding:16px}}
   </style>
 </head>
 <body>
-<header class="auth-header">
-  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Programación de evaluaciones</small></span></a>
-  <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
-</header>
+  <main class="module-container">
+    <header class="module-header">
+      <div>
+        <p class="module-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Programación de exposiciones</h1>
+        <p class="module-muted">Organización de jornadas, horarios, ubicaciones y stands.</p>
+      </div>
+      <button class="module-button secondary" onclick="volverPanel()">Volver al panel</button>
+    </header>
 
-<main class="module">
-  <section class="head">
-    <h1>Programación de evaluaciones</h1>
-    <p>Organización de las sesiones, horarios y disponibilidad de los equipos evaluadores.</p>
-  </section>
+    <div id="mensaje" class="module-message"></div>
 
-  <div class="notice"><strong>Horario pendiente:</strong> no se han generado sesiones. El sistema deberá comprobar las disponibilidades de los tres evaluadores, la duración de cada sesión, los traslados y los recesos antes de publicar un horario definitivo.</div>
+    <section class="module-summary">
+      <div class="summary-item"><span>Programaciones</span><strong id="totalProgramaciones">0</strong></div>
+      <div class="summary-item"><span>Proyectos programados</span><strong id="totalProyectos">0</strong></div>
+      <div class="summary-item"><span>Jornadas registradas</span><strong id="totalJornadas">0</strong></div>
+    </section>
 
-  <section class="panel">
-    <h2>Parámetros de organización</h2>
-    <div class="grid">
-      <article class="info">
-        <strong>Jornada de referencia</strong>
-        <p>La organización ha planteado una jornada de 9:00 a. m. a 2:30 p. m. La programación final deberá confirmarse.</p>
-      </article>
-      <article class="info">
-        <strong>Equipo evaluador</strong>
-        <p>Tres evaluadores deben coincidir en cada sesión de evaluación.</p>
-      </article>
-      <article class="info">
-        <strong>Traslados</strong>
-        <p>El horario deberá contemplar el tiempo necesario para desplazarse entre espacios de exposición.</p>
-      </article>
-      <article class="info">
-        <strong>Recesos</strong>
-        <p>Se deberán reservar intervalos para descansos y actividades de coordinación.</p>
-      </article>
-    </div>
-  </section>
+    <section class="module-card">
+      <h2>Registrar programación</h2>
+      <p class="module-muted">Asigna una jornada, horario y ubicación a un proyecto.</p>
 
-  <section class="panel">
-    <h2>Agenda de evaluaciones</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Hora</th><th>Proyecto</th><th>Espacio</th><th>Evaluador 1</th><th>Evaluador 2</th><th>Evaluador 3</th></tr>
-        </thead>
-        <tbody>
-          <tr><td colspan="6" class="empty">La agenda se generará cuando existan proyectos, evaluadores y disponibilidades confirmadas.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+      <form id="formProgramacion">
+        <div class="module-grid">
+          <div class="module-field">
+            <label for="codigoProyecto">Código del proyecto *</label>
+            <input id="codigoProyecto" name="codigoProyecto" required maxlength="60" placeholder="Ej. FC27-0001">
+          </div>
+          <div class="module-field">
+            <label for="nombreProyecto">Nombre del proyecto</label>
+            <input id="nombreProyecto" name="nombreProyecto" maxlength="200" placeholder="Nombre de referencia">
+          </div>
+          <div class="module-field">
+            <label for="jornada">Jornada *</label>
+            <select id="jornada" name="jornada" required>
+              <option value="">Seleccionar jornada</option>
+              <option value="MATUTINA">Matutina</option>
+              <option value="VESPERTINA">Vespertina</option>
+              <option value="COMPLETA">Jornada completa</option>
+            </select>
+          </div>
+          <div class="module-field">
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <div class="module-field">
+            <label for="horaInicio">Hora de inicio *</label>
+            <input type="time" id="horaInicio" name="horaInicio" required>
+          </div>
+          <div class="module-field">
+            <label for="duracion">Duración (minutos) *</label>
+            <input type="number" id="duracion" name="duracion" min="5" max="480" value="30" required>
+          </div>
+          <div class="module-field">
+            <label for="ubicacion">Ubicación / salón *</label>
+            <input id="ubicacion" name="ubicacion" required maxlength="120" placeholder="Ej. Laboratorio de Ciencias">
+          </div>
+          <div class="module-field">
+            <label for="stand">Número de stand</label>
+            <input id="stand" name="stand" maxlength="30" placeholder="Ej. A-01">
+          </div>
+          <div class="module-field">
+            <label for="responsable">Responsable</label>
+            <input id="responsable" name="responsable" maxlength="150">
+          </div>
+          <div class="module-field">
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+              <option value="PROGRAMADO">Programado</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="REPROGRAMADO">Reprogramado</option>
+            </select>
+          </div>
+          <div class="module-field" style="grid-column:1/-1">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" maxlength="1000"></textarea>
+          </div>
+        </div>
+        <div class="module-actions">
+          <button class="module-button" id="btnGuardar" type="submit">Guardar programación</button>
+          <button class="module-button secondary" type="reset">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
 
-  <section class="panel">
-    <h2>Validaciones del horario</h2>
-    <div class="empty">Antes de publicar la agenda, el backend verificará coincidencia de los tres evaluadores, ausencia de solapamientos, duración de sesiones, traslados y recesos.</div>
-  </section>
+    <section class="module-card">
+      <div class="module-header">
+        <div>
+          <h2>Programaciones registradas</h2>
+          <p class="module-muted">Consulta y filtra las jornadas programadas.</p>
+        </div>
+        <button class="module-button secondary" onclick="cargarProgramacion()">Actualizar</button>
+      </div>
 
-  <a class="back" href="panel-admin.html">← Volver al panel</a>
-</main>
+      <div class="module-grid" style="margin-bottom:15px">
+        <div class="module-field">
+          <label for="filtroTexto">Buscar</label>
+          <input id="filtroTexto" placeholder="Código, proyecto, ubicación..." oninput="renderizarTabla()">
+        </div>
+        <div class="module-field">
+          <label for="filtroFecha">Filtrar por fecha</label>
+          <input type="date" id="filtroFecha" onchange="renderizarTabla()">
+        </div>
+        <div class="module-field">
+          <label for="filtroJornada">Jornada</label>
+          <select id="filtroJornada" onchange="renderizarTabla()">
+            <option value="">Todas</option>
+            <option value="MATUTINA">Matutina</option>
+            <option value="VESPERTINA">Vespertina</option>
+            <option value="COMPLETA">Completa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="module-table-wrap">
+        <table class="module-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Proyecto</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Jornada</th>
+              <th>Ubicación</th>
+              <th>Stand</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaProgramacion">
+            <tr><td colspan="8">Cargando programaciones...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    let programaciones = [];
+
+    function volverPanel() {
+      window.location.href = "panel-admin.html";
+    }
+
+    function mostrarMensaje(texto, tipo) {
+      const elemento = document.getElementById("mensaje");
+      elemento.textContent = texto;
+      elemento.className = "module-message " + tipo;
+      elemento.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    function obtenerLista(resultado, modulo) {
+      const datos = FERIA_API.obtenerDatos(resultado);
+      const claves = [modulo.toLowerCase(), "programaciones", "registros", "lista", "items"];
+      for (const clave of claves) {
+        if (Array.isArray(datos[clave])) return datos[clave];
+      }
+      if (Array.isArray(resultado)) return resultado;
+      return [];
+    }
+
+    function fechaHora(fecha, hora) {
+      return new Date(fecha + "T" + hora + ":00");
+    }
+
+    function existeCruce(nuevo) {
+      const inicioNuevo = fechaHora(nuevo.fecha, nuevo.horaInicio);
+      const finNuevo = new Date(inicioNuevo.getTime() + nuevo.duracion * 60000);
+
+      return programaciones.some(p => {
+        if (String(p.fecha || "") !== nuevo.fecha) return false;
+        if (String(p.ubicacion || "").trim().toLowerCase() !== nuevo.ubicacion.trim().toLowerCase()) return false;
+
+        const inicioExistente = new Date(String(p.fecha || "") + "T" + String(p.horaInicio || p.hora || "00:00").slice(0,5) + ":00");
+        const duracionExistente = Number(p.duracion || 30);
+        const finExistente = new Date(inicioExistente.getTime() + duracionExistente * 60000);
+
+        return inicioNuevo < finExistente && finNuevo > inicioExistente;
+      });
+    }
+
+    async function cargarProgramacion() {
+      const token = FERIA_API.obtenerToken("admin");
+      if (!token) {
+        mostrarMensaje("No hay una sesión administrativa activa. Inicia sesión nuevamente.", "error");
+        return;
+      }
+
+      document.getElementById("tablaProgramacion").innerHTML =
+        '<tr><td colspan="8">Cargando...</td></tr>';
+
+      try {
+        const resultado = await FERIA_API.ejecutar("adminListar", {
+          tokenSesion: token,
+          modulo: "PROGRAMACION"
+        });
+
+        programaciones = obtenerLista(resultado, "programacion");
+        actualizarResumen();
+        renderizarTabla();
+      } catch (error) {
+        document.getElementById("tablaProgramacion").innerHTML =
+          '<tr><td colspan="8">No fue posible cargar las programaciones.</td></tr>';
+        mostrarMensaje(error.message || "Error al consultar la programación.", "error");
+      }
+    }
+
+    function actualizarResumen() {
+      document.getElementById("totalProgramaciones").textContent = programaciones.length;
+      document.getElementById("totalProyectos").textContent =
+        new Set(programaciones.map(p => p.codigoProyecto || p.codigo).filter(Boolean)).size;
+      document.getElementById("totalJornadas").textContent =
+        new Set(programaciones.map(p => p.fecha).filter(Boolean)).size;
+    }
+
+    function renderizarTabla() {
+      const texto = document.getElementById("filtroTexto").value.trim().toLowerCase();
+      const fecha = document.getElementById("filtroFecha").value;
+      const jornada = document.getElementById("filtroJornada").value;
+
+      const filtradas = programaciones.filter(p => {
+        const contenido = [
+          p.codigoProyecto, p.codigo, p.nombreProyecto, p.proyecto,
+          p.ubicacion, p.stand, p.responsable
+        ].join(" ").toLowerCase();
+
+        return (!texto || contenido.includes(texto)) &&
+          (!fecha || String(p.fecha || "") === fecha) &&
+          (!jornada || String(p.jornada || "").toUpperCase() === jornada);
+      });
+
+      const tbody = document.getElementById("tablaProgramacion");
+      if (!filtradas.length) {
+        tbody.innerHTML = '<tr><td colspan="8">No hay programaciones que coincidan con los filtros.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtradas.map(p => {
+        const inicio = String(p.horaInicio || p.hora || "").slice(0,5);
+        const duracion = Number(p.duracion || 30);
+        let fin = "";
+        if (/^\d{2}:\d{2}$/.test(inicio)) {
+          const [h,m] = inicio.split(":").map(Number);
+          const total = h * 60 + m + duracion;
+          fin = String(Math.floor(total / 60) % 24).padStart(2,"0") + ":" +
+            String(total % 60).padStart(2,"0");
+        }
+        return `<tr>
+          <td>${escapar(p.codigoProyecto || p.codigo || "")}</td>
+          <td>${escapar(p.nombreProyecto || p.proyecto || "")}</td>
+          <td>${escapar(p.fecha || "")}</td>
+          <td>${escapar(inicio)}${fin ? " - " + escapar(fin) : ""}</td>
+          <td>${escapar(p.jornada || "")}</td>
+          <td>${escapar(p.ubicacion || "")}</td>
+          <td>${escapar(p.stand || "—")}</td>
+          <td><span class="module-status">${escapar(p.estado || "PROGRAMADO")}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function escapar(valor) {
+      return String(valor ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[c]);
+    }
+
+    document.getElementById("formProgramacion").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const token = FERIA_API.obtenerToken("admin");
+      if (!token) {
+        mostrarMensaje("La sesión administrativa ha expirado.", "error");
+        return;
+      }
+
+      const form = event.currentTarget;
+      const datos = {
+        codigoProyecto: form.codigoProyecto.value.trim(),
+        nombreProyecto: form.nombreProyecto.value.trim(),
+        jornada: form.jornada.value,
+        fecha: form.fecha.value,
+        horaInicio: form.horaInicio.value,
+        duracion: Number(form.duracion.value),
+        ubicacion: form.ubicacion.value.trim(),
+        stand: form.stand.value.trim(),
+        responsable: form.responsable.value.trim(),
+        estado: form.estado.value,
+        observaciones: form.observaciones.value.trim()
+      };
+
+      if (!datos.codigoProyecto || !datos.fecha || !datos.horaInicio || !datos.ubicacion) {
+        mostrarMensaje("Completa todos los campos obligatorios.", "error");
+        return;
+      }
+
+      if (existeCruce(datos)) {
+        mostrarMensaje("Existe un cruce de horario en esa ubicación. Revisa las programaciones registradas antes de continuar.", "error");
+        return;
+      }
+
+      const boton = document.getElementById("btnGuardar");
+      boton.disabled = true;
+      boton.textContent = "Guardando...";
+
+      try {
+        await FERIA_API.ejecutar("adminCrear", {
+          tokenSesion: token,
+          modulo: "PROGRAMACION",
+          datos
+        });
+
+        mostrarMensaje("La programación fue enviada para su registro.", "success");
+        form.reset();
+        await cargarProgramacion();
+      } catch (error) {
+        mostrarMensaje(error.message || "No fue posible guardar la programación.", "error");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Guardar programación";
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", cargarProgramacion);
+  </script>
 </body>
 </html>
-
