@@ -4,73 +4,427 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resultados | Feria Científica 2027</title>
+  <meta name="theme-color" content="#102d46">
+  <title>Resultados de evaluación | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1100px;margin:auto;padding:42px 20px 65px}
-    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
-    .head p{color:#71808c;line-height:1.7}
-    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-    .panel{padding:23px;margin-top:18px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}
-    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
+    *{box-sizing:border-box}
+    body{background:#f5f7f9}
+    .module{max-width:1250px;margin:auto;padding:38px 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    h1,h2{color:#17364d}
+    .head h1{font:700 clamp(29px,4vw,39px) "Playfair Display",serif;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.7;margin:0}
+    .notice{padding:15px 17px;background:#fff7e9;border-left:4px solid #b18a48;border-radius:7px;color:#745b32;font-size:13px;line-height:1.7;margin-top:20px}
+    .panel{background:#fff;border:1px solid #e3e9ee;border-radius:13px;padding:22px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;margin:0 0 16px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+    .stat{background:#fff;border:1px solid #e3e9ee;border-radius:10px;padding:17px}
+    .stat span{display:block;color:#71808c;font-size:12px}
+    .stat strong{display:block;color:#17364d;font-size:25px;margin-top:7px}
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-    .stat{padding:18px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
-    .stat span{display:block;color:#82909a;font-size:11px}
-    .stat strong{display:block;color:#17364d;font-size:25px;margin-top:8px}
-    .empty{padding:25px;text-align:center;color:#71808c;background:#f8fafb;border:1px dashed #cbd5df;border-radius:8px;font-size:13px;line-height:1.7}
+    .field label{display:block;margin-bottom:7px;color:#344f63;font-size:12px;font-weight:700}
+    input,select{width:100%;padding:12px;border:1px solid #d7e0e7;border-radius:7px;background:#fff;color:#17364d;font:14px Arial}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    .btn{border:0;border-radius:7px;padding:12px 17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .primary{background:#17364d;color:#fff}
+    .secondary{background:#edf2f5;color:#17364d}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
     .table-wrap{overflow-x:auto}
-    table{width:100%;min-width:600px;border-collapse:collapse}
-    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
-    th{background:#f8fafb;color:#344f63}
-    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
-    @media(max-width:650px){.module{padding:30px 15px}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+    table{width:100%;min-width:850px;border-collapse:collapse}
+    th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #e3e9ee;font-size:13px;vertical-align:top}
+    th{background:#f6f8fa;color:#40586a}
+    td{color:#526675}
+    .empty{text-align:center;padding:25px;color:#71808c}
+    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f5;color:#526675;font-size:11px;font-weight:700}
+    .status.complete{background:#e6f4ea;color:#267344}
+    .status.pending{background:#fff2d9;color:#8b641c}
+    .message{display:none;padding:12px;border-radius:7px;margin-top:14px;font-size:13px;line-height:1.6}
+    .message.error{display:block;background:#fff0ef;color:#9d3028}
+    .message.success{display:block;background:#eaf6ed;color:#267344}
+    .small{font-size:11px;color:#87939c;line-height:1.7}
+    .detail{display:none;margin-top:18px;padding:18px;background:#f7f9fa;border:1px solid #e3e9ee;border-radius:9px}
+    .detail h3{color:#17364d;margin:0 0 12px}
+    .detail p{font-size:13px;color:#526675;line-height:1.7}
+    .score{font-size:30px;font-weight:800;color:#17364d}
+    .rubric{width:100%;border-collapse:collapse;margin-top:12px}
+    .rubric th,.rubric td{padding:9px;border-bottom:1px solid #e3e9ee;font-size:12px}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.module{padding:25px 14px}.grid{grid-template-columns:1fr}.panel{padding:16px}.stats{gap:8px}.stat{padding:13px}}
   </style>
 </head>
 <body>
 <header class="auth-header">
-  <a href="index.html" class="auth-brand"><span class="auth-brand-mark">IB</span><span><strong>Feria Científica 2027</strong><small>Resultados y reportes</small></span></a>
+  <a href="index.html" class="auth-brand">
+    <span class="auth-brand-mark">IB</span>
+    <span><strong>Feria Científica 2027</strong><small>Resultados de evaluación</small></span>
+  </a>
   <a href="panel-admin.html" class="auth-back-link">← Panel administrativo</a>
 </header>
 
 <main class="module">
   <section class="head">
-    <h1>Resultados y reportes</h1>
-    <p>Consulta de resultados de evaluación, informes institucionales y publicaciones oficiales.</p>
+    <div>
+      <h1>Resultados de evaluación</h1>
+      <p>Consulta privada de puntuaciones, evaluaciones y resultados consolidados.</p>
+    </div>
+    <a class="btn secondary" href="panel-admin.html">Volver al panel</a>
   </section>
 
-  <div class="notice"><strong>Publicación controlada:</strong> las calificaciones individuales y observaciones internas no serán visibles públicamente. La publicación de resultados requerirá autorización de la coordinación.</div>
+  <div class="notice">
+    <strong>Información confidencial:</strong> los resultados de evaluación son privados. Su consulta está restringida a usuarios administrativos autorizados. Los participantes no podrán acceder a puntuaciones individuales ni a resultados consolidados mediante el portal público.
+  </div>
+
+  <section class="stats">
+    <article class="stat"><span>Proyectos evaluados</span><strong id="totalEvaluados">—</strong></article>
+    <article class="stat"><span>Evaluaciones registradas</span><strong id="totalEvaluaciones">—</strong></article>
+    <article class="stat"><span>Evaluaciones pendientes</span><strong id="totalPendientes">—</strong></article>
+    <article class="stat"><span>Promedio general</span><strong id="promedioGeneral">—</strong></article>
+  </section>
 
   <section class="panel">
-    <h2>Resumen de evaluaciones</h2>
+    <h2>Filtrar resultados</h2>
     <div class="grid">
-      <article class="stat"><span>Proyectos evaluados</span><strong>—</strong></article>
-      <article class="stat"><span>Evaluaciones completadas</span><strong>—</strong></article>
-      <article class="stat"><span>Resultados publicados</span><strong>—</strong></article>
+      <div class="field">
+        <label for="buscar">Proyecto o código</label>
+        <input id="buscar" type="search" placeholder="Buscar proyecto">
+      </div>
+      <div class="field">
+        <label for="area">Área científica</label>
+        <select id="area">
+          <option value="">Todas las áreas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="estado">Estado de evaluación</label>
+        <select id="estado">
+          <option value="">Todos</option>
+          <option value="COMPLETADA">Completada</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="EN_PROCESO">En proceso</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="btnFiltrar" type="button">Aplicar filtros</button>
+      <button class="btn secondary" id="btnLimpiar" type="button">Limpiar</button>
+      <button class="btn secondary" id="btnActualizar" type="button">Actualizar datos</button>
     </div>
   </section>
 
   <section class="panel">
-    <h2>Resultados oficiales</h2>
-    <div class="empty">Los resultados aparecerán aquí después de que la coordinación los revise y autorice su publicación.</div>
-  </section>
-
-  <section class="panel">
-    <h2>Informes institucionales</h2>
+    <h2>Consolidado de resultados</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Documento</th><th>Edición</th><th>Estado</th></tr></thead>
-        <tbody><tr><td colspan="3" class="empty">Todavía no hay informes generados.</td></tr></tbody>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Proyecto</th>
+            <th>Área</th>
+            <th>Evaluaciones</th>
+            <th>Promedio</th>
+            <th>Estado</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="tablaResultados">
+          <tr><td colspan="7" class="empty">Cargando resultados...</td></tr>
+        </tbody>
       </table>
     </div>
+    <div class="actions">
+      <button class="btn secondary" id="btnExportar" type="button">Exportar CSV</button>
+    </div>
+    <p class="small">La exportación contiene exclusivamente los registros que el usuario autenticado tiene permiso para consultar.</p>
+    <div id="mensajeTabla" class="message" role="status" aria-live="polite"></div>
   </section>
 
   <section class="panel">
-    <h2>Historial de resultados</h2>
-    <div class="empty">El sistema conservará el historial de resultados por edición y registrará las correcciones autorizadas.</div>
+    <h2>Detalle de evaluación</h2>
+    <div id="detalle" class="detail">
+      <h3 id="detalleProyecto">Proyecto</h3>
+      <p id="detalleCodigo"></p>
+      <p id="detalleArea"></p>
+      <p>Promedio consolidado: <span class="score" id="detallePromedio">—</span> / 100</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Evaluador</th>
+              <th>Fecha</th>
+              <th>Puntuación</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEvaluadores"></tbody>
+        </table>
+      </div>
+      <div id="detalleRubrica"></div>
+      <div id="detalleComentarios"></div>
+    </div>
+    <p id="sinDetalle" class="small">Selecciona un proyecto para consultar sus evaluaciones autorizadas.</p>
+    <div id="mensajeDetalle" class="message" role="status" aria-live="polite"></div>
   </section>
-
-  <a class="back" href="panel-admin.html">← Volver al panel</a>
 </main>
+
+<script src="js/api.js"></script>
+<script>
+"use strict";
+(() => {
+  const API = window.FERIA_API;
+  const $ = id => document.getElementById(id);
+  let resultados = [];
+  let proyectoSeleccionado = null;
+
+  function escapar(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  function mostrar(id, texto, tipo="error") {
+    $(id).textContent = texto;
+    $(id).className = "message " + tipo;
+  }
+
+  function ocultar(id) {
+    $(id).textContent = "";
+    $(id).className = "message";
+  }
+
+  function lista(datos, claves) {
+    for (const clave of claves) {
+      if (Array.isArray(datos?.[clave])) return datos[clave];
+    }
+    return [];
+  }
+
+  function numero(valor) {
+    const n = Number(valor);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function obtenerPuntuacion(item) {
+    return numero(item.promedio ?? item.puntuacion ?? item.total ?? item.calificacion);
+  }
+
+  function calcularPromedio(items) {
+    const valores = items.map(obtenerPuntuacion).filter(n => n !== null);
+    if (!valores.length) return null;
+    return valores.reduce((a,b) => a+b,0) / valores.length;
+  }
+
+  function normalizarEstado(item) {
+    const estado = String(item.estado || "").toUpperCase();
+    if (["COMPLETADA","FINALIZADA","EVALUADA"].includes(estado)) return "COMPLETADA";
+    if (["EN_PROCESO","INICIADA"].includes(estado)) return "EN_PROCESO";
+    return "PENDIENTE";
+  }
+
+  function filtrar() {
+    const texto = $("buscar").value.trim().toLowerCase();
+    const area = $("area").value;
+    const estado = $("estado").value;
+
+    return resultados.filter(r => {
+      const nombre = String(r.nombreProyecto || r.proyecto || "").toLowerCase();
+      const codigo = String(r.codigoProyecto || r.codigo || "").toLowerCase();
+      const coincideTexto = !texto || nombre.includes(texto) || codigo.includes(texto);
+      const coincideArea = !area || String(r.area || r.areaCientifica || "") === area;
+      const coincideEstado = !estado || normalizarEstado(r) === estado;
+      return coincideTexto && coincideArea && coincideEstado;
+    });
+  }
+
+  function renderizar() {
+    const datos = filtrar();
+
+    $("tablaResultados").innerHTML = datos.length ? datos.map(r => {
+      const evaluaciones = Array.isArray(r.evaluaciones) ? r.evaluaciones : [];
+      const cantidad = numero(r.cantidadEvaluaciones) ?? evaluaciones.length;
+      const promedio = numero(r.promedioConsolidado) ?? calcularPromedio(evaluaciones);
+      const estado = normalizarEstado(r);
+      const clase = estado === "COMPLETADA" ? "complete" : "pending";
+
+      return `<tr>
+        <td>${escapar(r.codigoProyecto || r.codigo || "—")}</td>
+        <td>${escapar(r.nombreProyecto || r.proyecto || "—")}</td>
+        <td>${escapar(r.area || r.areaCientifica || "—")}</td>
+        <td>${cantidad}</td>
+        <td>${promedio === null ? "Pendiente" : promedio.toFixed(2) + " / 100"}</td>
+        <td><span class="status ${clase}">${escapar(estado)}</span></td>
+        <td><button class="btn secondary" type="button" data-codigo="${escapar(r.codigoProyecto || r.codigo || "")}">Consultar</button></td>
+      </tr>`;
+    }).join("") : '<tr><td colspan="7" class="empty">No hay resultados para los filtros seleccionados.</td></tr>';
+
+    $("totalEvaluados").textContent = resultados.filter(r => normalizarEstado(r) === "COMPLETADA").length;
+    $("totalEvaluaciones").textContent = resultados.reduce((total,r) => {
+      const evaluaciones = Array.isArray(r.evaluaciones) ? r.evaluaciones.length : 0;
+      return total + (numero(r.cantidadEvaluaciones) ?? evaluaciones);
+    },0);
+    $("totalPendientes").textContent = resultados.filter(r => normalizarEstado(r) !== "COMPLETADA").length;
+
+    const promedios = resultados.map(r => {
+      if (numero(r.promedioConsolidado) !== null) return numero(r.promedioConsolidado);
+      return calcularPromedio(Array.isArray(r.evaluaciones) ? r.evaluaciones : []);
+    }).filter(n => n !== null);
+
+    $("promedioGeneral").textContent = promedios.length
+      ? (promedios.reduce((a,b) => a+b,0) / promedios.length).toFixed(2)
+      : "—";
+  }
+
+  function cargarAreas() {
+    const areas = [...new Set(resultados.map(r => r.area || r.areaCientifica).filter(Boolean))];
+    $("area").innerHTML = '<option value="">Todas las áreas</option>' +
+      areas.map(a => `<option value="${escapar(a)}">${escapar(a)}</option>`).join("");
+  }
+
+  async function cargar() {
+    if (!API) {
+      mostrar("mensajeTabla", "No se encontró js/api.js.");
+      return;
+    }
+
+    const token = API.obtenerToken("admin");
+    if (!token) {
+      location.href = "acceso-admin.html";
+      return;
+    }
+
+    $("tablaResultados").innerHTML = '<tr><td colspan="7" class="empty">Consultando información privada...</td></tr>';
+
+    try {
+      const respuesta = await API.ejecutar("adminObtenerResultados", {
+        tokenSesion:token
+      });
+      const datos = API.obtenerDatos(respuesta);
+      resultados = lista(datos, ["resultados","proyectos","registros","lista","items"]);
+      cargarAreas();
+      renderizar();
+      ocultar("mensajeTabla");
+    } catch (error) {
+      $("tablaResultados").innerHTML = '<tr><td colspan="7" class="empty">No fue posible consultar los resultados.</td></tr>';
+      mostrar("mensajeTabla", error.message || "Error al cargar los resultados.");
+    }
+  }
+
+  async function verDetalle(codigo) {
+    ocultar("mensajeDetalle");
+    const proyecto = resultados.find(r =>
+      String(r.codigoProyecto || r.codigo || "") === String(codigo)
+    );
+    if (!proyecto) return;
+
+    proyectoSeleccionado = proyecto;
+    $("detalle").style.display = "block";
+    $("sinDetalle").style.display = "none";
+    $("detalleProyecto").textContent = proyecto.nombreProyecto || proyecto.proyecto || "Proyecto";
+    $("detalleCodigo").textContent = "Código: " + (proyecto.codigoProyecto || proyecto.codigo || "—");
+    $("detalleArea").textContent = "Área: " + (proyecto.area || proyecto.areaCientifica || "—");
+
+    try {
+      const respuesta = await API.ejecutar("adminObtenerDetalleResultados", {
+        tokenSesion:API.obtenerToken("admin"),
+        codigoProyecto:codigo
+      });
+      const datos = API.obtenerDatos(respuesta);
+      const evaluaciones = lista(datos, ["evaluaciones","resultados","registros"]);
+      const promedio = numero(datos.promedioConsolidado) ?? calcularPromedio(evaluaciones);
+
+      $("detallePromedio").textContent = promedio === null ? "—" : promedio.toFixed(2);
+      $("tablaEvaluadores").innerHTML = evaluaciones.length ? evaluaciones.map(e => {
+        const puntuacion = obtenerPuntuacion(e);
+        return `<tr>
+          <td>${escapar(e.nombreEvaluador || e.evaluador || "Evaluador")}</td>
+          <td>${escapar(e.fechaEvaluacion || e.fecha || "—")}</td>
+          <td>${puntuacion === null ? "—" : puntuacion.toFixed(2) + " / 100"}</td>
+          <td>${escapar(e.estado || "Registrada")}</td>
+        </tr>`;
+      }).join("") : '<tr><td colspan="4" class="empty">No hay evaluaciones disponibles.</td></tr>';
+
+      const criterios = lista(datos, ["rubrica","criterios"]);
+      $("detalleRubrica").innerHTML = criterios.length
+        ? `<h3 style="color:#17364d;margin-top:20px">Desglose de la rúbrica</h3>
+           <table class="rubric"><thead><tr><th>Criterio</th><th>Puntos obtenidos</th><th>Máximo</th></tr></thead>
+           <tbody>${criterios.map(c => `<tr>
+             <td>${escapar(c.nombre || c.criterio || "Criterio")}</td>
+             <td>${escapar(c.puntuacion ?? c.puntos ?? "—")}</td>
+             <td>${escapar(c.maximo ?? c.valorMaximo ?? "—")}</td>
+           </tr>`).join("")}</tbody></table>`
+        : "";
+
+      $("detalleComentarios").innerHTML = evaluaciones.map(e => {
+        const comentario = e.comentarios || e.observaciones;
+        return comentario
+          ? `<p><strong>${escapar(e.nombreEvaluador || e.evaluador || "Evaluador")}:</strong> ${escapar(comentario)}</p>`
+          : "";
+      }).join("");
+    } catch (error) {
+      $("detallePromedio").textContent = "—";
+      $("tablaEvaluadores").innerHTML = '<tr><td colspan="4" class="empty">No se pudo obtener el detalle.</td></tr>';
+      mostrar("mensajeDetalle", error.message || "No fue posible consultar el detalle.");
+    }
+
+    $("detalle").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function exportarCSV() {
+    const filas = filtrar();
+    if (!filas.length) {
+      return mostrar("mensajeTabla", "No hay registros para exportar.");
+    }
+
+    const encabezados = ["Código","Proyecto","Área","Evaluaciones","Promedio","Estado"];
+    const contenido = [
+      encabezados,
+      ...filas.map(r => {
+        const evaluaciones = Array.isArray(r.evaluaciones) ? r.evaluaciones : [];
+        const promedio = numero(r.promedioConsolidado) ?? calcularPromedio(evaluaciones);
+        return [
+          r.codigoProyecto || r.codigo || "",
+          r.nombreProyecto || r.proyecto || "",
+          r.area || r.areaCientifica || "",
+          numero(r.cantidadEvaluaciones) ?? evaluaciones.length,
+          promedio === null ? "" : promedio.toFixed(2),
+          normalizarEstado(r)
+        ];
+      })
+    ];
+
+    const csv = "\uFEFF" + contenido.map(fila =>
+      fila.map(valor => `"${String(valor ?? "").replace(/"/g,'""')}"`).join(";")
+    ).join("\r\n");
+
+    const blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement("a");
+    enlace.href = url;
+    enlace.download = "resultados-feria-cientifica-2027.csv";
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    URL.revokeObjectURL(url);
+    mostrar("mensajeTabla", "Archivo CSV generado con los resultados filtrados.", "success");
+  }
+
+  $("btnFiltrar").addEventListener("click",renderizar);
+  $("btnLimpiar").addEventListener("click",() => {
+    $("buscar").value = "";
+    $("area").value = "";
+    $("estado").value = "";
+    renderizar();
+  });
+  $("btnActualizar").addEventListener("click",cargar);
+  $("btnExportar").addEventListener("click",exportarCSV);
+  $("tablaResultados").addEventListener("click",evento => {
+    const boton = evento.target.closest("button[data-codigo]");
+    if (boton) verDetalle(boton.dataset.codigo);
+  });
+
+  cargar();
+})();
+</script>
 </body>
 </html>
