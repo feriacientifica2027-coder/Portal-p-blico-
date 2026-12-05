@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,127 +6,325 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Configuración | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1100px;margin:40px auto;padding:24px}
-    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
-    .card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
-    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
-    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-    .field{margin-bottom:15px}
-    label{display:block;font-weight:600;margin-bottom:7px}
-    input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
-    textarea{min-height:90px;resize:vertical}
-    .check-row{display:flex;align-items:center;gap:10px;margin:12px 0}
-    .check-row input{width:auto}
-    .check-row label{margin:0;font-weight:400}
-    @media(max-width:600px){.module{padding:15px;margin:20px auto}.card{padding:15px}}
+    .cfg-container{max-width:1150px;margin:30px auto;padding:0 18px}
+    .cfg-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .cfg-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .cfg-field{display:flex;flex-direction:column;gap:7px}
+    .cfg-field label{font-weight:600;font-size:14px}
+    .cfg-field input,.cfg-field select,.cfg-field textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .cfg-field textarea{min-height:90px;resize:vertical}
+    .cfg-button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .cfg-button.secondary{background:#e8eef5;color:#123b66}
+    .cfg-button:disabled{opacity:.55;cursor:not-allowed}
+    .cfg-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .cfg-muted{font-size:13px;color:#64748b}
+    .cfg-message{display:none;padding:12px;border-radius:8px;margin:12px 0}
+    .cfg-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .cfg-message.error{display:block;background:#fdecec;color:#922b2b}
+    .cfg-warning{padding:13px;background:#fff7e6;border:1px solid #f2d49a;border-radius:9px;color:#76520a;font-size:13px}
+    .cfg-check{display:flex;align-items:center;gap:9px;padding:10px 0}
+    .cfg-check input{width:18px;height:18px}
+    @media(max-width:600px){.cfg-container{padding:0 10px}.cfg-card{padding:15px}}
   </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="index.html">Feria Científica 2027</a>
-    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
-  </div>
-</header>
+  <main class="cfg-container">
+    <header class="cfg-header">
+      <div>
+        <p class="cfg-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Configuración institucional</h1>
+        <p class="cfg-muted">Parámetros generales de funcionamiento de la plataforma.</p>
+      </div>
+      <button class="cfg-button secondary" onclick="location.href='panel-admin.html'">Volver al panel</button>
+    </header>
 
-<main class="module">
-  <div class="head">
-    <div>
-      <p>CONTROL INSTITUCIONAL</p>
-      <h1>Configuración general</h1>
-      <p>Parámetros generales de funcionamiento de la plataforma.</p>
+    <div id="mensaje" class="cfg-message"></div>
+    <div id="restriccion" class="cfg-warning" hidden>
+      Esta sección requiere permisos de ADMINISTRADOR UNIVERSAL. La autorización definitiva siempre será verificada por el servidor.
     </div>
-    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
-  </div>
 
-  <div class="notice">
-    <strong>Conexión pendiente:</strong> los cambios realizados en esta pantalla no se guardan todavía.
-  </div>
+    <form id="formConfiguracion">
+      <section class="cfg-card">
+        <h2>Datos institucionales</h2>
+        <div class="cfg-grid">
+          <div class="cfg-field">
+            <label for="institucion">Nombre de la institución *</label>
+            <input id="institucion" required maxlength="200">
+          </div>
+          <div class="cfg-field">
+            <label for="nombreFeria">Nombre de la feria *</label>
+            <input id="nombreFeria" required maxlength="200">
+          </div>
+          <div class="cfg-field">
+            <label for="edicion">Edición / año *</label>
+            <input id="edicion" type="number" min="2020" max="2100" required>
+          </div>
+          <div class="cfg-field">
+            <label for="correoInstitucional">Correo institucional</label>
+            <input id="correoInstitucional" type="email" maxlength="200">
+          </div>
+          <div class="cfg-field">
+            <label for="telefonoInstitucional">Teléfono institucional</label>
+            <input id="telefonoInstitucional" maxlength="40">
+          </div>
+          <div class="cfg-field">
+            <label for="zonaHoraria">Zona horaria</label>
+            <input id="zonaHoraria" value="America/Panama" readonly>
+          </div>
+        </div>
+      </section>
 
-  <form data-pending-backend>
-    <section class="card">
-      <h2>Información institucional</h2>
-      <div class="form-grid">
-        <div class="field">
-          <label for="institucion">Nombre de la institución</label>
-          <input id="institucion" name="institucion" value="Instituto Benigno Jiménez Garay">
+      <section class="cfg-card">
+        <h2>Parámetros de inscripción</h2>
+        <div class="cfg-grid">
+          <div class="cfg-field">
+            <label for="fechaInicio">Inicio de inscripciones</label>
+            <input type="date" id="fechaInicio">
+          </div>
+          <div class="cfg-field">
+            <label for="fechaCierre">Cierre de inscripciones</label>
+            <input type="date" id="fechaCierre">
+          </div>
+          <div class="cfg-field">
+            <label for="maxIntegrantes">Máximo de estudiantes por proyecto</label>
+            <input type="number" id="maxIntegrantes" min="1" max="11" value="11">
+          </div>
+          <div class="cfg-field">
+            <label for="maxPDF">Tamaño máximo del anteproyecto (MB)</label>
+            <input type="number" id="maxPDF" min="1" max="100" value="100">
+          </div>
+          <div class="cfg-field">
+            <label for="formatoAnteproyecto">Formato permitido</label>
+            <input id="formatoAnteproyecto" value="PDF" readonly>
+          </div>
+          <div class="cfg-field">
+            <label for="estadoInscripcion">Estado de inscripciones</label>
+            <select id="estadoInscripcion">
+              <option value="ABIERTA">Abierta</option>
+              <option value="CERRADA">Cerrada</option>
+              <option value="PROXIMAMENTE">Próximamente</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label for="evento">Nombre del evento</label>
-          <input id="evento" name="evento" value="Feria Científica 2027">
-        </div>
-        <div class="field">
-          <label for="correo">Correo institucional de contacto</label>
-          <input id="correo" name="correo" type="email" value="feriacientifica2027@gmail.com">
-        </div>
-        <div class="field">
-          <label for="zona">Zona horaria</label>
-          <select id="zona" name="zona">
-            <option value="America/Panama" selected>Panamá (America/Panama)</option>
-          </select>
-        </div>
-      </div>
-    </section>
+        <p class="cfg-muted">El límite de 11 estudiantes incluye al líder del proyecto. Los cambios deben validarse también en el backend.</p>
+      </section>
 
-    <section class="card">
-      <h2>Parámetros de evaluación</h2>
-      <div class="form-grid">
-        <div class="field">
-          <label for="evaluadores">Evaluadores por proyecto</label>
-          <input id="evaluadores" name="evaluadores" type="number" min="1" max="10" value="3">
+      <section class="cfg-card">
+        <h2>Parámetros de la plataforma</h2>
+        <div class="cfg-grid">
+          <div class="cfg-field">
+            <label for="intentosConsulta">Intentos permitidos de consulta por código</label>
+            <input type="number" id="intentosConsulta" min="1" max="20" value="5">
+          </div>
+          <div class="cfg-field">
+            <label for="minutosBloqueo">Minutos de bloqueo tras exceder intentos</label>
+            <input type="number" id="minutosBloqueo" min="1" max="1440" value="15">
+          </div>
+          <div class="cfg-field">
+            <label for="duracionSesion">Duración de sesión (minutos)</label>
+            <input type="number" id="duracionSesion" min="5" max="1440" value="60">
+          </div>
+          <div class="cfg-field">
+            <label for="correoActivo">Servicio de correo</label>
+            <select id="correoActivo">
+              <option value="ACTIVO">Activo</option>
+              <option value="INACTIVO">Inactivo</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label for="duracion">Duración de cada sesión (minutos)</label>
-          <input id="duracion" name="duracion" type="number" min="1" max="120" placeholder="Por definir">
-        </div>
-        <div class="field">
-          <label for="inicio-feria">Hora de inicio de la feria</label>
-          <input id="inicio-feria" name="inicio-feria" type="time" value="09:00">
-        </div>
-        <div class="field">
-          <label for="fin-feria">Hora de cierre de la feria</label>
-          <input id="fin-feria" name="fin-feria" type="time" value="14:30">
-        </div>
-      </div>
-      <p>La programación deberá considerar disponibilidad simultánea de los tres evaluadores, traslados y recesos.</p>
-    </section>
+      </section>
 
-    <section class="card">
-      <h2>Opciones de la plataforma</h2>
-      <div class="check-row">
-        <input type="checkbox" id="inscripciones" name="inscripciones" checked>
-        <label for="inscripciones">Habilitar inscripciones</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="consulta" name="consulta" checked>
-        <label for="consulta">Habilitar consulta pública de proyectos</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="evaluaciones" name="evaluaciones">
-        <label for="evaluaciones">Habilitar módulo de evaluaciones</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="comunicados" name="comunicados" checked>
-        <label for="comunicados">Habilitar comunicados públicos</label>
-      </div>
-    </section>
+      <section class="cfg-card">
+        <h2>Áreas científicas habilitadas</h2>
+        <p class="cfg-muted">Una por línea. Estas opciones se utilizarán en los formularios públicos cuando el backend las publique.</p>
+        <div class="cfg-field">
+          <label for="areas">Áreas científicas</label>
+          <textarea id="areas" placeholder="Ciencias Naturales&#10;Ciencias Exactas&#10;Tecnología e Ingeniería"></textarea>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>Seguridad y permisos</h2>
-      <p>Los permisos definitivos deberán aplicarse en el servidor. Ocultar enlaces o botones en el navegador no constituye una medida de seguridad.</p>
-      <ul>
-        <li>Acceso administrativo separado del acceso de evaluadores.</li>
-        <li>Verificación de roles y sesiones en cada operación.</li>
-        <li>Evaluadores limitados a sus proyectos asignados.</li>
-        <li>Registro de acciones administrativas importantes.</li>
-      </ul>
-    </section>
+      <section class="cfg-card">
+        <h2>Niveles de participación</h2>
+        <p class="cfg-muted">Una opción por línea.</p>
+        <div class="cfg-field">
+          <label for="niveles">Niveles habilitados</label>
+          <textarea id="niveles" placeholder="Nivel correspondiente"></textarea>
+        </div>
+      </section>
 
-    <button class="btn btn-primary" type="submit">Guardar configuración</button>
-  </form>
-</main>
-<script src="js/main.js"></script>
+      <section class="cfg-card">
+        <h2>Correos automáticos institucionales</h2>
+        <p class="cfg-muted">La plataforma tendrá únicamente estos cuatro eventos automáticos dirigidos al líder del proyecto.</p>
+        <div class="cfg-check"><input type="checkbox" checked disabled><span>Inscripción recibida</span></div>
+        <div class="cfg-check"><input type="checkbox" checked disabled><span>Proyecto aprobado</span></div>
+        <div class="cfg-check"><input type="checkbox" checked disabled><span>Proyecto rechazado</span></div>
+        <div class="cfg-check"><input type="checkbox" checked disabled><span>Solicitud de corrección</span></div>
+        <div class="cfg-warning">Los correos automáticos de estos cuatro eventos no se pueden eliminar desde esta pantalla. Los comunicados generales se gestionan por separado y son manuales.</div>
+      </section>
+
+      <div class="cfg-actions">
+        <button class="cfg-button" id="btnGuardar" type="submit">Guardar configuración</button>
+        <button class="cfg-button secondary" type="button" onclick="cargarConfiguracion()">Recargar datos</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    const usuario=FERIA_API.obtenerUsuario("admin")||{};
+    const rol=String(usuario.rol||usuario.tipoUsuario||"").toUpperCase();
+    let autorizado=false;
+
+    function mostrarMensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="cfg-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function esUniversal(){
+      return rol==="ADMINISTRADOR_UNIVERSAL";
+    }
+
+    function convertirLineas(texto){
+      return String(texto||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    }
+
+    function establecer(id,valor){
+      const el=document.getElementById(id);
+      if(el&&valor!==undefined&&valor!==null) el.value=valor;
+    }
+
+    function aplicarConfiguracion(datos){
+      const c=datos.configuracion||datos;
+      const inst=c.institucional||{};
+      const ins=c.inscripcion||{};
+      const seguridad=c.seguridad||{};
+      const plataforma=c.plataforma||{};
+
+      establecer("institucion",inst.institucion||c.institucion||"Instituto Benigno Jiménez Garay");
+      establecer("nombreFeria",inst.nombreFeria||c.nombreFeria||"Feria Científica");
+      establecer("edicion",inst.edicion||c.edicion||2027);
+      establecer("correoInstitucional",inst.correo||c.correoInstitucional||"");
+      establecer("telefonoInstitucional",inst.telefono||c.telefonoInstitucional||"");
+      establecer("fechaInicio",ins.fechaInicio||c.fechaInicio||"");
+      establecer("fechaCierre",ins.fechaCierre||c.fechaCierre||"");
+      establecer("maxIntegrantes",ins.maxIntegrantes||c.maxIntegrantes||11);
+      establecer("maxPDF",ins.maxPDF||c.maxPDF||100);
+      establecer("estadoInscripcion",ins.estado||c.estadoInscripcion||"ABIERTA");
+      establecer("intentosConsulta",seguridad.intentosConsulta||5);
+      establecer("minutosBloqueo",seguridad.minutosBloqueo||15);
+      establecer("duracionSesion",seguridad.duracionSesion||60);
+      establecer("correoActivo",plataforma.correoActivo||"ACTIVO");
+      establecer("areas",(c.areas||[]).join("\n"));
+      establecer("niveles",(c.niveles||[]).join("\n"));
+    }
+
+    async function cargarConfiguracion(){
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token){
+        mostrarMensaje("No hay una sesión administrativa activa.","error");
+        return;
+      }
+      if(!esUniversal()){
+        autorizado=false;
+        document.getElementById("restriccion").hidden=false;
+        document.getElementById("formConfiguracion").hidden=true;
+        mostrarMensaje("Tu rol no tiene autorización para modificar la configuración global.","error");
+        return;
+      }
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminObtenerConfiguracion",{
+          tokenSesion:token
+        });
+        aplicarConfiguracion(FERIA_API.obtenerDatos(resultado));
+        autorizado=true;
+        document.getElementById("formConfiguracion").hidden=false;
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible consultar la configuración.","error");
+      }
+    }
+
+    document.getElementById("formConfiguracion").addEventListener("submit",async event=>{
+      event.preventDefault();
+
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token||!autorizado||!esUniversal()){
+        mostrarMensaje("No tienes autorización para guardar cambios globales.","error");
+        return;
+      }
+
+      const fechaInicio=document.getElementById("fechaInicio").value;
+      const fechaCierre=document.getElementById("fechaCierre").value;
+      if(fechaInicio&&fechaCierre&&fechaInicio>fechaCierre){
+        mostrarMensaje("La fecha de inicio no puede ser posterior al cierre.","error");
+        return;
+      }
+
+      const datos={
+        institucional:{
+          institucion:document.getElementById("institucion").value.trim(),
+          nombreFeria:document.getElementById("nombreFeria").value.trim(),
+          edicion:Number(document.getElementById("edicion").value),
+          correo:document.getElementById("correoInstitucional").value.trim(),
+          telefono:document.getElementById("telefonoInstitucional").value.trim(),
+          zonaHoraria:"America/Panama"
+        },
+        inscripcion:{
+          fechaInicio,
+          fechaCierre,
+          maxIntegrantes:Number(document.getElementById("maxIntegrantes").value),
+          maxPDF:Number(document.getElementById("maxPDF").value),
+          formato:"PDF",
+          estado:document.getElementById("estadoInscripcion").value
+        },
+        seguridad:{
+          intentosConsulta:Number(document.getElementById("intentosConsulta").value),
+          minutosBloqueo:Number(document.getElementById("minutosBloqueo").value),
+          duracionSesion:Number(document.getElementById("duracionSesion").value)
+        },
+        plataforma:{
+          correoActivo:document.getElementById("correoActivo").value
+        },
+        areas:convertirLineas(document.getElementById("areas").value),
+        niveles:convertirLineas(document.getElementById("niveles").value)
+      };
+
+      if(!datos.institucional.institucion||!datos.institucional.nombreFeria){
+        mostrarMensaje("Completa el nombre de la institución y de la feria.","error");
+        return;
+      }
+
+      if(datos.inscripcion.maxIntegrantes<1||datos.inscripcion.maxIntegrantes>11||
+         datos.inscripcion.maxPDF<1||datos.inscripcion.maxPDF>100){
+        mostrarMensaje("Revisa los límites permitidos de integrantes y tamaño del PDF.","error");
+        return;
+      }
+
+      const boton=document.getElementById("btnGuardar");
+      boton.disabled=true;
+      boton.textContent="Guardando...";
+
+      try{
+        await FERIA_API.ejecutar("adminGuardarConfiguracion",{
+          tokenSesion:token,
+          datos
+        });
+        mostrarMensaje("La configuración fue enviada y registrada correctamente.","success");
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible guardar la configuración.","error");
+      }finally{
+        boton.disabled=false;
+        boton.textContent="Guardar configuración";
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded",cargarConfiguracion);
+  </script>
 </body>
-      </html>
+</html>
