@@ -2,89 +2,197 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Estadísticas | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .st-page{max-width:1100px;margin:auto;padding:55px 22px 70px}
-        .st-heading{margin-bottom:35px}
-        .st-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
-        .st-heading h1{font:700 clamp(32px,5vw,46px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
-        .st-heading p{color:#71808c;line-height:1.8;max-width:700px}
-        .st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-        .st-card{background:#fff;border:1px solid #e5eaf0;border-radius:12px;padding:23px}
-        .st-card span{color:#8a969f;font-size:12px}
-        .st-card strong{display:block;font-size:29px;color:#17364d;margin:12px 0 5px}
-        .st-card p{margin:0;color:#8a969f;font-size:12px}
-        .st-panel{margin-top:23px;background:#fff;border:1px solid #e5eaf0;border-radius:12px;padding:25px}
-        .st-panel h2{font:700 22px "Playfair Display",serif;color:#17364d;margin-top:0}
-        .st-empty{padding:35px 20px;text-align:center;background:#f8fafb;border:1px dashed #cbd5df;border-radius:9px;color:#71808c;line-height:1.7}
-        .st-note{margin-top:20px;color:#8a969f;font-size:12px;line-height:1.7}
-        .st-footer{text-align:center;padding:23px;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
-        @media(max-width:700px){.st-grid{grid-template-columns:1fr 1fr}}
-        @media(max-width:430px){.st-grid{grid-template-columns:1fr}.st-page{padding:38px 16px}}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .stats-container{max-width:1200px;margin:30px auto;padding:0 18px}
+    .stats-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .stats-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:21px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
+    .stats-kpi{background:#f4f7fb;border-radius:11px;padding:17px}
+    .stats-kpi span{font-size:13px;color:#64748b}
+    .stats-kpi strong{display:block;font-size:29px;color:#123b66;margin-top:6px;overflow-wrap:anywhere}
+    .stats-button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .stats-button.secondary{background:#e8eef5;color:#123b66}
+    .stats-muted{color:#64748b;font-size:13px}
+    .stats-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .stats-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .stats-message.error{display:block;background:#fdecec;color:#922b2b}
+    .stats-table-wrap{overflow-x:auto}
+    .stats-table{width:100%;border-collapse:collapse;min-width:480px}
+    .stats-table th,.stats-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px}
+    .stats-table th{background:#f5f7fa}
+    .stats-bar{height:10px;background:#e5eaf0;border-radius:20px;overflow:hidden;min-width:100px}
+    .stats-bar span{display:block;height:100%;background:#24649b;border-radius:20px}
+    .stats-section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    @media(max-width:600px){.stats-container{padding:0 10px}.stats-card{padding:15px}}
+  </style>
 </head>
 <body>
-<header class="site-header">
-    <div class="container">
-        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav class="main-navigation" id="mainNavigation">
-            <a href="index.html">Inicio</a>
-            <a href="convocatoria.html">Convocatoria</a>
-            <a href="areas.html">Áreas científicas</a>
-            <a href="inscripcion.html">Inscripciones</a>
-            <a href="comunicados.html">Comunicados</a>
-        </nav>
+  <main class="stats-container">
+    <header class="stats-header">
+      <div>
+        <p class="stats-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Estadísticas institucionales</h1>
+        <p class="stats-muted">Indicadores generales de participación y gestión.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="stats-button secondary" onclick="location.href='panel-admin.html'">Volver al panel</button>
+        <button class="stats-button" onclick="cargarEstadisticas()">Actualizar datos</button>
+      </div>
+    </header>
+
+    <div id="mensaje" class="stats-message"></div>
+
+    <section class="stats-card">
+      <div class="stats-header">
+        <div>
+          <h2>Resumen general</h2>
+          <p class="stats-muted" id="fechaActualizacion">Esperando información del servidor...</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stats-kpi"><span>Total de proyectos</span><strong id="totalProyectos">—</strong></div>
+        <div class="stats-kpi"><span>Proyectos aprobados</span><strong id="aprobados">—</strong></div>
+        <div class="stats-kpi"><span>Proyectos rechazados</span><strong id="rechazados">—</strong></div>
+        <div class="stats-kpi"><span>En revisión</span><strong id="enRevision">—</strong></div>
+        <div class="stats-kpi"><span>Participantes</span><strong id="participantes">—</strong></div>
+        <div class="stats-kpi"><span>Evaluaciones completadas</span><strong id="evaluaciones">—</strong></div>
+        <div class="stats-kpi"><span>Evaluaciones pendientes</span><strong id="pendientes">—</strong></div>
+        <div class="stats-kpi"><span>Registros de asistencia</span><strong id="asistencias">—</strong></div>
+      </div>
+    </section>
+
+    <div class="stats-section-grid">
+      <section class="stats-card">
+        <h2>Proyectos por estado</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead><tr><th>Estado</th><th>Cantidad</th><th>Distribución</th></tr></thead>
+            <tbody id="tablaEstados"><tr><td colspan="3">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stats-card">
+        <h2>Proyectos por área científica</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead><tr><th>Área</th><th>Cantidad</th><th>Distribución</th></tr></thead>
+            <tbody id="tablaAreas"><tr><td colspan="3">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stats-card">
+        <h2>Proyectos por nivel</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead><tr><th>Nivel</th><th>Cantidad</th><th>Distribución</th></tr></thead>
+            <tbody id="tablaNiveles"><tr><td colspan="3">Cargando...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stats-card">
+        <h2>Estado de las evaluaciones</h2>
+        <div class="stats-grid">
+          <div class="stats-kpi"><span>Completadas</span><strong id="evaluacionesCompletadas">—</strong></div>
+          <div class="stats-kpi"><span>Pendientes</span><strong id="evaluacionesPendientes">—</strong></div>
+        </div>
+        <p class="stats-muted">Las puntuaciones individuales y los resultados por proyecto no se muestran en este panel general.</p>
+      </section>
     </div>
-</header>
+  </main>
 
-<main class="st-page">
-    <section class="st-heading">
-        <span class="st-eyebrow">DATOS DE LA FERIA</span>
-        <h1>Estadísticas generales</h1>
-        <p>Información resumida sobre la participación y el desarrollo de la Feria Científica 2027.</p>
-    </section>
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
 
-    <section class="st-grid" aria-label="Indicadores generales">
-        <article class="st-card">
-            <span>Proyectos inscritos</span>
-            <strong>—</strong>
-            <p>Datos pendientes de conexión</p>
-        </article>
-        <article class="st-card">
-            <span>Participantes</span>
-            <strong>—</strong>
-            <p>Datos pendientes de conexión</p>
-        </article>
-        <article class="st-card">
-            <span>Áreas científicas</span>
-            <strong>—</strong>
-            <p>Datos pendientes de conexión</p>
-        </article>
-    </section>
+    function escapar(v){
+      return String(v??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
 
-    <section class="st-panel">
-        <h2>Participación por área</h2>
-        <div class="st-empty">El gráfico estará disponible cuando existan registros reales y se conecte el servicio de estadísticas.</div>
-    </section>
+    function mostrarMensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="stats-message "+tipo;
+    }
 
-    <section class="st-panel">
-        <h2>Estado de los proyectos</h2>
-        <div class="st-empty">La distribución de proyectos inscritos, revisados y evaluados se mostrará con información confirmada del sistema.</div>
-        <p class="st-note">Esta página no presenta cifras estimadas ni datos de demostración como si fueran resultados oficiales.</p>
-    </section>
-</main>
+    function numero(v){
+      const n=Number(v);
+      return Number.isFinite(n)?n:0;
+    }
 
-<footer class="st-footer">
-    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
-</footer>
-<script src="js/main.js" defer></script>
+    function pintarKpi(id,v){
+      document.getElementById(id).textContent=numero(v).toLocaleString("es-PA");
+    }
+
+    function renderizarDistribucion(id,datos){
+      const tbody=document.getElementById(id);
+      if(!Array.isArray(datos)||!datos.length){
+        tbody.innerHTML='<tr><td colspan="3">No hay datos disponibles.</td></tr>';
+        return;
+      }
+
+      const maximo=Math.max(1,...datos.map(x=>numero(x.cantidad||x.total)));
+      tbody.innerHTML=datos.map(x=>{
+        const cantidad=numero(x.cantidad||x.total);
+        const porcentaje=Math.round(cantidad/maximo*100);
+        return `<tr>
+          <td>${escapar(x.nombre||x.estado||x.area||x.nivel||"Sin clasificar")}</td>
+          <td>${cantidad.toLocaleString("es-PA")}</td>
+          <td><div class="stats-bar"><span style="width:${porcentaje}%"></span></div></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderizar(datos){
+      const resumen=datos.resumen||datos.indicadores||datos;
+
+      pintarKpi("totalProyectos",resumen.totalProyectos);
+      pintarKpi("aprobados",resumen.aprobados);
+      pintarKpi("rechazados",resumen.rechazados);
+      pintarKpi("enRevision",resumen.enRevision);
+      pintarKpi("participantes",resumen.participantes);
+      pintarKpi("evaluaciones",resumen.evaluacionesCompletadas);
+      pintarKpi("pendientes",resumen.evaluacionesPendientes);
+      pintarKpi("asistencias",resumen.asistencias);
+      pintarKpi("evaluacionesCompletadas",resumen.evaluacionesCompletadas);
+      pintarKpi("evaluacionesPendientes",resumen.evaluacionesPendientes);
+
+      renderizarDistribucion("tablaEstados",datos.porEstado||[]);
+      renderizarDistribucion("tablaAreas",datos.porArea||[]);
+      renderizarDistribucion("tablaNiveles",datos.porNivel||[]);
+
+      document.getElementById("fechaActualizacion").textContent=
+        "Última actualización: "+(datos.fechaActualizacion||new Date().toLocaleString("es-PA",{timeZone:"America/Panama"}));
+    }
+
+    async function cargarEstadisticas(){
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token){
+        mostrarMensaje("No hay una sesión administrativa activa.","error");
+        return;
+      }
+
+      try{
+        const resultado=await FERIA_API.ejecutar("adminObtenerEstadisticas",{
+          tokenSesion:token
+        });
+        const datos=FERIA_API.obtenerDatos(resultado);
+        renderizar(datos.estadisticas||datos);
+        mostrarMensaje("Estadísticas actualizadas correctamente.","success");
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible cargar las estadísticas.","error");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded",cargarEstadisticas);
+  </script>
 </body>
 </html>
