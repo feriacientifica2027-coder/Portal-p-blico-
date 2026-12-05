@@ -4,162 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102d46">
-<meta name="description" content="Noticias y comunicados oficiales de la Feria Científica 2027.">
-<title>Comunicados | Feria Científica 2027</title>
-<link rel="stylesheet" href="css/styles.css">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Información sobre las comunicaciones oficiales de la Feria Científica 2027.">
+<title>Comunicaciones oficiales | Feria Científica 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 <style>
-.page-content{max-width:1000px;margin:auto;padding:65px 22px}
-.page-heading{max-width:760px;margin-bottom:42px}
-.page-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
-.page-heading h1{color:#17364d;font:700 clamp(32px,5vw,48px)/1.2 "Playfair Display",serif;margin:15px 0}
-.page-heading p{color:#71808c;font-size:16px;line-height:1.8}
-.announcement-list{display:grid;gap:17px}
-.announcement-card{display:flex;align-items:flex-start;gap:20px;padding:25px;background:white;border:1px solid #e7ebef;border-radius:12px}
-.announcement-icon{width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#edf2f7;color:#17364d;font-size:20px}
-.announcement-card h2{margin:0 0 9px;color:#17364d;font:700 20px "Playfair Display",serif}
-.announcement-card p{margin:0;color:#71808c;font-size:14px;line-height:1.8;white-space:pre-wrap}
-.announcement-date{display:inline-block;margin-bottom:8px;color:#a17d43;font-size:10px;font-weight:700;letter-spacing:1px}
-.empty-state{padding:45px 25px;background:white;border:1px dashed #cbd4dc;border-radius:13px;text-align:center}
-.empty-state .empty-icon{font-size:34px;margin-bottom:12px}
-.empty-state h2{color:#17364d;font:700 23px "Playfair Display",serif}
-.empty-state p{max-width:520px;margin:auto;color:#71808c;line-height:1.8;font-size:14px}
-.status{margin-bottom:20px;padding:13px 16px;background:#eef4f8;color:#38566b;border-radius:8px;font-size:13px}
-.status.error{background:#fff0ef;color:#923c35}
-.page-footer{padding:25px 15px;text-align:center;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
-@media(max-width:600px){.page-content{padding:42px 17px}.announcement-card{padding:19px;gap:13px}}
+.page-hero{background:var(--navy);color:white;padding:65px 0}
+.page-hero h1{font-family:var(--font-heading);font-size:clamp(38px,5vw,58px);font-weight:500;margin-top:15px}
+.page-hero p{max-width:700px;color:#d8e0e6;font-size:14px;line-height:1.9;margin-top:15px}
+.communication-section{padding:65px 0 90px;background:var(--cream)}
+.communication-wrap{max-width:950px;margin:auto}
+.intro-heading{margin-bottom:30px}
+.intro-heading h2{font-family:var(--font-heading);font-size:31px;color:var(--navy);font-weight:500;margin-top:10px}
+.intro-heading p{font-size:13px;color:var(--gray);line-height:1.9;margin-top:10px}
+.communication-card{background:white;border:1px solid var(--gray-light);padding:28px;margin-bottom:18px}
+.communication-card h3{font-family:var(--font-heading);font-size:22px;color:var(--navy);font-weight:500;margin-bottom:10px}
+.communication-card p{font-size:13px;color:var(--gray);line-height:1.9}
+.mail-types{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.mail-type{padding:19px;background:#f8f9f8;border:1px solid #e9ece8}
+.mail-type strong{display:block;color:var(--navy);font-size:13px;margin-bottom:7px}
+.mail-type span{font-size:11px;color:var(--gray);line-height:1.8}
+.mail-icon{font-size:24px;color:var(--gold);margin-bottom:12px}
+.note{padding:18px 20px;background:#fbf6eb;border-left:3px solid var(--gold);font-size:12px;color:#705d3d;line-height:1.8;margin-top:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+@media(max-width:650px){.mail-types{grid-template-columns:1fr}.communication-card{padding:22px 18px}.communication-section{padding:45px 0 65px}}
 </style>
 </head>
 <body>
 
+<div class="topbar">
+<div class="container topbar-content">
+<span>Instituto Benigno Jiménez Garay</span>
+<span>Feria Científica 2027</span>
+</div>
+</div>
+
 <header class="site-header">
-<div class="container">
-<a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
-<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+<div class="container header-content">
+<a href="index.html" class="brand">
+<div class="brand-symbol"><span>FC</span><small>2027</small></div>
+<div class="brand-text">
+<strong>FERIA CIENTÍFICA</strong>
+<span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
+</div>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
 <nav class="main-navigation" id="mainNavigation">
-<a href="index.html">Inicio</a>
-<a href="convocatoria.html">Convocatoria</a>
-<a href="areas.html">Áreas científicas</a>
-<a href="inscripcion.html">Inscripciones</a>
-<a href="consulta.html">Consultar proyecto</a>
-<a href="comunicados.html" aria-current="page">Comunicados</a>
+<a href="index.html" class="nav-link">Inicio</a>
+<a href="convocatoria.html" class="nav-link">Convocatoria</a>
+<a href="areas.html" class="nav-link">Áreas científicas</a>
+<a href="inscripcion.html" class="nav-link">Inscripciones</a>
+<a href="consulta.html" class="nav-link">Consultar proyecto</a>
+<a href="correcciones.html" class="nav-link">Correcciones</a>
 </nav>
 </div>
 </header>
 
-<main class="page-content">
-<section class="page-heading">
-<span class="page-eyebrow">INFORMACIÓN INSTITUCIONAL</span>
-<h1>Noticias y comunicados</h1>
-<p>Consulta aquí los avisos, novedades, anuncios y publicaciones oficiales relacionados con la Feria Científica 2027.</p>
+<main>
+<section class="page-hero">
+<div class="container">
+<span class="section-label light-label">INFORMACIÓN INSTITUCIONAL</span>
+<h1>Comunicaciones oficiales</h1>
+<p>La Feria Científica 2027 utilizará el correo electrónico como medio de comunicación oficial con los participantes registrados.</p>
+</div>
 </section>
 
-<div id="loadingMessage" class="status" role="status">Cargando comunicados oficiales...</div>
+<section class="communication-section">
+<div class="container communication-wrap">
 
-<section id="announcementList" class="announcement-list" aria-live="polite">
+<div class="intro-heading">
+<span class="section-label">COMUNICACIÓN DIRECTA</span>
+<h2>Información importante para los participantes</h2>
+<p>Los mensajes relacionados con el estado de inscripción y las decisiones administrativas serán enviados al correo electrónico registrado por el líder del proyecto.</p>
+</div>
+
+<article class="communication-card">
+<div class="mail-icon">✉</div>
+<h3>Notificaciones automáticas</h3>
+<p>El sistema enviará correos electrónicos al líder del proyecto cuando se produzcan los siguientes eventos:</p>
+
+<div class="mail-types">
+<div class="mail-type">
+<strong>01. Inscripción recibida</strong>
+<span>Confirmación de que el sistema recibió la inscripción del proyecto.</span>
+</div>
+
+<div class="mail-type">
+<strong>02. Proyecto aprobado</strong>
+<span>Comunicación oficial de aprobación del proyecto.</span>
+</div>
+
+<div class="mail-type">
+<strong>03. Proyecto rechazado</strong>
+<span>Comunicación de la decisión administrativa correspondiente.</span>
+</div>
+
+<div class="mail-type">
+<strong>04. Solicitud de corrección</strong>
+<span>Notificación para consultar las observaciones y entregar los documentos requeridos.</span>
+</div>
+</div>
+</article>
+
+<article class="communication-card">
+<div class="mail-icon">◎</div>
+<h3>Comunicados institucionales</h3>
+<p>La administración podrá enviar comunicaciones generales por correo electrónico a los destinatarios registrados. Estos envíos podrán dirigirse a grupos específicos o a destinatarios seleccionados, según la finalidad del mensaje.</p>
+<p>La plataforma no tendrá un muro público de avisos ni un sistema de notificaciones internas para participantes.</p>
+</article>
+
+<article class="communication-card">
+<div class="mail-icon">✓</div>
+<h3>Recomendaciones</h3>
+<ul style="padding-left:20px;margin-top:12px;color:var(--gray);font-size:12px;line-height:2">
+<li>Escribe correctamente el correo electrónico durante la inscripción.</li>
+<li>Revisa periódicamente la bandeja de entrada.</li>
+<li>Comprueba también la carpeta de correo no deseado.</li>
+<li>Conserva los mensajes oficiales relacionados con tu proyecto.</li>
+<li>Guarda el código único de inscripción para consultar tu expediente.</li>
+</ul>
+</article>
+
+<div class="note">
+<strong>Importante:</strong> la recepción de un correo electrónico depende también del servicio de correo del destinatario. Para verificar el estado de un proyecto, utiliza siempre el código de inscripción en la consulta oficial.
+</div>
+
+<div class="actions">
+<a href="consulta.html" class="btn btn-primary">Consultar proyecto <span>→</span></a>
+<a href="correcciones.html" class="btn btn-outline" style="color:var(--navy);border-color:var(--navy)">Entregar correcciones</a>
+</div>
+
+</div>
 </section>
 </main>
 
-<footer class="page-footer">
-<p>© 2027 Instituto Benigno Jiménez Garay</p>
-<p>Feria Científica 2027 · Panamá</p>
+<footer class="site-footer">
+<div class="container footer-bottom-content">
+<span>© 2027 Instituto Benigno Jiménez Garay.</span>
+<span>FERIA CIENTÍFICA 2027</span>
+</div>
 </footer>
-
-<script>
-"use strict";
-
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
-
-async function cargarComunicados() {
-    const loading = document.getElementById("loadingMessage");
-    const container = document.getElementById("announcementList");
-
-    try {
-        const response = await fetch(BACKEND_URL, {
-            method: "POST",
-            headers: {"Content-Type":"text/plain;charset=utf-8"},
-            body: JSON.stringify({accion:"listarComunicadosPublicos"})
-        });
-
-        if (!response.ok) throw new Error("No se pudo conectar con el servidor.");
-
-        const resultado = await response.json();
-
-        if (resultado.correcto !== true) {
-            throw new Error(resultado.mensaje || "No se pudieron cargar los comunicados.");
-        }
-
-        const datos = resultado.datos || {};
-        let lista = Array.isArray(datos)
-            ? datos
-            : (datos.comunicados || datos.registros || datos.lista || []);
-
-        if (!Array.isArray(lista) || lista.length === 0) {
-            loading.hidden = true;
-            mostrarVacio(container);
-            return;
-        }
-
-        container.replaceChildren();
-
-        lista.forEach(comunicado => {
-            const article = document.createElement("article");
-            article.className = "announcement-card";
-
-            const icon = document.createElement("div");
-            icon.className = "announcement-icon";
-            icon.setAttribute("aria-hidden", "true");
-            icon.textContent = "📢";
-
-            const content = document.createElement("div");
-
-            const date = document.createElement("span");
-            date.className = "announcement-date";
-            date.textContent = comunicado.fecha || comunicado.fechaPublicacion || "COMUNICADO OFICIAL";
-
-            const title = document.createElement("h2");
-            title.textContent = comunicado.titulo || comunicado.nombre || "Comunicado institucional";
-
-            const body = document.createElement("p");
-            body.textContent = comunicado.mensaje || comunicado.contenido || comunicado.descripcion || "";
-
-            content.append(date, title, body);
-            article.append(icon, content);
-            container.appendChild(article);
-        });
-
-        loading.hidden = true;
-
-    } catch (error) {
-        console.error(error);
-        loading.className = "status error";
-        loading.textContent = error.message || "No fue posible cargar los comunicados.";
-    }
-}
-
-function mostrarVacio(container) {
-    const empty = document.createElement("article");
-    empty.className = "empty-state";
-
-    const icon = document.createElement("div");
-    icon.className = "empty-icon";
-    icon.textContent = "📄";
-
-    const title = document.createElement("h2");
-    title.textContent = "No hay comunicados publicados";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = "Cuando la coordinación publique nuevos avisos oficiales, aparecerán en esta sección.";
-
-    empty.append(icon, title, paragraph);
-    container.replaceChildren(empty);
-}
-
-cargarComunicados();
-</script>
 
 <script src="js/main.js" defer></script>
 </body>
