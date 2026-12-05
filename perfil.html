@@ -3,319 +3,231 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b4e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi perfil | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
   <style>
-    :root{--navy:#102b4e;--blue:#1c5685;--bg:#f3f6fa;--line:#e2e8f0;--muted:#64748b}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#1e293b}
-    .topbar{min-height:68px;background:var(--navy);color:white;display:flex;justify-content:space-between;align-items:center;padding:12px 25px;gap:15px}
-    .brand{font-weight:700;line-height:1.4}.brand small{display:block;color:#cbd5e1;font-weight:400}
-    .top-actions{display:flex;gap:10px;align-items:center}
-    .top-actions a,.top-actions button{border:1px solid #ffffff80;border-radius:7px;padding:9px 12px;color:white;background:transparent;text-decoration:none;font-size:.85rem;cursor:pointer}
-    main{max-width:900px;margin:35px auto;padding:0 18px}
-    .heading{margin-bottom:22px}
-    h1{color:var(--navy);font-size:1.65rem;margin:0 0 7px}
-    .muted{color:var(--muted);line-height:1.5;margin:0}
-    .profile-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:25px}
-    .profile-header{display:flex;align-items:center;gap:17px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
-    .avatar{width:62px;height:62px;border-radius:50%;background:#e8f0f8;color:var(--navy);display:grid;place-items:center;font-size:1.6rem;font-weight:700}
-    .profile-header h2{margin:0 0 6px;color:var(--navy);font-size:1.15rem}
-    .profile-header p{margin:0;color:var(--muted);font-size:.88rem}
-    .role{display:inline-block;margin-top:7px;background:#e8f0f8;color:var(--navy);padding:5px 10px;border-radius:20px;font-size:.76rem;font-weight:700}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .field{display:flex;flex-direction:column;gap:7px}
-    .field.full{grid-column:1/-1}
-    label{font-size:.87rem;font-weight:700;color:#334155}
-    input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:.94rem;color:#1e293b;background:#fff}
-    input[readonly]{background:#f1f5f9;color:#64748b}
-    input:focus{outline:2px solid #93b4d2;border-color:#1c5685}
-    .help{font-size:.77rem;color:var(--muted);line-height:1.4}
-    .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:23px;flex-wrap:wrap}
-    .btn{border:0;border-radius:8px;padding:11px 17px;font-size:.9rem;cursor:pointer}
-    .btn-primary{background:var(--navy);color:white}
-    .btn-primary:hover{background:var(--blue)}
-    .btn-secondary{background:#e2e8f0;color:#334155}
-    .btn:disabled{opacity:.55;cursor:not-allowed}
-    .message{display:none;padding:12px 14px;border-radius:8px;margin-bottom:18px;font-size:.9rem;line-height:1.5}
-    .message.show{display:block}.message.error{background:#fee2e2;color:#991b1b}.message.success{background:#dcfce7;color:#166534}.message.info{background:#e0f2fe;color:#075985}
-    .security{margin-top:20px;padding:16px;background:#f8fafc;border:1px solid var(--line);border-radius:9px}
-    .security strong{display:block;color:var(--navy);font-size:.9rem;margin-bottom:6px}
-    .security p{font-size:.83rem;color:var(--muted);line-height:1.55;margin:0}
-    @media(max-width:600px){main{margin:23px auto}.profile-card{padding:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{padding:12px 14px}.top-actions a{display:none}}
+    .profile-container{max-width:850px;margin:35px auto;padding:0 18px}
+    .profile-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .profile-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .profile-field{display:flex;flex-direction:column;gap:7px}
+    .profile-field label{font-size:14px;font-weight:600}
+    .profile-field input,.profile-field select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .profile-field input:read-only{background:#f3f5f8;color:#64748b}
+    .profile-button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .profile-button.secondary{background:#e8eef5;color:#123b66}
+    .profile-button.danger{background:#a52a2a}
+    .profile-button:disabled{opacity:.55;cursor:not-allowed}
+    .profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .profile-muted{font-size:13px;color:#64748b}
+    .profile-message{display:none;padding:12px;border-radius:8px;margin:12px 0}
+    .profile-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .profile-message.error{display:block;background:#fdecec;color:#922b2b}
+    .profile-identity{padding:17px;background:#f4f7fb;border-radius:11px;margin-bottom:20px}
+    .profile-identity strong{display:block;font-size:19px;color:#123b66}
+    .profile-role{display:inline-block;background:#e5edf7;color:#123b66;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;margin-top:8px}
+    @media(max-width:600px){.profile-container{padding:0 10px}.profile-card{padding:16px}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">FERIA CIENTÍFICA 2027<small>Instituto Benigno Jiménez Garay</small></div>
-    <div class="top-actions">
-      <a href="index.html">Portal público</a>
-      <button type="button" id="btnSalir">Cerrar sesión</button>
-    </div>
-  </header>
+  <main class="profile-container">
+    <header class="profile-header">
+      <div>
+        <p class="profile-muted">FERIA CIENTÍFICA 2027 · CUENTA</p>
+        <h1>Mi perfil</h1>
+        <p class="profile-muted">Consulta tu identidad institucional y actualiza tus datos de contacto.</p>
+      </div>
+      <button class="profile-button secondary" id="btnVolver" type="button">Volver al panel</button>
+    </header>
 
-  <main>
-    <div class="heading">
-      <h1>Mi perfil</h1>
-      <p class="muted">Consulta y administra la información básica de tu cuenta institucional.</p>
-    </div>
+    <div id="mensaje" class="profile-message"></div>
 
     <section class="profile-card">
-      <header class="profile-header">
-        <div class="avatar" id="avatar">U</div>
-        <div>
-          <h2 id="nombreEncabezado">Usuario</h2>
-          <p id="correoEncabezado">Cuenta institucional</p>
-          <span class="role" id="rol">Verificando rol…</span>
-        </div>
-      </header>
-
-      <div id="mensaje" class="message" role="status" aria-live="polite"></div>
+      <h2>Identidad institucional</h2>
+      <div class="profile-identity">
+        <strong id="nombreIdentidad">Cargando perfil...</strong>
+        <span id="rolIdentidad" class="profile-role">CONSULTANDO</span>
+      </div>
 
       <form id="formPerfil">
-        <div class="form-grid">
-          <div class="field">
+        <div class="profile-grid">
+          <div class="profile-field">
             <label for="nombre">Nombre completo</label>
-            <input id="nombre" name="nombre" type="text" maxlength="120" required>
+            <input id="nombre" maxlength="150" readonly>
           </div>
-
-          <div class="field">
-            <label for="correo">Correo electrónico</label>
-            <input id="correo" name="correo" type="email" readonly>
-            <span class="help">El correo está vinculado a tu cuenta de Google.</span>
+          <div class="profile-field">
+            <label for="correo">Correo electrónico de acceso</label>
+            <input id="correo" type="email" readonly>
           </div>
-
-          <div class="field">
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" maxlength="25" placeholder="Número de contacto">
+          <div class="profile-field">
+            <label for="rol">Rol institucional</label>
+            <input id="rol" readonly>
           </div>
-
-          <div class="field">
-            <label for="institucion">Institución</label>
-            <input id="institucion" name="institucion" type="text" readonly>
-            <span class="help">Dato administrado por la coordinación.</span>
+          <div class="profile-field">
+            <label for="estado">Estado de la cuenta</label>
+            <input id="estado" readonly>
           </div>
-
-          <div class="field full">
-            <label for="identificador">Identificador de usuario</label>
-            <input id="identificador" name="identificador" type="text" readonly>
+          <div class="profile-field">
+            <label for="telefono">Teléfono de contacto</label>
+            <input id="telefono" type="tel" maxlength="30" placeholder="Teléfono de contacto">
+          </div>
+          <div class="profile-field">
+            <label for="dependencia">Dependencia / departamento</label>
+            <input id="dependencia" maxlength="120" placeholder="Dependencia institucional">
           </div>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-secondary" type="button" id="btnVolver">Volver al panel</button>
-          <button class="btn btn-primary" type="submit" id="btnGuardar">Guardar cambios</button>
+        <div class="profile-actions">
+          <button class="profile-button" id="btnGuardar" type="submit">Guardar cambios</button>
+          <button class="profile-button secondary" type="button" onclick="cargarPerfil()">Recargar información</button>
         </div>
       </form>
+    </section>
 
-      <section class="security">
-        <strong>Seguridad de la cuenta</strong>
-        <p>
-          Tu acceso se realiza mediante Google. La contraseña se administra
-          directamente desde tu cuenta de Google y no se almacena en esta
-          plataforma. Los cambios de perfil estarán sujetos a las validaciones
-          y permisos del servidor.
-        </p>
-      </section>
+    <section class="profile-card">
+      <h2>Seguridad de la cuenta</h2>
+      <p class="profile-muted">La autenticación se administra mediante el sistema de acceso institucional. No se permite cambiar el correo de identidad ni el rol desde esta pantalla.</p>
+      <div class="profile-actions">
+        <button class="profile-button danger" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
     </section>
   </main>
 
+  <script src="js/api.js"></script>
   <script>
     "use strict";
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
-    const SESSION_KEY = "feria2027_sesion";
+    let tipoSesion="";
+    let usuarioActual={};
 
-    let sesionActual = null;
-
-    function leerSesion() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      } catch (_) {
-        return null;
-      }
+    function mostrarMensaje(texto,tipo){
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="profile-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
     }
 
-    function mostrarMensaje(texto, tipo) {
-      const elemento = document.getElementById("mensaje");
-      elemento.textContent = texto;
-      elemento.className = "message show " + tipo;
+    function escapar(v){
+      return String(v??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
     }
 
-    async function llamarAPI(accion, extra = {}) {
-      if (!sesionActual?.token) {
-        throw new Error("Tu sesión no es válida. Inicia sesión nuevamente.");
+    function detectarSesion(){
+      if(FERIA_API.obtenerToken("admin")){
+        tipoSesion="admin";
+        usuarioActual=FERIA_API.obtenerUsuario("admin")||{};
+        return true;
       }
+      if(FERIA_API.obtenerToken("evaluator")){
+        tipoSesion="evaluator";
+        usuarioActual=FERIA_API.obtenerUsuario("evaluator")||{};
+        return true;
+      }
+      return false;
+    }
 
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({
-          accion,
-          token: sesionActual.token,
-          ...extra
-        })
+    function establecerPerfil(usuario){
+      const nombre=usuario.nombreCompleto||usuario.nombre||"Usuario institucional";
+      const correo=usuario.correo||usuario.email||"";
+      const rol=usuario.rol||usuario.tipoUsuario||"";
+      const estado=usuario.estado||"ACTIVO";
+
+      document.getElementById("nombreIdentidad").textContent=nombre;
+      document.getElementById("rolIdentidad").textContent=rol||"SIN ROL";
+      document.getElementById("nombre").value=nombre;
+      document.getElementById("correo").value=correo;
+      document.getElementById("rol").value=rol;
+      document.getElementById("estado").value=estado;
+      document.getElementById("telefono").value=usuario.telefono||"";
+      document.getElementById("dependencia").value=usuario.dependencia||usuario.departamento||"";
+    }
+
+    function configurarRegreso(){
+      document.getElementById("btnVolver").addEventListener("click",()=>{
+        location.href=tipoSesion==="admin"?"panel-admin.html":"panel-evaluador.html";
       });
-
-      if (!response.ok) {
-        throw new Error("No se pudo establecer comunicación con el servidor.");
-      }
-
-      const resultado = await response.json();
-
-      if (!resultado || resultado.correcto !== true) {
-        throw new Error(resultado?.mensaje || "No se pudo completar la operación.");
-      }
-
-      return resultado.datos || {};
     }
 
-    function normalizarUsuario() {
-      const usuario = sesionActual.usuario || {};
-
-      const nombre = usuario.nombreCompleto ||
-                     usuario.nombre ||
-                     usuario.nombreUsuario || "";
-
-      const correo = usuario.correo ||
-                     usuario.email ||
-                     usuario.correoElectronico || "";
-
-      const telefono = usuario.telefono || usuario.celular || "";
-      const institucion = usuario.institucion || "";
-      const identificador = usuario.idUsuario || usuario.id || usuario.usuarioId || "";
-
-      document.getElementById("nombre").value = nombre;
-      document.getElementById("correo").value = correo;
-      document.getElementById("telefono").value = telefono;
-      document.getElementById("institucion").value = institucion;
-      document.getElementById("identificador").value = identificador;
-
-      document.getElementById("nombreEncabezado").textContent = nombre || "Usuario";
-      document.getElementById("correoEncabezado").textContent = correo || "Cuenta institucional";
-      document.getElementById("avatar").textContent =
-        (nombre.trim().charAt(0) || "U").toUpperCase();
-
-      document.getElementById("rol").textContent =
-        String(sesionActual.rol || "USUARIO").replaceAll("_", " ");
-    }
-
-    async function cargarPerfil() {
-      try {
-        const datos = await llamarAPI("obtenerPerfil");
-        const usuario = datos.usuario || datos;
-
-        if (usuario && typeof usuario === "object") {
-          sesionActual.usuario = {
-            ...sesionActual.usuario,
-            ...usuario
-          };
-
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesionActual));
-          normalizarUsuario();
-        }
-      } catch (error) {
-        // Se mantienen los datos básicos recibidos durante el inicio de sesión.
-        mostrarMensaje("No se pudo actualizar la información desde el servidor. Se muestran los datos disponibles de tu sesión.", "info");
-      }
-    }
-
-    async function guardarPerfil(evento) {
-      evento.preventDefault();
-
-      const nombre = document.getElementById("nombre").value.trim();
-      const telefono = document.getElementById("telefono").value.trim();
-      const boton = document.getElementById("btnGuardar");
-
-      if (!nombre) {
-        mostrarMensaje("Escribe tu nombre completo.", "error");
+    async function cargarPerfil(){
+      if(!detectarSesion()){
+        mostrarMensaje("No hay una sesión activa. Inicia sesión nuevamente.","error");
+        document.getElementById("formPerfil").hidden=true;
         return;
       }
 
-      if (nombre.length > 120 || telefono.length > 25) {
-        mostrarMensaje("Revisa la longitud de los datos ingresados.", "error");
+      configurarRegreso();
+
+      try{
+        const resultado=await FERIA_API.verificarSesion(tipoSesion);
+        const datos=FERIA_API.obtenerDatos(resultado);
+        const usuarioServidor=datos.usuario||datos.perfil||datos;
+        usuarioActual={...usuarioActual,...usuarioServidor};
+        establecerPerfil(usuarioActual);
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible verificar la sesión.","error");
+        document.getElementById("formPerfil").hidden=true;
+      }
+    }
+
+    document.getElementById("formPerfil").addEventListener("submit",async event=>{
+      event.preventDefault();
+
+      if(!tipoSesion||!FERIA_API.obtenerToken(tipoSesion)){
+        mostrarMensaje("Tu sesión ha expirado. Inicia sesión nuevamente.","error");
         return;
       }
 
-      boton.disabled = true;
-      boton.textContent = "Guardando…";
+      const datos={
+        telefono:document.getElementById("telefono").value.trim(),
+        dependencia:document.getElementById("dependencia").value.trim()
+      };
 
-      try {
-        const datos = await llamarAPI("actualizarPerfil", {
-          nombre,
-          telefono
+      if(datos.telefono.length>30||datos.dependencia.length>120){
+        mostrarMensaje("Verifica la longitud de los datos ingresados.","error");
+        return;
+      }
+
+      const boton=document.getElementById("btnGuardar");
+      boton.disabled=true;
+      boton.textContent="Guardando...";
+
+      try{
+        await FERIA_API.ejecutar("actualizarMiPerfil",{
+          tokenSesion:FERIA_API.obtenerToken(tipoSesion),
+          datos
         });
 
-        if (datos.usuario) {
-          sesionActual.usuario = {
-            ...sesionActual.usuario,
-            ...datos.usuario
-          };
-        } else {
-          sesionActual.usuario = {
-            ...sesionActual.usuario,
-            nombre,
-            nombreCompleto: nombre,
-            telefono
-          };
-        }
+        usuarioActual.telefono=datos.telefono;
+        usuarioActual.dependencia=datos.dependencia;
 
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesionActual));
-        normalizarUsuario();
-        mostrarMensaje(datos.mensaje || "Los datos del perfil se actualizaron correctamente.", "success");
+        const clave=tipoSesion==="admin"?
+          FERIA_API.STORAGE.ADMIN_USER:
+          FERIA_API.STORAGE.EVALUATOR_USER;
 
-      } catch (error) {
-        mostrarMensaje(error.message, "error");
-      } finally {
-        boton.disabled = false;
-        boton.textContent = "Guardar cambios";
+        try{
+          sessionStorage.setItem(clave,JSON.stringify(usuarioActual));
+        }catch(_){}
+
+        mostrarMensaje("Los datos de contacto fueron enviados para su actualización.","success");
+      }catch(error){
+        mostrarMensaje(error.message||"No fue posible actualizar el perfil.","error");
+      }finally{
+        boton.disabled=false;
+        boton.textContent="Guardar cambios";
       }
-    }
-
-    async function cerrarSesion() {
-      try {
-        await llamarAPI("cerrarSesion");
-      } catch (_) {
-        // La sesión local se elimina aunque el servidor no responda.
-      }
-
-      sessionStorage.removeItem(SESSION_KEY);
-      window.location.replace(
-        String(sesionActual?.rol || "").startsWith("ADMINISTRADOR")
-          ? "acceso-admin.html"
-          : "acceso-evaluador.html"
-      );
-    }
-
-    function volverAlPanel() {
-      const rol = String(sesionActual?.rol || "").toUpperCase();
-
-      if (rol.startsWith("ADMINISTRADOR")) {
-        window.location.href = "panel-admin.html";
-      } else if (rol.startsWith("EVALUADOR")) {
-        window.location.href = "panel-evaluador.html";
-      } else {
-        window.location.href = "index.html";
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      sesionActual = leerSesion();
-
-      if (!sesionActual?.token) {
-        window.location.replace("index.html");
-        return;
-      }
-
-      normalizarUsuario();
-      cargarPerfil();
-
-      document.getElementById("formPerfil").addEventListener("submit", guardarPerfil);
-      document.getElementById("btnSalir").addEventListener("click", cerrarSesion);
-      document.getElementById("btnVolver").addEventListener("click", volverAlPanel);
     });
+
+    function cerrarSesion(){
+      if(!tipoSesion) return;
+      if(!confirm("¿Deseas cerrar tu sesión institucional?")) return;
+
+      FERIA_API.cerrarSesionLocal(tipoSesion);
+      location.href=tipoSesion==="admin"?"acceso-admin.html":"acceso-evaluador.html";
+    }
+
+    document.addEventListener("DOMContentLoaded",cargarPerfil);
   </script>
 </body>
 </html>
