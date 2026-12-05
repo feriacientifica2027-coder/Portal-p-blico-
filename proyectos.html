@@ -4,25 +4,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyectos | Feria Científica 2027</title>
+  <title>Gestión de proyectos | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1150px;margin:auto;padding:42px 20px 65px}
-    .module-head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 9px}
-    .module-head p{color:#71808c;line-height:1.7}
-    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-    .panel{padding:23px;background:#fff;border:1px solid #e5eaf0;border-radius:12px;margin-top:20px}
+    .module{max-width:1250px;margin:auto;padding:38px 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .head h1{font:700 clamp(28px,4vw,39px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.6;margin:0}
+    .panel{padding:22px;background:#fff;border:1px solid #e5eaf0;border-radius:12px;margin-top:20px}
     .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 17px}
-    .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-    .filters input,.filters select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;font:13px "DM Sans",sans-serif;color:#17364d}
+    .filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:11px}
+    input,select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;color:#17364d;font:13px "DM Sans",sans-serif}
+    button,.btn{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:600 13px "DM Sans",sans-serif;text-decoration:none;display:inline-block}
+    .primary{background:#17364d;color:#fff}.secondary{background:#edf2f6;color:#31536b}
+    button:disabled{opacity:.55;cursor:not-allowed}
     .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;min-width:650px}
-    th,td{padding:14px 12px;border-bottom:1px solid #edf0f2;text-align:left;font-size:12px;color:#647583}
-    th{color:#344f63;background:#f8fafb}
-    .empty{text-align:center;padding:32px 15px;color:#71808c;line-height:1.7}
-    .back{display:inline-block;margin-top:22px;color:#315d78;font-size:13px;text-decoration:none;font-weight:700}
-    @media(max-width:650px){.filters{grid-template-columns:1fr}.module{padding:30px 15px}.panel{padding:17px}}
+    table{width:100%;border-collapse:collapse;min-width:800px}
+    th,td{padding:13px 11px;border-bottom:1px solid #edf0f2;text-align:left;font-size:12px;color:#647583;vertical-align:middle}
+    th{background:#f8fafb;color:#344f63;font-weight:700}
+    td strong{color:#17364d}
+    .state{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f6;color:#475569;font-size:11px}
+    .state.aprobado{background:#e6f5eb;color:#22643b}
+    .state.rechazado{background:#fdeaea;color:#9b2929}
+    .state.correccion{background:#fff3dc;color:#805a19}
+    .state.revision{background:#e7f1fb;color:#24567e}
+    .empty{text-align:center;padding:28px;color:#71808c;line-height:1.6}
+    .message{display:none;padding:12px 14px;border-radius:8px;margin-top:16px;font-size:13px;line-height:1.5}
+    .message.show{display:block}.message.error{background:#fee2e2;color:#991b1b}.message.success{background:#dcfce7;color:#166534}.message.info{background:#e0f2fe;color:#075985}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+    .summary article{padding:15px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
+    .summary span{display:block;color:#71808c;font-size:12px;margin-bottom:6px}
+    .summary strong{font-size:22px;color:#17364d}
+    .table-actions{display:flex;gap:7px;align-items:center}
+    .table-actions a{white-space:nowrap}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;color:#71808c;font-size:12px}
+    @media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.summary{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.module{padding:25px 13px}.panel{padding:15px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.summary{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -32,25 +50,38 @@
 </header>
 
 <main class="module">
-  <section class="module-head">
-    <h1>Gestión de proyectos</h1>
-    <p>Consulta, organiza y administra los proyectos registrados en la edición correspondiente.</p>
+  <section class="head">
+    <div>
+      <h1>Gestión de proyectos</h1>
+      <p>Consulta los expedientes, verifica su estado y accede a la información de cada inscripción.</p>
+    </div>
+    <button class="secondary" id="btnActualizar" type="button">Actualizar lista</button>
   </section>
 
-  <div class="notice"><strong>Acceso restringido:</strong> esta pantalla todavía no está conectada al servidor. Antes de mostrar expedientes, el backend deberá verificar la sesión y el rol administrativo.</div>
+  <section class="summary">
+    <article><span>Proyectos encontrados</span><strong id="cantidadTotal">—</strong></article>
+    <article><span>En revisión</span><strong id="cantidadRevision">—</strong></article>
+    <article><span>Con correcciones</span><strong id="cantidadCorreccion">—</strong></article>
+  </section>
 
   <section class="panel">
-    <h2>Buscar proyectos</h2>
+    <h2>Buscar y filtrar</h2>
     <div class="filters">
-      <input type="search" aria-label="Buscar proyecto" placeholder="Buscar por código o título..." disabled>
-      <select aria-label="Filtrar por área" disabled>
-        <option>Todas las áreas</option>
+      <input id="buscar" type="search" placeholder="Buscar por código o nombre del proyecto..." aria-label="Buscar proyecto">
+      <select id="filtroArea" aria-label="Filtrar por área">
+        <option value="">Todas las áreas</option>
       </select>
-      <select aria-label="Filtrar por estado" disabled>
-        <option>Todos los estados</option>
+      <select id="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option value="RECIBIDO">Recibido</option>
+        <option value="EN REVISION">En revisión</option>
+        <option value="APROBADO">Aprobado</option>
+        <option value="RECHAZADO">Rechazado</option>
+        <option value="CORRECCION SOLICITADA">Corrección solicitada</option>
       </select>
+      <button class="secondary" id="btnLimpiar" type="button">Limpiar</button>
     </div>
-    <p class="empty">Los filtros se habilitarán al conectar la base de datos.</p>
+    <div id="mensaje" class="message" role="status" aria-live="polite"></div>
   </section>
 
   <section class="panel">
@@ -60,20 +91,194 @@
         <thead>
           <tr>
             <th>Código</th>
-            <th>Proyecto</th>
-            <th>Área</th>
+            <th>Nombre del proyecto</th>
+            <th>Área científica</th>
+            <th>Nivel</th>
             <th>Estado</th>
-            <th>Expediente</th>
+            <th>Fecha de registro</th>
+            <th>Acciones</th>
           </tr>
         </thead>
-        <tbody>
-          <tr><td colspan="5" class="empty">No hay registros cargados. Los proyectos aparecerán aquí cuando se conecte el backend.</td></tr>
+        <tbody id="tablaProyectos">
+          <tr><td colspan="7" class="empty">Verificando acceso y cargando proyectos…</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="foot">
+      <span id="resultadoConteo">0 proyectos</span>
+      <a class="btn secondary" href="panel-admin.html">Volver al panel</a>
+    </div>
   </section>
-
-  <a class="back" href="panel-admin.html">← Volver al panel</a>
 </main>
+
+<script src="js/api.js"></script>
+<script>
+"use strict";
+
+const MODULO = "PROYECTOS";
+let proyectos = [];
+
+function tokenAdmin(){
+  return FERIA_API.obtenerToken("admin");
+}
+
+function mostrarMensaje(texto,tipo="info"){
+  const el=document.getElementById("mensaje");
+  el.textContent=texto;
+  el.className="message show "+tipo;
+}
+
+function normalizar(valor){
+  return String(valor??"").trim().toUpperCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function campo(obj,...claves){
+  for(const clave of claves){
+    if(obj && obj[clave]!==undefined && obj[clave]!==null && obj[clave]!==""){
+      return obj[clave];
+    }
+  }
+  return "";
+}
+
+function estadoClase(estado){
+  const e=normalizar(estado);
+  if(e.includes("APROB"))return "aprobado";
+  if(e.includes("RECHAZ"))return "rechazado";
+  if(e.includes("CORRE"))return "correccion";
+  if(e.includes("REVISION")||e.includes("REVIS"))return "revision";
+  return "";
+}
+
+function fechaVisible(valor){
+  if(!valor)return "—";
+  const fecha=new Date(valor);
+  if(Number.isNaN(fecha.getTime()))return String(valor);
+  return fecha.toLocaleDateString("es-PA",{year:"numeric",month:"2-digit",day:"2-digit"});
+}
+
+function escapar(valor){
+  return String(valor??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function apiAdmin(accion,parametros={}){
+  if(!tokenAdmin())throw new Error("No existe una sesión administrativa activa.");
+  const resultado=await FERIA_API.ejecutar(accion,{
+    tokenSesion:tokenAdmin(),
+    ...parametros
+  });
+  return FERIA_API.obtenerDatos(resultado);
+}
+
+function extraerLista(datos){
+  if(Array.isArray(datos))return datos;
+  return datos.proyectos||datos.registros||datos.lista||datos.items||[];
+}
+
+async function cargarProyectos(){
+  const tbody=document.getElementById("tablaProyectos");
+  tbody.innerHTML='<tr><td colspan="7" class="empty">Cargando información…</td></tr>';
+  document.getElementById("btnActualizar").disabled=true;
+
+  try{
+    const datos=await apiAdmin("adminListar",{modulo:MODULO});
+    proyectos=extraerLista(datos);
+    cargarAreas();
+    aplicarFiltros();
+    mostrarMensaje("Lista de proyectos actualizada.","success");
+  }catch(error){
+    tbody.innerHTML='<tr><td colspan="7" class="empty">No se pudieron cargar los proyectos.</td></tr>';
+    mostrarMensaje(error.message,"error");
+  }finally{
+    document.getElementById("btnActualizar").disabled=false;
+  }
+}
+
+function cargarAreas(){
+  const select=document.getElementById("filtroArea");
+  const seleccion=select.value;
+  const areas=[...new Set(proyectos.map(p=>campo(p,"areaCientifica","area","AREA")).filter(Boolean))].sort();
+  select.innerHTML='<option value="">Todas las áreas</option>'+
+    areas.map(a=>`<option value="${escapar(a)}">${escapar(a)}</option>`).join("");
+  select.value=seleccion;
+}
+
+function aplicarFiltros(){
+  const texto=normalizar(document.getElementById("buscar").value);
+  const area=document.getElementById("filtroArea").value;
+  const estado=normalizar(document.getElementById("filtroEstado").value);
+
+  const filtrados=proyectos.filter(p=>{
+    const codigo=normalizar(campo(p,"codigoProyecto","codigo","CODIGO"));
+    const nombre=normalizar(campo(p,"nombreProyecto","nombre","titulo","NOMBRE"));
+    const areaP=String(campo(p,"areaCientifica","area","AREA"));
+    const estadoP=normalizar(campo(p,"estado","estadoProyecto","ESTADO"));
+    return (!texto||codigo.includes(texto)||nombre.includes(texto)) &&
+      (!area||areaP===area) &&
+      (!estado||estadoP===estado);
+  });
+
+  renderizarTabla(filtrados);
+  document.getElementById("cantidadTotal").textContent=proyectos.length;
+  document.getElementById("cantidadRevision").textContent=proyectos.filter(p=>normalizar(campo(p,"estado","estadoProyecto")).includes("REVISION")).length;
+  document.getElementById("cantidadCorreccion").textContent=proyectos.filter(p=>normalizar(campo(p,"estado","estadoProyecto")).includes("CORRE")).length;
+  document.getElementById("resultadoConteo").textContent=filtrados.length+" de "+proyectos.length+" proyectos";
+}
+
+function renderizarTabla(lista){
+  const tbody=document.getElementById("tablaProyectos");
+  if(!lista.length){
+    tbody.innerHTML='<tr><td colspan="7" class="empty">No se encontraron proyectos con esos filtros.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML=lista.map(p=>{
+    const codigo=campo(p,"codigoProyecto","codigo","CODIGO");
+    const nombre=campo(p,"nombreProyecto","nombre","titulo","NOMBRE")||"Sin título";
+    const area=campo(p,"areaCientifica","area","AREA")||"—";
+    const nivel=campo(p,"nivelParticipacion","nivel","NIVEL")||"—";
+    const estado=campo(p,"estado","estadoProyecto","ESTADO")||"Recibido";
+    const fecha=campo(p,"fechaRegistro","fechaCreacion","fecha","FECHA");
+    const clase=estadoClase(estado);
+    const url="expediente.html?codigo="+encodeURIComponent(codigo);
+
+    return `<tr>
+      <td><strong>${escapar(codigo||"—")}</strong></td>
+      <td>${escapar(nombre)}</td>
+      <td>${escapar(area)}</td>
+      <td>${escapar(nivel)}</td>
+      <td><span class="state ${clase}">${escapar(estado)}</span></td>
+      <td>${escapar(fechaVisible(fecha))}</td>
+      <td><div class="table-actions"><a class="btn primary" href="${url}">Expediente</a></div></td>
+    </tr>`;
+  }).join("");
+}
+
+function verificarAcceso(){
+  if(!tokenAdmin()){
+    window.location.replace("acceso-admin.html");
+    return false;
+  }
+  return true;
+}
+
+document.getElementById("btnActualizar").addEventListener("click",cargarProyectos);
+document.getElementById("buscar").addEventListener("input",aplicarFiltros);
+document.getElementById("filtroArea").addEventListener("change",aplicarFiltros);
+document.getElementById("filtroEstado").addEventListener("change",aplicarFiltros);
+document.getElementById("btnLimpiar").addEventListener("click",()=>{
+  document.getElementById("buscar").value="";
+  document.getElementById("filtroArea").value="";
+  document.getElementById("filtroEstado").value="";
+  aplicarFiltros();
+});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  if(verificarAcceso())cargarProyectos();
+});
+</script>
 </body>
 </html>
