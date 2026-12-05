@@ -1,9 +1,34 @@
 
 /* =========================================================
    FERIA CIENTÍFICA 2027
-   ESTILOS DE AUTENTICACIÓN
-   Instituto Benigno Jiménez Garay
-   ========================================================= */
+   INSTITUTO BENIGNO JIMÉNEZ GARAY
+
+   ARCHIVO: css/auth.css
+   VERSIÓN: 2.0.0
+
+   Estilos complementarios de autenticación.
+   Compatible con acceso-admin.html y
+   acceso-evaluador.html.
+========================================================= */
+
+:root {
+    --auth-navy: #102b46;
+    --auth-navy-dark: #0a2036;
+    --auth-gold: #c49a55;
+    --auth-gold-light: #e0bd80;
+    --auth-white: #ffffff;
+    --auth-background: #f4f6f8;
+    --auth-text: #293746;
+    --auth-muted: #748493;
+    --auth-border: #e5e9ed;
+    --auth-success: #28784d;
+    --auth-danger: #b42318;
+    --auth-warning: #936b19;
+}
+
+/* =========================================================
+   1. PÁGINA
+========================================================= */
 
 .auth-page {
     min-height: 100vh;
@@ -15,12 +40,14 @@
             rgba(34, 104, 135, 0.10),
             transparent 35%
         ),
-        #f4f6f8;
-    color: #183247;
+        var(--auth-background);
+    color: var(--auth-text);
     font-family: "DM Sans", sans-serif;
 }
 
-/* ENCABEZADO */
+/* =========================================================
+   2. ENCABEZADO
+========================================================= */
 
 .auth-header {
     width: 100%;
@@ -30,15 +57,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: #ffffff;
-    border-bottom: 1px solid #e5e9ed;
+    background: var(--auth-white);
+    border-bottom: 1px solid var(--auth-border);
 }
 
 .auth-brand {
     display: flex;
     align-items: center;
     gap: 13px;
-    color: #17364d;
+    color: var(--auth-navy);
     text-decoration: none;
 }
 
@@ -49,8 +76,8 @@
     place-items: center;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #17364d;
-    color: #ffffff;
+    background: var(--auth-navy);
+    color: var(--auth-white);
     font-family: "Playfair Display", serif;
     font-size: 19px;
     font-weight: 700;
@@ -68,7 +95,7 @@
 
 .auth-brand small {
     margin-top: 4px;
-    color: #748493;
+    color: var(--auth-muted);
     font-size: 12px;
 }
 
@@ -81,10 +108,12 @@
 }
 
 .auth-back-link:hover {
-    color: #b18a48;
+    color: var(--auth-gold);
 }
 
-/* CONTENIDO */
+/* =========================================================
+   3. CONTENIDO PRINCIPAL
+========================================================= */
 
 .auth-main {
     width: 100%;
@@ -99,14 +128,32 @@
     width: 100%;
     max-width: 490px;
     padding: 43px 42px;
-    background: #ffffff;
+    background: var(--auth-white);
     border: 1px solid #e7ebef;
     border-radius: 17px;
     box-shadow: 0 15px 45px rgba(20, 47, 67, 0.08);
     text-align: center;
 }
 
-/* ICONOS */
+.auth-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid rgba(196, 154, 85, 0.35);
+    border-radius: 30px;
+    background: rgba(196, 154, 85, 0.10);
+    color: #87652f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   4. ICONOS
+========================================================= */
 
 .auth-icon {
     width: 66px;
@@ -132,7 +179,9 @@
     color: #34745b;
 }
 
-/* TEXTOS */
+/* =========================================================
+   5. TEXTOS
+========================================================= */
 
 .auth-eyebrow {
     display: block;
@@ -166,7 +215,9 @@
     background: #e9edf0;
 }
 
-/* INFORMACIÓN */
+/* =========================================================
+   6. INFORMACIÓN
+========================================================= */
 
 .auth-information {
     padding: 17px;
@@ -191,7 +242,29 @@
     line-height: 1.7;
 }
 
-/* BOTÓN GOOGLE */
+/* =========================================================
+   7. GOOGLE
+========================================================= */
+
+.google-area {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#googleButton {
+    width: 100%;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#googleButton > div {
+    max-width: 100%;
+}
 
 .auth-google-button {
     width: 100%;
@@ -208,8 +281,11 @@
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
+}
+
+.auth-google-button:disabled {
     cursor: not-allowed;
-    opacity: 0.85;
+    opacity: 0.65;
 }
 
 .google-letter {
@@ -219,14 +295,92 @@
     color: #4285f4;
 }
 
+/* =========================================================
+   8. MENSAJES
+========================================================= */
+
+.auth-message {
+    display: none;
+    padding: 13px 15px;
+    margin: 16px 0;
+    border: 1px solid var(--auth-border);
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.auth-message:not(:empty) {
+    display: block;
+}
+
+.auth-message.success,
+.auth-message.exito {
+    border-color: #b7dfc6;
+    background: #effaf3;
+    color: var(--auth-success);
+}
+
+.auth-message.error,
+.auth-message.error-message {
+    border-color: #f0c4c0;
+    background: #fff3f2;
+    color: var(--auth-danger);
+}
+
+.auth-message.warning,
+.auth-message.advertencia {
+    border-color: #ead9ad;
+    background: #fff9e9;
+    color: var(--auth-warning);
+}
+
+/* =========================================================
+   9. CARGA
+========================================================= */
+
+.auth-loading {
+    display: none;
+    padding: 15px;
+    color: var(--auth-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-loading.active,
+.auth-loading.visible {
+    display: block;
+}
+
+.auth-loading::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    margin-right: 9px;
+    vertical-align: middle;
+    border: 2px solid #dce4ea;
+    border-top-color: var(--auth-gold);
+    border-radius: 50%;
+    animation: authSpin 0.8s linear infinite;
+}
+
+@keyframes authSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   10. ESTADO
+========================================================= */
+
 .auth-status {
     margin: 13px 0 0;
     color: #8a969f;
     font-size: 11px;
     line-height: 1.6;
 }
-
-/* SEGURIDAD Y NAVEGACIÓN */
 
 .auth-security {
     display: flex;
@@ -238,26 +392,46 @@
     font-size: 11px;
 }
 
+/* =========================================================
+   11. ENLACES
+========================================================= */
+
+.auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.auth-links a,
 .auth-switch-link {
-    display: inline-block;
-    margin-top: 25px;
     color: #315d78;
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
 }
 
+.auth-links a:hover,
 .auth-switch-link:hover {
     color: #a17d43;
     text-decoration: underline;
 }
 
-/* PIE DE PÁGINA */
+.auth-switch-link {
+    display: inline-block;
+    margin-top: 25px;
+}
+
+/* =========================================================
+   12. PIE DE PÁGINA
+========================================================= */
 
 .auth-footer {
     padding: 22px 15px;
-    border-top: 1px solid #e5e9ed;
-    background: #ffffff;
+    border-top: 1px solid var(--auth-border);
+    background: var(--auth-white);
     text-align: center;
 }
 
@@ -267,9 +441,12 @@
     font-size: 11px;
 }
 
-/* RESPONSIVE */
+/* =========================================================
+   13. RESPONSIVE
+========================================================= */
 
 @media (max-width: 600px) {
+
     .auth-header {
         min-height: 75px;
         padding: 13px 18px;
@@ -320,6 +497,7 @@
 }
 
 @media (max-width: 360px) {
+
     .auth-header {
         align-items: flex-start;
         flex-direction: column;
@@ -328,4 +506,30 @@
     .auth-back-link {
         margin-left: 49px;
     }
+
+    .auth-card {
+        padding: 27px 17px;
+    }
+
+}
+
+/* =========================================================
+   14. ACCESIBILIDAD
+========================================================= */
+
+.auth-page :focus-visible {
+    outline: 3px solid var(--auth-gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page *,
+    .auth-page *::before,
+    .auth-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
