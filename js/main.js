@@ -1,17 +1,20 @@
-
-/************************************************************
- * FERIA CIENTÍFICA 2027
- * ARCHIVO: frontend/js/main.js
- ************************************************************/
-
 "use strict";
 
+/***************************************************************
+ * FERIA CIENTÍFICA 2027
+ * ARCHIVO: js/main.js
+ * NAVEGACIÓN Y FUNCIONES DEL PORTAL PÚBLICO
+ ***************************************************************/
+
 document.addEventListener("DOMContentLoaded", () => {
+
+    /* ========================================================
+       1. MENÚ DE NAVEGACIÓN
+    ======================================================== */
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNavigation = document.getElementById("mainNavigation");
 
-    // Menú adaptable a dispositivos móviles
     if (menuToggle && mainNavigation) {
 
         const closeMenu = () => {
@@ -22,66 +25,67 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const toggleMenu = () => {
-            const isOpen = mainNavigation.classList.toggle("open");
+            const abierto = mainNavigation.classList.toggle("open");
 
-            menuToggle.classList.toggle("active", isOpen);
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.classList.toggle("active", abierto);
+            menuToggle.setAttribute("aria-expanded", String(abierto));
             menuToggle.setAttribute(
                 "aria-label",
-                isOpen ? "Cerrar menú" : "Abrir menú"
+                abierto ? "Cerrar menú" : "Abrir menú"
             );
         };
 
         menuToggle.addEventListener("click", toggleMenu);
 
-        // Cerrar al seleccionar un enlace
-        mainNavigation.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", closeMenu);
+        mainNavigation.querySelectorAll("a").forEach(enlace => {
+            enlace.addEventListener("click", closeMenu);
         });
 
-        // Cerrar con Escape
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") {
+        document.addEventListener("keydown", evento => {
+            if (evento.key === "Escape") {
                 closeMenu();
             }
         });
 
-        // Cerrar si se cambia a una pantalla grande
         window.addEventListener("resize", () => {
             if (window.innerWidth > 900) {
                 closeMenu();
             }
         });
 
-        // Cerrar al hacer clic fuera del menú
-        document.addEventListener("click", event => {
-            const clickedInsideMenu = mainNavigation.contains(event.target);
-            const clickedToggle = menuToggle.contains(event.target);
+        document.addEventListener("click", evento => {
+            const dentroMenu = mainNavigation.contains(evento.target);
+            const botonMenu = menuToggle.contains(evento.target);
 
-            if (!clickedInsideMenu && !clickedToggle) {
+            if (!dentroMenu && !botonMenu) {
                 closeMenu();
             }
         });
     }
 
-    // Resaltar el enlace de la sección actual
-    const sections = document.querySelectorAll("main section[id]");
-    const navigationLinks = document.querySelectorAll(
+    /* ========================================================
+       2. RESALTAR SECCIÓN ACTUAL
+    ======================================================== */
+
+    const secciones = document.querySelectorAll("main section[id]");
+
+    const enlacesNavegacion = document.querySelectorAll(
         '.main-navigation a[href^="#"]'
     );
 
-    if ("IntersectionObserver" in window && sections.length > 0) {
+    if ("IntersectionObserver" in window && secciones.length) {
 
-        const observer = new IntersectionObserver(entries => {
+        const observador = new IntersectionObserver(entradas => {
 
-            entries.forEach(entry => {
+            entradas.forEach(entrada => {
 
-                if (!entry.isIntersecting) return;
+                if (!entrada.isIntersecting) return;
 
-                navigationLinks.forEach(link => {
-                    link.classList.toggle(
+                enlacesNavegacion.forEach(enlace => {
+                    enlace.classList.toggle(
                         "active",
-                        link.getAttribute("href") === `#${entry.target.id}`
+                        enlace.getAttribute("href") ===
+                        "#" + entrada.target.id
                     );
                 });
 
@@ -91,30 +95,115 @@ document.addEventListener("DOMContentLoaded", () => {
             rootMargin: "-30% 0px -60% 0px"
         });
 
-        sections.forEach(section => observer.observe(section));
+        secciones.forEach(seccion => observador.observe(seccion));
     }
 
-    // Formularios que todavía esperan conexión con el backend
-    document.querySelectorAll("[data-pending-backend]").forEach(form => {
+    /* ========================================================
+       3. INSCRIPCIÓN DE PROYECTOS
+    ======================================================== */
 
-        form.addEventListener("submit", event => {
+    const formulario = document.getElementById("registrationForm");
 
-            event.preventDefault();
+    if (formulario) {
 
-            if (!form.reportValidity()) return;
+        formulario.addEventListener("submit", async evento => {
 
-            const status = form.querySelector("[data-form-status]");
+            evento.preventDefault();
 
-            if (status) {
-                status.textContent =
-                    "La plataforma todavía no está conectada al servidor. " +
-                    "Tus datos no han sido enviados ni guardados.";
-                status.hidden = false;
-                status.setAttribute("role", "status");
+            if (!formulario.reportValidity()) return;
+
+            const estado = formulario.querySelector("[data-form-status]");
+            const boton = formulario.querySelector(
+                'button[type="submit"]'
+            );
+
+            const mostrarEstado = (mensaje, tipo) => {
+
+                if (!estado) return;
+
+                estado.hidden = false;
+                estado.textContent = mensaje;
+                estado.setAttribute("role", "status");
+
+                estado.style.background = tipo === "error"
+                    ? "#fdeaea"
+                    : tipo === "success"
+                        ? "#e8f5ec"
+                        : "#fff4dc";
+
+                estado.style.color = tipo === "error"
+                    ? "#8a2020"
+                    : tipo === "success"
+                        ? "#205c35"
+                        : "#704f20";
+            };
+
+            if (!window.FERIA_API) {
+                mostrarEstado(
+                    "No se cargó el módulo de conexión. Recarga la página.",
+                    "error"
+                );
+                return;
+            }
+
+            const datos = {
+                projectTitle: formulario.projectTitle.value.trim(),
+                scientificArea: formulario.scientificArea.value,
+                academicLevel: formulario.academicLevel.value,
+                teamName: formulario.teamName.value.trim(),
+                studentCount: Number(formulario.studentCount.value),
+                projectSummary: formulario.projectSummary.value.trim(),
+                projectObjective: formulario.projectObjective.value.trim(),
+
+                leaderName: "",
+                leaderId: "",
+                leaderEmail: ""
+            };
+
+            try {
+
+                if (boton) {
+                    boton.disabled = true;
+                    boton.dataset.originalText = boton.textContent;
+                    boton.textContent = "Enviando inscripción...";
+                }
+
+                mostrarEstado(
+                    "Enviando los datos al sistema institucional...",
+                    "info"
+                );
+
+                const resultado = await FERIA_API.ejecutar(
+                    "enviarInscripcion",
+                    { datos }
+                );
+
+                const respuesta = FERIA_API.obtenerDatos(resultado);
+
+                mostrarEstado(
+                    "Inscripción recibida correctamente. Código del proyecto: " +
+                    (respuesta.codigo || "Pendiente"),
+                    "success"
+                );
+
+                formulario.reset();
+
+            } catch (error) {
+
+                mostrarEstado(
+                    error.message || "No se pudo enviar la inscripción.",
+                    "error"
+                );
+
+            } finally {
+
+                if (boton) {
+                    boton.disabled = false;
+                    boton.textContent = "Continuar inscripción →";
+                }
             }
 
         });
-
-    });
+    }
 
 });
