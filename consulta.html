@@ -5,42 +5,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<meta name="description" content="Consulta el estado de tu proyecto en la Feria Científica 2027.">
 <title>Consultar proyecto | Feria Científica 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+
 <style>
-.page-banner{background:var(--navy);color:white;padding:65px 0}
+.page-banner{background:var(--navy);color:white;padding:60px 0}
 .page-banner h1{font-family:var(--font-heading);font-size:clamp(36px,5vw,55px);font-weight:500;margin-top:12px}
 .page-banner p{color:rgba(255,255,255,.75);margin-top:12px;font-size:14px}
-.query-section{padding:75px 0 100px;background:var(--cream)}
-.query-wrapper{max-width:700px;margin:auto;padding:40px;background:white;border:1px solid var(--gray-light)}
-.query-icon{width:65px;height:65px;display:flex;justify-content:center;align-items:center;background:#f5f0e6;color:var(--gold);font-size:29px;margin-bottom:25px}
-.query-wrapper h2{color:var(--navy);font-family:var(--font-heading);font-size:32px;font-weight:500}
-.query-description{margin:12px 0 30px;color:var(--gray);font-size:13px;line-height:1.9}
+.query-section{padding:65px 0 95px;background:var(--cream)}
+.query-wrapper{max-width:780px;margin:auto;padding:38px;background:white;border:1px solid var(--gray-light)}
+.query-wrapper h2{font-family:var(--font-heading);font-size:30px;font-weight:500;color:var(--navy);margin-top:8px}
+.query-description{margin:12px 0 25px;color:var(--gray);font-size:13px;line-height:1.9}
 .query-field{display:flex;flex-direction:column;gap:9px}
-.query-field label{color:var(--navy);font-size:12px;font-weight:700}
-.query-field input{width:100%;min-height:52px;padding:13px 15px;color:var(--text);background:white;border:1px solid #dcdedc;font-size:14px}
-.query-actions{margin-top:25px}
-.query-actions button{width:100%}
-.query-status{margin-top:20px;padding:14px;font-size:12px;line-height:1.8;border:1px solid #ead4a9;background:#fff4dc;color:#704f20}
+.query-field label{font-size:12px;font-weight:700;color:var(--navy)}
+.query-field input{width:100%;min-height:52px;padding:13px 15px;border:1px solid #dcdedc;font:inherit;font-size:14px}
+.query-actions{margin-top:18px}
+.query-actions button{width:100%;justify-content:center}
+.query-status{margin-top:20px;padding:14px;font-size:12px;line-height:1.8;border:1px solid #ead4a9;background:#fff4dc;color:#704f20;overflow-wrap:anywhere}
 .query-status.error{background:#fff0ef;border-color:#efc5c1;color:#923c35}
 .query-status.success{background:#edf7ef;border-color:#c7e2cc;color:#316642}
-.result-card{margin-top:22px;padding:22px;background:#fff;border:1px solid #e5eaf0}
-.result-card h3{color:var(--navy);margin:0 0 15px}
-.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.result-item{padding:12px;background:#f8fafb;border-radius:7px;overflow-wrap:anywhere}
-.result-item small{display:block;color:#71808c;margin-bottom:5px}
+.result-card{margin-top:25px;border:1px solid #e3e7e4;background:white}
+.result-header{padding:22px;background:#f8faf9;border-bottom:1px solid #e3e7e4}
+.result-header h3{font-family:var(--font-heading);font-size:24px;color:var(--navy);font-weight:500}
+.result-code{font-size:11px;color:var(--gray);margin-top:5px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+.result-item{padding:13px;background:#f8fafb;overflow-wrap:anywhere}
+.result-item small{display:block;color:#71808c;font-size:10px;margin-bottom:6px}
 .result-item strong{color:#17364d;font-size:13px}
-.query-info{max-width:700px;margin:25px auto 0;padding:20px 25px;background:white;border-left:3px solid var(--gold)}
+.status-pill{display:inline-block;padding:7px 11px;background:#edf2f5;color:#17364d;font-size:11px;font-weight:700}
+.observations{padding:20px;border-top:1px solid #e3e7e4}
+.observations h4{font-size:13px;color:var(--navy);margin-bottom:10px}
+.observation-item{padding:13px;margin-top:10px;background:#fff8e9;border-left:3px solid var(--gold);font-size:12px;line-height:1.8;color:#665536}
+.result-actions{padding:0 20px 20px;display:flex;gap:12px;flex-wrap:wrap}
+.query-info{max-width:780px;margin:22px auto 0;padding:20px 24px;background:white;border-left:3px solid var(--gold)}
 .query-info h3{color:var(--navy);font-size:12px;margin-bottom:7px}
 .query-info p{color:var(--gray);font-size:11px;line-height:1.8}
 .back-link{color:var(--navy);font-size:12px;font-weight:700}
-@media(max-width:650px){.query-wrapper{padding:28px 20px}.query-wrapper h2{font-size:27px}.query-section{padding:55px 0 75px}.result-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.query-wrapper{padding:27px 18px}.query-section{padding:45px 0 65px}.result-grid{grid-template-columns:1fr}.result-actions{flex-direction:column}.result-actions a{justify-content:center}}
 </style>
 </head>
+
 <body>
 <div class="topbar">
 <div class="container topbar-content">
@@ -64,39 +71,47 @@
 <div class="container">
 <span class="section-label light-label">SEGUIMIENTO DE INSCRIPCIONES</span>
 <h1>Consulta tu proyecto</h1>
-<p>Revisa la información y el estado de tu inscripción.</p>
+<p>Revisa el estado de tu inscripción y las observaciones autorizadas.</p>
 </div>
 </section>
 
 <section class="query-section">
 <div class="container">
 <div class="query-wrapper">
-<div class="query-icon">⌕</div>
 <span class="section-label">CONSULTA ACADÉMICA</span>
 <h2>Localiza tu proyecto</h2>
-<p class="query-description">Introduce el código de inscripción que recibiste al registrar tu proyecto para consultar su información y seguimiento.</p>
+<p class="query-description">Introduce el código único que recibiste al completar la inscripción. No necesitas iniciar sesión.</p>
 
 <form id="projectQueryForm">
 <div class="query-field">
 <label for="projectCode">Código del proyecto *</label>
-<input type="text" id="projectCode" name="projectCode" maxlength="40" placeholder="Ejemplo: FC27-0001" autocomplete="off" required>
+<input id="projectCode" name="projectCode" type="text" maxlength="60" placeholder="Introduce tu código de proyecto" autocomplete="off" required>
 </div>
-<p class="query-description">Si todavía no tienes un código de inscripción, consulta con la coordinación de la feria.</p>
 <div class="query-actions">
 <button type="submit" id="queryButton" class="btn btn-primary">Consultar proyecto <span>→</span></button>
 </div>
 <div id="queryStatus" class="query-status" role="status" aria-live="polite" hidden></div>
 </form>
 
-<div id="projectResult" class="result-card" hidden>
-<h3>Información del proyecto</h3>
-<div id="resultGrid" class="result-grid"></div>
+<section id="projectResult" class="result-card" hidden aria-live="polite">
+<div class="result-header">
+<h3 id="resultTitle">Información del proyecto</h3>
+<div class="result-code" id="resultCode"></div>
 </div>
+<div class="result-grid" id="resultGrid"></div>
+<div class="observations" id="observationsBox" hidden>
+<h4>Observaciones y seguimiento</h4>
+<div id="observationsList"></div>
+</div>
+<div class="result-actions" id="resultActions" hidden>
+<a href="correcciones.html" class="btn btn-primary">Entregar correcciones <span>→</span></a>
+</div>
+</section>
 </div>
 
 <div class="query-info">
-<h3>Protección de la información</h3>
-<p>La consulta pública mostrará únicamente los datos que el servidor autorice devolver. No se exponen documentos privados ni información sensible de los participantes.</p>
+<h3>Privacidad de la información</h3>
+<p>Esta consulta no muestra calificaciones, rúbricas, comentarios internos de evaluación ni información personal de otros participantes. La información disponible depende de los permisos públicos definidos por la administración.</p>
 </div>
 </div>
 </section>
@@ -109,105 +124,144 @@
 </div>
 </footer>
 
+<script src="js/api.js"></script>
 <script>
 "use strict";
 
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
-const form = document.getElementById("projectQueryForm");
-const button = document.getElementById("queryButton");
-const statusBox = document.getElementById("queryStatus");
-const resultBox = document.getElementById("projectResult");
-const resultGrid = document.getElementById("resultGrid");
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("projectQueryForm");
+    const input = document.getElementById("projectCode");
+    const button = document.getElementById("queryButton");
+    const statusBox = document.getElementById("queryStatus");
+    const resultBox = document.getElementById("projectResult");
+    const resultGrid = document.getElementById("resultGrid");
+    const observationsBox = document.getElementById("observationsBox");
+    const observationsList = document.getElementById("observationsList");
+    const resultActions = document.getElementById("resultActions");
 
-async function consultarAPI(datos) {
-    const response = await fetch(BACKEND_URL, {
-        method: "POST",
-        headers: {"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify(datos)
-    });
-    if (!response.ok) throw new Error("Error de conexión con el servidor.");
-    return response.json();
-}
+    function showStatus(message, type = "") {
+        statusBox.hidden = false;
+        statusBox.className = "query-status " + type;
+        statusBox.textContent = message;
+    }
 
-function mostrarEstado(mensaje, tipo) {
-    statusBox.hidden = false;
-    statusBox.className = "query-status " + (tipo || "");
-    statusBox.textContent = mensaje;
-}
-
-function valor(objeto, claves) {
-    for (const clave of claves) {
-        if (objeto && objeto[clave] !== undefined &&
-            objeto[clave] !== null && objeto[clave] !== "") {
-            return objeto[clave];
+    function firstValue(object, keys) {
+        for (const key of keys) {
+            if (object && object[key] !== undefined && object[key] !== null && object[key] !== "") {
+                return object[key];
+            }
         }
-    }
-    return "";
-}
-
-function agregarCampo(etiqueta, contenido) {
-    if (contenido === "" || contenido === null || contenido === undefined) return;
-    const item = document.createElement("div");
-    item.className = "result-item";
-    const small = document.createElement("small");
-    small.textContent = etiqueta;
-    const strong = document.createElement("strong");
-    strong.textContent = String(contenido);
-    item.append(small, strong);
-    resultGrid.appendChild(item);
-}
-
-function mostrarResultado(datos) {
-    const proyecto = datos.proyecto || datos.registro || datos;
-    resultGrid.replaceChildren();
-
-    agregarCampo("Código", valor(proyecto, ["codigo","codigoProyecto","projectCode"]));
-    agregarCampo("Proyecto", valor(proyecto, ["titulo","tituloProyecto","projectTitle","nombreProyecto"]));
-    agregarCampo("Área científica", valor(proyecto, ["area","areaCientifica","scientificArea"]));
-    agregarCampo("Nivel académico", valor(proyecto, ["nivel","nivelAcademico","academicLevel"]));
-    agregarCampo("Equipo", valor(proyecto, ["equipo","nombreEquipo","teamName"]));
-    agregarCampo("Estado", valor(proyecto, ["estado","estadoProyecto","estatus"]));
-    agregarCampo("Fecha de inscripción", valor(proyecto, ["fechaRegistro","fechaInscripcion","fecha"]));
-
-    if (!resultGrid.children.length) {
-        agregarCampo("Resultado", "El proyecto fue localizado, pero el servidor no devolvió campos públicos para mostrar.");
+        return "";
     }
 
-    resultBox.hidden = false;
-}
+    function addField(label, value) {
+        if (value === "" || value === null || value === undefined) return;
 
-form.addEventListener("submit", async event => {
-    event.preventDefault();
+        const item = document.createElement("div");
+        item.className = "result-item";
 
-    const codigo = document.getElementById("projectCode").value.trim();
-    if (!codigo) {
-        mostrarEstado("Escribe el código del proyecto.", "error");
-        return;
+        const small = document.createElement("small");
+        small.textContent = label;
+
+        const strong = document.createElement("strong");
+        strong.textContent = String(value);
+
+        item.append(small, strong);
+        resultGrid.appendChild(item);
     }
 
-    button.disabled = true;
-    resultBox.hidden = true;
-    mostrarEstado("Consultando el registro...", "");
+    function addObservation(text) {
+        const item = document.createElement("div");
+        item.className = "observation-item";
+        item.textContent = String(text);
+        observationsList.appendChild(item);
+    }
 
-    try {
-        const respuesta = await consultarAPI({
-            accion: "consultarProyecto",
-            codigo: codigo
-        });
+    function renderProject(data) {
+        const project = data.proyecto || data.registro || data;
+        resultGrid.replaceChildren();
+        observationsList.replaceChildren();
 
-        if (respuesta.correcto !== true) {
-            throw new Error(respuesta.mensaje || "No se encontró el proyecto.");
+        const title = firstValue(project, ["titulo", "tituloProyecto", "nombreProyecto", "projectTitle"]);
+        const code = firstValue(project, ["codigoProyecto", "codigo", "projectCode"]);
+        const area = firstValue(project, ["areaCientifica", "area", "scientificArea"]);
+        const level = firstValue(project, ["nivelParticipacion", "nivel", "academicLevel"]);
+        const state = firstValue(project, ["estado", "estadoProyecto", "estatus"]);
+        const summary = firstValue(project, ["resumen", "descripcionBreve", "projectSummary"]);
+        const registrationDate = firstValue(project, ["fechaRegistro", "fechaInscripcion", "fecha"]);
+
+        document.getElementById("resultTitle").textContent = title || "Proyecto registrado";
+        document.getElementById("resultCode").textContent = code ? "Código: " + code : "";
+
+        addField("Área científica", area);
+        addField("Nivel de participación", level);
+        addField("Estado de inscripción", state);
+        addField("Fecha de registro", registrationDate);
+        addField("Resumen", summary);
+
+        const observations = data.observaciones || project.observaciones || [];
+        if (Array.isArray(observations) && observations.length) {
+            observations.forEach(item => {
+                const text = typeof item === "string"
+                    ? item
+                    : firstValue(item, ["observacion", "comentario", "descripcion", "mensaje"]);
+                if (text) addObservation(text);
+            });
+            observationsBox.hidden = false;
+        } else if (typeof observations === "string" && observations.trim()) {
+            addObservation(observations);
+            observationsBox.hidden = false;
+        } else {
+            observationsBox.hidden = true;
         }
 
-        mostrarResultado(respuesta.datos || {});
-        mostrarEstado(respuesta.mensaje || "Consulta realizada correctamente.", "success");
+        const correctionPending = Boolean(
+            data.correccionPendiente ||
+            project.correccionPendiente ||
+            String(state).toLowerCase().includes("corrección") ||
+            String(state).toLowerCase().includes("correccion")
+        );
 
-    } catch (error) {
+        resultActions.hidden = !correctionPending;
+        resultBox.hidden = false;
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
         resultBox.hidden = true;
-        mostrarEstado(error.message || "No fue posible completar la consulta.", "error");
-    } finally {
-        button.disabled = false;
-    }
+        statusBox.hidden = true;
+
+        const codigo = input.value.trim();
+        if (!codigo) {
+            showStatus("Introduce el código de tu proyecto.", "error");
+            return;
+        }
+
+        if (!window.FERIA_API) {
+            showStatus("No se pudo cargar el módulo de conexión. Recarga la página.", "error");
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Consultando...";
+
+        try {
+            const response = await FERIA_API.ejecutar("consultarProyecto", {
+                codigo
+            });
+
+            const data = FERIA_API.obtenerDatos(response);
+            renderProject(data);
+            showStatus("Consulta realizada correctamente.", "success");
+
+        } catch (error) {
+            resultBox.hidden = true;
+            showStatus(error.message || "No fue posible localizar el proyecto. Verifica el código.", "error");
+        } finally {
+            button.disabled = false;
+            button.innerHTML = 'Consultar proyecto <span>→</span>';
+        }
+    });
 });
 </script>
 </body>
