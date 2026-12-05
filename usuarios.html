@@ -8,23 +8,36 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1100px;margin:auto;padding:42px 20px 65px}
-    .head h1{font:700 clamp(29px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
-    .head p{color:#71808c;line-height:1.7}
-    .notice{padding:14px 17px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-    .panel{padding:23px;margin-top:18px;background:#fff;border:1px solid #e5eaf0;border-radius:12px}
-    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
+    .module{max-width:1200px;margin:auto;padding:38px 20px 65px}
+    .head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .head h1{font:700 clamp(28px,4vw,39px) "Playfair Display",serif;color:#17364d;margin:0 0 8px}
+    .head p{color:#71808c;line-height:1.6;margin:0}
+    .panel{padding:22px;background:#fff;border:1px solid #e5eaf0;border-radius:12px;margin-top:20px}
+    .panel h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 17px}
     .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
     .role{padding:17px;background:#f8fafb;border:1px solid #e9edf0;border-radius:9px}
     .role strong{display:block;color:#17364d;font-size:14px;margin-bottom:7px}
     .role p{margin:0;color:#71808c;font-size:12px;line-height:1.7}
+    .filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:17px}
+    input,select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dce3e9;border-radius:7px;background:#fff;color:#17364d;font:13px "DM Sans",sans-serif}
+    button,.btn{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:600 13px "DM Sans",sans-serif;text-decoration:none;display:inline-block}
+    .primary{background:#17364d;color:#fff}.secondary{background:#edf2f6;color:#31536b}
     .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;min-width:580px}
-    th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
+    table{width:100%;border-collapse:collapse;min-width:760px}
+    th,td{padding:13px 11px;text-align:left;border-bottom:1px solid #edf0f2;font-size:12px;color:#647583}
     th{background:#f8fafb;color:#344f63}
-    .empty{text-align:center;padding:25px;color:#71808c;line-height:1.7}
-    .back{display:inline-block;margin-top:22px;color:#315d78;text-decoration:none;font-size:13px;font-weight:700}
-    @media(max-width:600px){.module{padding:30px 15px}.roles{grid-template-columns:1fr}.panel{padding:17px}}
+    td strong{color:#17364d}
+    .role-chip,.state{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f6;color:#475569;font-size:11px}
+    .role-chip.universal{background:#e7eefb;color:#294d86}
+    .state.active{background:#e6f5eb;color:#22643b}
+    .state.inactive{background:#fdeaea;color:#9b2929}
+    .empty{text-align:center;padding:28px;color:#71808c;line-height:1.6}
+    .message{display:none;padding:12px 14px;border-radius:8px;margin-top:15px;font-size:13px;line-height:1.5}
+    .message.show{display:block}.message.error{background:#fee2e2;color:#991b1b}.message.success{background:#dcfce7;color:#166534}.message.info{background:#e0f2fe;color:#075985}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;color:#71808c;font-size:12px}
+    .security{font-size:12px;line-height:1.7;color:#71808c}
+    @media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+    @media(max-width:600px){.module{padding:25px 13px}.roles{grid-template-columns:1fr}.panel{padding:15px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -35,50 +48,229 @@
 
 <main class="module">
   <section class="head">
-    <h1>Usuarios y permisos</h1>
-    <p>Administración de las cuentas institucionales que tendrán acceso a la plataforma.</p>
+    <div>
+      <h1>Usuarios y permisos</h1>
+      <p>Directorio de cuentas autorizadas y clasificación de sus responsabilidades.</p>
+    </div>
+    <button class="secondary" id="btnActualizar" type="button">Actualizar directorio</button>
   </section>
 
-  <div class="notice"><strong>Seguridad:</strong> la asignación de roles y permisos deberá ejecutarse en el servidor. Ocultar enlaces o botones en el navegador no sustituye la autorización del backend.</div>
-
   <section class="panel">
-    <h2>Roles del sistema</h2>
+    <h2>Roles oficiales del sistema</h2>
     <div class="roles">
       <article class="role">
-        <strong>Administrador</strong>
-        <p>Gestiona la configuración general, usuarios, proyectos, evaluaciones y reportes.</p>
+        <strong>Administrador universal</strong>
+        <p>Control total de la plataforma. Puede gestionar usuarios, roles, permisos, configuración, auditoría y operaciones institucionales.</p>
       </article>
       <article class="role">
-        <strong>Coordinador</strong>
-        <p>Organiza la edición, revisa proyectos y coordina asignaciones y horarios según sus permisos.</p>
+        <strong>Administrador</strong>
+        <p>Gestiona los módulos y operaciones que le hayan sido autorizados. No puede elevar sus propios permisos ni administrar administradores universales.</p>
+      </article>
+      <article class="role">
+        <strong>Evaluador universal</strong>
+        <p>Puede evaluar proyectos y utilizar el lector QR de asistencia. No dispone del control administrativo completo.</p>
       </article>
       <article class="role">
         <strong>Evaluador</strong>
-        <p>Consulta únicamente los expedientes asignados y registra sus propias evaluaciones.</p>
+        <p>Consulta exclusivamente los proyectos que le hayan sido asignados y registra sus evaluaciones.</p>
       </article>
       <article class="role">
-        <strong>Consulta autorizada</strong>
-        <p>Accede únicamente a la información que se le permita consultar.</p>
+        <strong>Consulta</strong>
+        <p>Accede únicamente a la información de lectura que le permita la administración.</p>
       </article>
     </div>
   </section>
 
   <section class="panel">
     <h2>Directorio de usuarios</h2>
+    <div class="filters">
+      <input type="search" id="buscar" placeholder="Buscar por nombre o correo..." aria-label="Buscar usuario">
+      <select id="filtroRol" aria-label="Filtrar por rol">
+        <option value="">Todos los roles</option>
+        <option value="ADMINISTRADOR_UNIVERSAL">Administrador universal</option>
+        <option value="ADMINISTRADOR">Administrador</option>
+        <option value="EVALUADOR_UNIVERSAL">Evaluador universal</option>
+        <option value="EVALUADOR">Evaluador</option>
+        <option value="CONSULTA">Consulta</option>
+      </select>
+      <select id="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option value="ACTIVO">Activo</option>
+        <option value="INACTIVO">Inactivo</option>
+      </select>
+      <button class="secondary" id="btnLimpiar" type="button">Limpiar</button>
+    </div>
+
+    <div id="mensaje" class="message" role="status" aria-live="polite"></div>
+
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Usuario</th><th>Correo institucional</th><th>Rol</th><th>Estado</th></tr></thead>
-        <tbody><tr><td colspan="4" class="empty">El directorio aparecerá aquí cuando se conecte la administración de usuarios.</td></tr></tbody>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo electrónico</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Último acceso</th>
+          </tr>
+        </thead>
+        <tbody id="tablaUsuarios">
+          <tr><td colspan="5" class="empty">Verificando acceso y cargando usuarios…</td></tr>
+        </tbody>
       </table>
+    </div>
+
+    <div class="foot">
+      <span id="conteo">0 usuarios</span>
+      <a class="btn secondary" href="panel-admin.html">Volver al panel</a>
     </div>
   </section>
 
   <section class="panel">
-    <h2>Registro de actividad</h2>
-    <div class="empty">Los cambios de roles, altas, bajas y modificaciones de permisos deberán quedar registrados en el historial de auditoría.</div>
+    <h2>Protección de permisos</h2>
+    <p class="security">
+      La asignación y modificación de roles se ejecutará exclusivamente mediante
+      operaciones autorizadas por el servidor. Un usuario no podrá cambiar su
+      propio rol, concederse privilegios ni modificar las cuentas universales.
+      Toda modificación deberá quedar registrada en auditoría.
+    </p>
   </section>
-
-  <a class="back" href="panel-admin.html">← Volver al panel</a>
 </main>
+
+<script src="js/api.js"></script>
+<script>
+"use strict";
+
+let usuarios=[];
+
+function tokenAdmin(){
+  return FERIA_API.obtenerToken("admin");
+}
+
+function normalizar(v){
+  return String(v??"").trim().toUpperCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function campo(o,...keys){
+  for(const k of keys){
+    if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];
+  }
+  return "";
+}
+
+function escapar(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function mensaje(texto,tipo="info"){
+  const el=document.getElementById("mensaje");
+  el.textContent=texto;
+  el.className="message show "+tipo;
+}
+
+async function apiAdmin(accion,parametros={}){
+  const token=tokenAdmin();
+  if(!token)throw new Error("No existe una sesión administrativa activa.");
+  const r=await FERIA_API.ejecutar(accion,{
+    tokenSesion:token,
+    ...parametros
+  });
+  return FERIA_API.obtenerDatos(r);
+}
+
+function extraerLista(datos){
+  if(Array.isArray(datos))return datos;
+  return datos.usuarios||datos.registros||datos.lista||datos.items||[];
+}
+
+function estadoUsuario(u){
+  const estado=normalizar(campo(u,"estado","activo","ESTADO"));
+  if(estado==="FALSE"||estado==="0"||estado==="INACTIVO"||estado==="DESACTIVADO")return "INACTIVO";
+  if(estado==="TRUE"||estado==="1"||estado==="ACTIVO")return "ACTIVO";
+  return estado||"SIN ESTADO";
+}
+
+function etiquetaRol(rol){
+  return String(rol||"Sin rol").replaceAll("_"," ");
+}
+
+function renderizar(){
+  const texto=normalizar(document.getElementById("buscar").value);
+  const rol=normalizar(document.getElementById("filtroRol").value);
+  const estado=normalizar(document.getElementById("filtroEstado").value);
+
+  const filtrados=usuarios.filter(u=>{
+    const nombre=normalizar(campo(u,"nombre","nombreCompleto","NOMBRE"));
+    const correo=normalizar(campo(u,"correo","email","correoElectronico","CORREO"));
+    const rolU=normalizar(campo(u,"rol","ROL"));
+    const estadoU=estadoUsuario(u);
+    return (!texto||nombre.includes(texto)||correo.includes(texto))&&
+      (!rol||rolU===rol)&&(!estado||estadoU===estado);
+  });
+
+  const tbody=document.getElementById("tablaUsuarios");
+  if(!filtrados.length){
+    tbody.innerHTML='<tr><td colspan="5" class="empty">No se encontraron usuarios.</td></tr>';
+  }else{
+    tbody.innerHTML=filtrados.map(u=>{
+      const nombre=campo(u,"nombre","nombreCompleto","NOMBRE")||"Sin nombre";
+      const correo=campo(u,"correo","email","correoElectronico","CORREO")||"—";
+      const rolU=campo(u,"rol","ROL")||"Sin rol";
+      const estadoU=estadoUsuario(u);
+      const ultimo=campo(u,"ultimoAcceso","fechaUltimoAcceso","ULTIMO_ACCESO")||"—";
+      const claseRol=normalizar(rolU).includes("UNIVERSAL")?"universal":"";
+      const claseEstado=estadoU==="ACTIVO"?"active":estadoU==="INACTIVO"?"inactive":"";
+      return `<tr>
+        <td><strong>${escapar(nombre)}</strong></td>
+        <td>${escapar(correo)}</td>
+        <td><span class="role-chip ${claseRol}">${escapar(etiquetaRol(rolU))}</span></td>
+        <td><span class="state ${claseEstado}">${escapar(estadoU)}</span></td>
+        <td>${escapar(ultimo)}</td>
+      </tr>`;
+    }).join("");
+  }
+  document.getElementById("conteo").textContent=filtrados.length+" de "+usuarios.length+" usuarios";
+}
+
+async function cargarUsuarios(){
+  const tbody=document.getElementById("tablaUsuarios");
+  tbody.innerHTML='<tr><td colspan="5" class="empty">Cargando directorio…</td></tr>';
+  document.getElementById("btnActualizar").disabled=true;
+
+  try{
+    const datos=await apiAdmin("adminListar",{modulo:"USUARIOS"});
+    usuarios=extraerLista(datos);
+    renderizar();
+    mensaje("Directorio actualizado correctamente.","success");
+  }catch(error){
+    tbody.innerHTML='<tr><td colspan="5" class="empty">No se pudo cargar el directorio.</td></tr>';
+    mensaje(error.message,"error");
+  }finally{
+    document.getElementById("btnActualizar").disabled=false;
+  }
+}
+
+document.getElementById("btnActualizar").addEventListener("click",cargarUsuarios);
+document.getElementById("buscar").addEventListener("input",renderizar);
+document.getElementById("filtroRol").addEventListener("change",renderizar);
+document.getElementById("filtroEstado").addEventListener("change",renderizar);
+document.getElementById("btnLimpiar").addEventListener("click",()=>{
+  document.getElementById("buscar").value="";
+  document.getElementById("filtroRol").value="";
+  document.getElementById("filtroEstado").value="";
+  renderizar();
+});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  if(!tokenAdmin()){
+    window.location.replace("acceso-admin.html");
+    return;
+  }
+  cargarUsuarios();
+});
+</script>
 </body>
 </html>
