@@ -6,239 +6,857 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b4e">
   <title>Panel administrativo | Feria Científica 2027</title>
+
   <link rel="stylesheet" href="css/styles.css">
+
   <style>
-    :root{--navy:#102b4e;--blue:#1c5685;--bg:#f3f6fa;--line:#e2e8f0;--muted:#64748b}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:#1e293b;font-family:Arial,Helvetica,sans-serif}
-    .topbar{height:68px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:16px}
-    .brand{font-weight:700;line-height:1.35}.brand small{display:block;font-weight:400;color:#cbd5e1}
-    .top-actions{display:flex;align-items:center;gap:12px}
-    .user-label{font-size:.88rem;color:#e2e8f0}
-    .logout{border:1px solid #ffffff80;background:transparent;color:white;padding:9px 13px;border-radius:8px;cursor:pointer}
-    .layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 68px)}
-    .sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 14px}
-    .side-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700;padding:8px 12px}
-    .nav-link{display:flex;align-items:center;gap:11px;text-decoration:none;color:#475569;padding:11px 12px;border-radius:8px;margin:3px 0;font-size:.91rem}
-    .nav-link:hover,.nav-link.active{background:#eaf1f8;color:var(--navy);font-weight:700}
-    .main{padding:30px;min-width:0}
-    .heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:24px}
-    h1{font-size:1.65rem;color:var(--navy);margin:0 0 7px}
-    .subheading{color:var(--muted);margin:0;line-height:1.5}
-    .role-chip{background:#e8f0f8;color:var(--navy);border-radius:30px;padding:8px 13px;font-size:.82rem;font-weight:700}
-    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:26px}
-    .stat,.panel,.module{background:#fff;border:1px solid var(--line);border-radius:12px}
-    .stat{padding:19px}
-    .stat-label{font-size:.85rem;color:var(--muted);margin-bottom:10px}
-    .stat-value{font-size:1.8rem;color:var(--navy);font-weight:700}
-    .stat-note{font-size:.76rem;color:#94a3b8;margin-top:6px}
-    .section-heading{font-size:1.12rem;color:var(--navy);margin:0 0 14px}
-    .modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .module{display:block;padding:18px;text-decoration:none;color:inherit;transition:.15s}
-    .module:hover{border-color:#8daac5;transform:translateY(-2px);box-shadow:0 6px 18px #102b4e0c}
-    .module-icon{font-size:1.35rem;margin-bottom:11px}
-    .module strong{display:block;color:var(--navy);margin-bottom:6px}
-    .module span{font-size:.83rem;color:var(--muted);line-height:1.45}
-    .panel{padding:20px;margin-top:22px}
-    .panel p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
-    .status{display:none;padding:12px 14px;border-radius:8px;margin:0 0 18px;font-size:.9rem}
-    .status.show{display:block}.status.error{background:#fee2e2;color:#991b1b}.status.info{background:#e0f2fe;color:#075985}
-    .loading{color:var(--muted);font-size:.85rem}
-    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:10px;display:flex;overflow-x:auto;gap:5px}.side-title{display:none}.nav-link{white-space:nowrap}.main{padding:20px 14px}.modules{grid-template-columns:1fr 1fr}.topbar{padding:0 14px}.user-label{display:none}}
-    @media(max-width:460px){.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px}.stat-value{font-size:1.45rem}.modules{grid-template-columns:1fr}.brand{font-size:.9rem}}
+    :root {
+      --navy: #102b4e;
+      --blue: #1c5685;
+      --bg: #f3f6fa;
+      --line: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #1e293b;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .topbar {
+      min-height: 68px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 26px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 400;
+      color: #cbd5e1;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-label {
+      font-size: .88rem;
+      color: #e2e8f0;
+    }
+
+    .logout {
+      border: 1px solid #ffffff80;
+      background: transparent;
+      color: white;
+      padding: 9px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .logout:hover {
+      background: #ffffff18;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      min-height: calc(100vh - 68px);
+    }
+
+    .sidebar {
+      background: #fff;
+      border-right: 1px solid var(--line);
+      padding: 22px 14px;
+    }
+
+    .side-title {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 8px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #475569;
+      padding: 11px 12px;
+      border-radius: 8px;
+      margin: 3px 0;
+      font-size: .91rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: #eaf1f8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .main {
+      padding: 30px;
+      min-width: 0;
+    }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin: 0 0 7px;
+    }
+
+    .subheading {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .role-chip {
+      background: #e8f0f8;
+      color: var(--navy);
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat,
+    .panel,
+    .module {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .stat {
+      padding: 19px;
+    }
+
+    .stat-label {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .stat-note {
+      font-size: .76rem;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .section-heading {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin: 0 0 14px;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module {
+      display: block;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: .15s;
+    }
+
+    .module:hover {
+      border-color: #8daac5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px #102b4e0c;
+    }
+
+    .module-icon {
+      font-size: 1.35rem;
+      margin-bottom: 11px;
+    }
+
+    .module strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .module span {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .panel {
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 0 0 18px;
+      font-size: .9rem;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status.info {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    @media(max-width:1050px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .modules {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 10px;
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .side-title {
+        display: none;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+      }
+
+      .main {
+        padding: 20px 14px;
+      }
+
+      .modules {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        padding: 12px 14px;
+      }
+
+      .user-label {
+        display: none;
+      }
+    }
+
+    @media(max-width:460px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .stat {
+        padding: 14px;
+      }
+
+      .stat-value {
+        font-size: 1.45rem;
+      }
+
+      .modules {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: .9rem;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <header class="topbar">
-    <div class="brand">FERIA CIENTÍFICA 2027<small>Instituto Benigno Jiménez Garay</small></div>
-    <div class="top-actions">
-      <span class="user-label" id="nombreUsuario">Usuario administrativo</span>
-      <button class="logout" id="btnSalir" type="button">Cerrar sesión</button>
+
+    <div class="brand">
+      FERIA CIENTÍFICA 2027
+      <small>Instituto Benigno Jiménez Garay</small>
     </div>
+
+    <div class="top-actions">
+
+      <span class="user-label" id="nombreUsuario">
+        Usuario administrativo
+      </span>
+
+      <button class="logout" id="btnSalir" type="button">
+        Cerrar sesión
+      </button>
+
+    </div>
+
   </header>
 
+
   <div class="layout">
+
     <aside class="sidebar">
+
       <div class="side-title">Principal</div>
-      <a class="nav-link active" href="panel-admin.html">▦ Panel</a>
-      <a class="nav-link" href="perfil.html">◉ Mi perfil</a>
+
+      <a class="nav-link active" href="panel-admin.html">
+        ▦ Panel
+      </a>
+
+      <a class="nav-link" href="perfil.html">
+        ◉ Mi perfil
+      </a>
+
       <div class="side-title">Gestión</div>
-      <a class="nav-link" href="proyectos.html">▤ Proyectos</a>
-      <a class="nav-link" href="usuarios.html">♙ Usuarios</a>
-      <a class="nav-link" href="ediciones.html">▣ Ediciones</a>
-      <a class="nav-link" href="areas.html">⌘ Áreas científicas</a>
-      <a class="nav-link" href="programacion.html">◷ Programación</a>
-      <a class="nav-link" href="revisiones.html">✓ Revisiones</a>
-      <a class="nav-link" href="correcciones.html">↻ Correcciones</a>
-      <a class="nav-link" href="signaciones.html">⇄ Asignaciones</a>
-      <a class="nav-link" href="estadisticas.html">▥ Estadísticas</a>
-      <a class="nav-link" href="informes.html">▧ Informes</a>
-      <a class="nav-link" href="configuracion.html">⚙ Configuración</a>
+
+      <a class="nav-link" href="proyectos.html">
+        ▤ Proyectos
+      </a>
+
+      <a class="nav-link" href="usuarios.html">
+        ♙ Usuarios
+      </a>
+
+      <a class="nav-link" href="ediciones.html">
+        ▣ Ediciones
+      </a>
+
+      <a class="nav-link" href="areas.html">
+        ⌘ Áreas científicas
+      </a>
+
+      <a class="nav-link" href="programacion.html">
+        ◷ Programación
+      </a>
+
+      <a class="nav-link" href="revisiones.html">
+        ✓ Revisiones
+      </a>
+
+      <a class="nav-link" href="correcciones.html">
+        ↻ Correcciones
+      </a>
+
+      <a class="nav-link" href="signaciones.html">
+        ⇄ Asignaciones
+      </a>
+
+      <a class="nav-link" href="estadisticas.html">
+        ▥ Estadísticas
+      </a>
+
+      <a class="nav-link" href="informes.html">
+        ▧ Informes
+      </a>
+
+      <a class="nav-link" href="configuracion.html">
+        ⚙ Configuración
+      </a>
+
     </aside>
 
+
     <main class="main">
+
       <div class="heading">
+
         <div>
           <h1>Panel administrativo</h1>
-          <p class="subheading">Resumen general y herramientas de gestión de la Feria Científica 2027.</p>
+
+          <p class="subheading">
+            Resumen general y herramientas de gestión
+            de la Feria Científica 2027.
+          </p>
         </div>
-        <span class="role-chip" id="rolUsuario">Verificando rol…</span>
+
+        <span class="role-chip" id="rolUsuario">
+          Verificando rol…
+        </span>
+
       </div>
 
-      <div id="estado" class="status" role="status" aria-live="polite"></div>
+
+      <div
+        id="estado"
+        class="status"
+        role="status"
+        aria-live="polite"
+      ></div>
+
 
       <section class="stats" aria-label="Indicadores generales">
+
         <article class="stat">
           <div class="stat-label">Proyectos registrados</div>
           <div class="stat-value" id="totalProyectos">—</div>
           <div class="stat-note">Total de inscripciones</div>
         </article>
+
         <article class="stat">
           <div class="stat-label">Proyectos aprobados</div>
           <div class="stat-value" id="totalAprobados">—</div>
           <div class="stat-note">Estado aprobado</div>
         </article>
+
         <article class="stat">
           <div class="stat-label">Pendientes de revisión</div>
           <div class="stat-value" id="totalPendientes">—</div>
           <div class="stat-note">Por revisar o resolver</div>
         </article>
+
         <article class="stat">
           <div class="stat-label">Estudiantes registrados</div>
           <div class="stat-value" id="totalEstudiantes">—</div>
           <div class="stat-note">Líderes e integrantes</div>
         </article>
+
       </section>
 
-      <h2 class="section-heading">Módulos de la plataforma</h2>
+
+      <h2 class="section-heading">
+        Módulos de la plataforma
+      </h2>
+
+
       <section class="modules">
-        <a class="module" href="proyectos.html"><div class="module-icon">▤</div><strong>Proyectos</strong><span>Consultar expedientes, estados, documentos y datos registrados.</span></a>
-        <a class="module" href="usuarios.html"><div class="module-icon">♙</div><strong>Usuarios y roles</strong><span>Administrar cuentas, evaluadores y permisos autorizados.</span></a>
-        <a class="module" href="ediciones.html"><div class="module-icon">▣</div><strong>Ediciones</strong><span>Gestionar las ediciones de la feria científica.</span></a>
-        <a class="module" href="areas.html"><div class="module-icon">⌘</div><strong>Áreas científicas</strong><span>Administrar las áreas y su clasificación institucional.</span></a>
-        <a class="module" href="programacion.html"><div class="module-icon">◷</div><strong>Programación</strong><span>Organizar jornadas, horarios, salones y stands.</span></a>
-        <a class="module" href="revisiones.html"><div class="module-icon">✓</div><strong>Evaluaciones</strong><span>Consultar revisiones y resultados con acceso restringido.</span></a>
-        <a class="module" href="correcciones.html"><div class="module-icon">↻</div><strong>Correcciones</strong><span>Revisar observaciones y documentos corregidos.</span></a>
-        <a class="module" href="signaciones.html"><div class="module-icon">⇄</div><strong>Asignaciones</strong><span>Vincular evaluadores con proyectos.</span></a>
-        <a class="module" href="estadisticas.html"><div class="module-icon">▥</div><strong>Estadísticas</strong><span>Consultar indicadores y datos consolidados.</span></a>
-        <a class="module" href="informes.html"><div class="module-icon">▧</div><strong>Informes</strong><span>Preparar y exportar informes institucionales.</span></a>
-        <a class="module" href="comunicados.html"><div class="module-icon">✉</div><strong>Centro de correos</strong><span>Enviar comunicados masivos y consultar el historial.</span></a>
-        <a class="module" href="configuracion.html"><div class="module-icon">⚙</div><strong>Configuración</strong><span>Parámetros generales, rúbrica y reglas del sistema.</span></a>
+
+        <a class="module" href="proyectos.html">
+          <div class="module-icon">▤</div>
+          <strong>Proyectos</strong>
+          <span>Consultar expedientes, estados, documentos y datos registrados.</span>
+        </a>
+
+        <a class="module" href="usuarios.html">
+          <div class="module-icon">♙</div>
+          <strong>Usuarios y roles</strong>
+          <span>Administrar cuentas, evaluadores y permisos autorizados.</span>
+        </a>
+
+        <a class="module" href="ediciones.html">
+          <div class="module-icon">▣</div>
+          <strong>Ediciones</strong>
+          <span>Gestionar las ediciones de la feria científica.</span>
+        </a>
+
+        <a class="module" href="areas.html">
+          <div class="module-icon">⌘</div>
+          <strong>Áreas científicas</strong>
+          <span>Administrar las áreas y su clasificación institucional.</span>
+        </a>
+
+        <a class="module" href="programacion.html">
+          <div class="module-icon">◷</div>
+          <strong>Programación</strong>
+          <span>Organizar jornadas, horarios, salones y stands.</span>
+        </a>
+
+        <a class="module" href="revisiones.html">
+          <div class="module-icon">✓</div>
+          <strong>Evaluaciones</strong>
+          <span>Consultar revisiones y resultados con acceso restringido.</span>
+        </a>
+
+        <a class="module" href="correcciones.html">
+          <div class="module-icon">↻</div>
+          <strong>Correcciones</strong>
+          <span>Revisar observaciones y documentos corregidos.</span>
+        </a>
+
+        <a class="module" href="signaciones.html">
+          <div class="module-icon">⇄</div>
+          <strong>Asignaciones</strong>
+          <span>Vincular evaluadores con proyectos.</span>
+        </a>
+
+        <a class="module" href="estadisticas.html">
+          <div class="module-icon">▥</div>
+          <strong>Estadísticas</strong>
+          <span>Consultar indicadores y datos consolidados.</span>
+        </a>
+
+        <a class="module" href="informes.html">
+          <div class="module-icon">▧</div>
+          <strong>Informes</strong>
+          <span>Preparar y exportar informes institucionales.</span>
+        </a>
+
+        <a class="module" href="comunicados.html">
+          <div class="module-icon">✉</div>
+          <strong>Centro de correos</strong>
+          <span>Enviar comunicados masivos y consultar el historial.</span>
+        </a>
+
+        <a class="module" href="configuracion.html">
+          <div class="module-icon">⚙</div>
+          <strong>Configuración</strong>
+          <span>Parámetros generales, rúbrica y reglas del sistema.</span>
+        </a>
+
       </section>
+
 
       <section class="panel">
-        <h2 class="section-heading">Control institucional</h2>
+
+        <h2 class="section-heading">
+          Control institucional
+        </h2>
+
         <p>
-          Las opciones disponibles dependen de los permisos asignados a tu cuenta.
-          La administración universal dispone del control completo de la plataforma.
-          Los administradores ordinarios solo pueden ejecutar las funciones que
-          la coordinación les haya autorizado. Los resultados de evaluación y los
-          documentos privados no deben compartirse con usuarios no autorizados.
+          Las opciones disponibles dependen de los permisos asignados
+          a tu cuenta. La administración universal dispone del control
+          completo de la plataforma. Los administradores ordinarios
+          solo pueden ejecutar las funciones que la coordinación les
+          haya autorizado. Los resultados de evaluación y los documentos
+          privados no deben compartirse con usuarios no autorizados.
         </p>
+
       </section>
+
     </main>
+
   </div>
 
+
+  <script src="js/api.js"></script>
+
   <script>
-    "use strict";
+  "use strict";
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec";
-    const SESSION_KEY = "feria2027_sesion";
+  /* =====================================================
+     PANEL ADMINISTRATIVO
+     AUTENTICACIÓN CENTRAL FERIA_API
+  ===================================================== */
 
-    function leerSesion() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      } catch (_) {
-        return null;
+  const ADMIN_ROLES = [
+    "ADMINISTRADOR",
+    "ADMINISTRADOR_UNIVERSAL"
+  ];
+
+  let sesionAdmin = null;
+
+
+  /* =====================================================
+     MENSAJES
+  ===================================================== */
+
+  function mostrarEstado(texto, tipo = "info") {
+
+    const elemento = document.getElementById("estado");
+
+    elemento.textContent = texto;
+
+    elemento.className = "status show " + tipo;
+
+  }
+
+
+  /* =====================================================
+     FORMATO DE NÚMEROS
+  ===================================================== */
+
+  function mostrarNumero(id, valor) {
+
+    const numero = Number(valor);
+
+    document.getElementById(id).textContent =
+      Number.isFinite(numero)
+        ? numero.toLocaleString("es-PA")
+        : "—";
+
+  }
+
+
+  /* =====================================================
+     COMUNICACIÓN CON EL BACKEND
+  ===================================================== */
+
+  async function llamarAPIAdmin(accion, extra = {}) {
+
+    if (!sesionAdmin?.token) {
+
+      throw new Error(
+        "La sesión administrativa no está disponible."
+      );
+
+    }
+
+    const respuesta = await FERIA_API.ejecutar(
+      accion,
+      {
+        ...extra,
+        tokenSesion: sesionAdmin.token
       }
+    );
+
+    return FERIA_API.obtenerDatos(respuesta);
+
+  }
+
+
+  /* =====================================================
+     ESTADÍSTICAS
+  ===================================================== */
+
+  async function cargarEstadisticas() {
+
+    try {
+
+      const datos = await llamarAPIAdmin(
+        "adminObtenerEstadisticas"
+      );
+
+      mostrarNumero(
+        "totalProyectos",
+        datos.totalProyectos ?? datos.proyectos
+      );
+
+      mostrarNumero(
+        "totalAprobados",
+        datos.aprobados ?? datos.totalAprobados
+      );
+
+      mostrarNumero(
+        "totalPendientes",
+        datos.pendientes ?? datos.enRevision
+      );
+
+      mostrarNumero(
+        "totalEstudiantes",
+        datos.totalEstudiantes ?? datos.estudiantes
+      );
+
+    } catch (error) {
+
+      mostrarEstado(
+        "No se pudieron cargar los indicadores: " +
+        FERIA_API.obtenerError(error),
+        "error"
+      );
+
     }
 
-    function mostrarEstado(texto, tipo) {
-      const el = document.getElementById("estado");
-      el.textContent = texto;
-      el.className = "status show " + tipo;
+  }
+
+
+  /* =====================================================
+     CERRAR SESIÓN
+  ===================================================== */
+
+  async function cerrarSesionAdmin() {
+
+    const token = sesionAdmin?.token;
+
+    try {
+
+      if (token) {
+
+        await FERIA_API.ejecutar(
+          "cerrarSesion",
+          {
+            tokenSesion: token
+          }
+        );
+
+      }
+
+    } catch (error) {
+
+      // La sesión local se elimina aunque falle el servidor.
+
+    } finally {
+
+      FERIA_API.cerrarSesionLocal("admin");
+
+      window.location.replace("acceso-admin.html");
+
     }
 
-    async function llamarAPI(accion, extra = {}) {
-      const sesion = leerSesion();
-      if (!sesion?.token) throw new Error("La sesión no es válida. Inicia sesión nuevamente.");
+  }
 
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({
-          accion,
-          token: sesion.token,
-          ...extra
-        })
+
+  /* =====================================================
+     INICIALIZAR PANEL
+  ===================================================== */
+
+  async function prepararPanelAdmin() {
+
+    if (!window.FERIA_API) {
+
+      mostrarEstado(
+        "No se pudo cargar la API central del portal.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    const token = FERIA_API.obtenerToken("admin");
+
+    const usuario = FERIA_API.obtenerUsuario("admin");
+
+    const rol = String(
+      usuario.rol || ""
+    ).trim().toUpperCase();
+
+
+    if (
+      !token ||
+      !ADMIN_ROLES.includes(rol)
+    ) {
+
+      FERIA_API.cerrarSesionLocal("admin");
+
+      window.location.replace("acceso-admin.html");
+
+      return;
+
+    }
+
+
+    sesionAdmin = {
+      token,
+      usuario,
+      rol
+    };
+
+
+    /* Verificación obligatoria en el servidor */
+
+    const valida = await FERIA_API.verificarSesion("admin");
+
+    if (!valida) {
+
+      window.location.replace("acceso-admin.html");
+
+      return;
+
+    }
+
+
+    document.getElementById("nombreUsuario").textContent =
+      usuario.nombre ||
+      usuario.nombreCompleto ||
+      usuario.correo ||
+      "Usuario administrativo";
+
+
+    document.getElementById("rolUsuario").textContent =
+      rol === "ADMINISTRADOR_UNIVERSAL"
+        ? "Administrador universal"
+        : "Administrador";
+
+
+    if (rol !== "ADMINISTRADOR_UNIVERSAL") {
+
+      document.querySelectorAll(
+        '[href="usuarios.html"], [href="configuracion.html"]'
+      ).forEach(enlace => {
+
+        enlace.title =
+          "Acceso sujeto a los permisos asignados por la administración universal";
+
       });
 
-      if (!response.ok) throw new Error("No se pudo conectar con el servidor.");
-      const result = await response.json();
-      if (!result || result.correcto !== true) {
-        throw new Error(result?.mensaje || "El servidor rechazó la operación.");
-      }
-      return result.datos || {};
     }
 
-    function cerrarSesionLocal() {
-      sessionStorage.removeItem(SESSION_KEY);
-      window.location.replace("acceso-admin.html");
-    }
 
-    async function cerrarSesion() {
-      try {
-        await llamarAPI("cerrarSesion");
-      } catch (_) {
-        // La sesión local se elimina incluso si el servidor no responde.
-      }
-      cerrarSesionLocal();
-    }
+    await cargarEstadisticas();
 
-    function mostrarNumero(id, valor) {
-      document.getElementById(id).textContent =
-        Number.isFinite(Number(valor)) ? Number(valor).toLocaleString("es-PA") : "—";
-    }
+  }
 
-    async function cargarEstadisticas() {
-      try {
-        const datos = await llamarAPI("adminEstadisticas");
-        mostrarNumero("totalProyectos", datos.totalProyectos ?? datos.proyectos);
-        mostrarNumero("totalAprobados", datos.aprobados);
-        mostrarNumero("totalPendientes", datos.pendientes ?? datos.enRevision);
-        mostrarNumero("totalEstudiantes", datos.totalEstudiantes ?? datos.estudiantes);
-      } catch (error) {
-        mostrarEstado("No se pudieron cargar los indicadores: " + error.message, "error");
-      }
-    }
 
-    function prepararPanel() {
-      const sesion = leerSesion();
-      const rol = String(sesion?.rol || "").toUpperCase();
+  /* =====================================================
+     EVENTOS
+  ===================================================== */
 
-      if (!sesion?.token || !["ADMINISTRADOR","ADMINISTRADOR_UNIVERSAL"].includes(rol)) {
-        window.location.replace("acceso-admin.html");
-        return;
-      }
+  document.getElementById("btnSalir").addEventListener(
+    "click",
+    cerrarSesionAdmin
+  );
 
-      const usuario = sesion.usuario || {};
-      document.getElementById("nombreUsuario").textContent =
-        usuario.nombre || usuario.nombreCompleto || usuario.correo || "Usuario administrativo";
 
-      document.getElementById("rolUsuario").textContent =
-        rol === "ADMINISTRADOR_UNIVERSAL" ? "Administrador universal" : "Administrador";
+  document.addEventListener(
+    "DOMContentLoaded",
+    prepararPanelAdmin
+  );
 
-      if (rol !== "ADMINISTRADOR_UNIVERSAL") {
-        document.querySelectorAll('[href="usuarios.html"],[href="configuracion.html"]')
-          .forEach(link => link.title = "Acceso sujeto a permisos asignados por la administración universal");
-      }
-
-      cargarEstadisticas();
-    }
-
-    document.getElementById("btnSalir").addEventListener("click", cerrarSesion);
-    document.addEventListener("DOMContentLoaded", prepararPanel);
   </script>
+
 </body>
 </html>
