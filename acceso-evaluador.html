@@ -1,19 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102d46">
-    <meta name="description" content="Acceso para evaluadores de la Feria Científica 2027.">
+
     <title>Acceso de evaluadores | Feria Científica 2027</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/auth.css">
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="js/api.js" defer></script>
 </head>
 
 <body class="auth-page">
@@ -65,14 +69,15 @@
                 </p>
             </div>
 
-            <button type="button" class="auth-google-button" disabled>
-                <span class="google-letter">G</span>
-                Continuar con Google
-            </button>
+            <div id="googleButtonContainer">
+                <div id="googleButton"></div>
+            </div>
 
-            <p class="auth-status" role="status">
-                El inicio de sesión estará disponible cuando se conecte
-                el sistema de autenticación.
+            <p id="authMessage"
+               class="auth-status"
+               role="status"
+               aria-live="polite">
+                Conectando con el sistema de autenticación...
             </p>
 
             <div class="auth-security">
@@ -91,6 +96,143 @@
         <p>© 2027 Instituto Benigno Jiménez Garay</p>
         <p>Feria Científica 2027 · Plataforma institucional</p>
     </footer>
+
+<script>
+"use strict";
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const GOOGLE_CLIENT_ID =
+        "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com";
+
+    const boton = document.getElementById("googleButton");
+    const contenedor = document.getElementById("googleButtonContainer");
+    const mensaje = document.getElementById("authMessage");
+
+    function mostrarMensaje(texto, tipo = "info") {
+        mensaje.hidden = false;
+        mensaje.textContent = texto;
+        mensaje.className = "auth-status auth-message-" + tipo;
+    }
+
+    function cargarBotonGoogle() {
+
+        if (!window.google?.accounts?.id) {
+            mostrarMensaje(
+                "No se pudo cargar Google. Recarga la página e inténtalo nuevamente.",
+                "error"
+            );
+            return;
+        }
+
+        google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            callback: procesarGoogle,
+            auto_select: false,
+            cancel_on_tap_outside: true
+        });
+
+        google.accounts.id.renderButton(boton, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: "continue_with",
+            shape: "rectangular",
+            logo_alignment: "left",
+            width: 300
+        });
+
+        mostrarMensaje(
+            "Identifícate con la cuenta Google autorizada.",
+            "info"
+        );
+    }
+
+    async function procesarGoogle(response) {
+
+        if (!response || !response.credential) {
+            mostrarMensaje(
+                "Google no proporcionó una credencial válida.",
+                "error"
+            );
+            return;
+        }
+
+        contenedor.style.opacity = "0.5";
+        contenedor.style.pointerEvents = "none";
+
+        mostrarMensaje(
+            "Verificando identidad y perfil de evaluador...",
+            "info"
+        );
+
+        try {
+
+            const resultado = await FERIA_API.ejecutar(
+                "iniciarSesionEvaluador",
+                {
+                    idToken: response.credential
+                }
+            );
+
+            const datos = FERIA_API.obtenerDatos(resultado);
+            const sesion = datos.sesion;
+            const usuario = datos.usuario || {};
+
+            if (!sesion || !sesion.tokenSesion) {
+                throw new Error(
+                    "El servidor no devolvió un token de sesión válido."
+                );
+            }
+
+            FERIA_API.guardarSesion(
+                "evaluador",
+                sesion.tokenSesion,
+                usuario
+            );
+
+            mostrarMensaje(
+                "Acceso autorizado. Abriendo el panel...",
+                "success"
+            );
+
+            window.location.replace("panel-evaluador.html");
+
+        } catch (error) {
+
+            FERIA_API.cerrarSesionLocal("evaluador");
+
+            mostrarMensaje(
+                error.message || "No fue posible iniciar sesión.",
+                "error"
+            );
+
+            contenedor.style.opacity = "1";
+            contenedor.style.pointerEvents = "auto";
+        }
+    }
+
+    const inicio = Date.now();
+
+    const temporizador = setInterval(function() {
+
+        if (window.google?.accounts?.id) {
+            clearInterval(temporizador);
+            cargarBotonGoogle();
+
+        } else if (Date.now() - inicio > 15000) {
+            clearInterval(temporizador);
+
+            mostrarMensaje(
+                "No se pudo establecer conexión con Google.",
+                "error"
+            );
+        }
+
+    }, 250);
+
+});
+</script>
 
 </body>
 </html>
