@@ -2,79 +2,163 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Calendario | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .fc-page{max-width:1100px;margin:auto;padding:55px 22px 70px}
-        .fc-heading{margin-bottom:35px}
-        .fc-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
-        .fc-heading h1{font:700 clamp(32px,5vw,46px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
-        .fc-heading p{color:#71808c;line-height:1.8;max-width:700px}
-        .fc-panel{background:#fff;border:1px solid #e5eaf0;border-radius:13px;padding:25px;margin-bottom:22px}
-        .fc-panel h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 15px}
-        .fc-empty{text-align:center;padding:45px 20px;background:#f8fafb;border:1px dashed #cbd5df;border-radius:10px}
-        .fc-empty strong{display:block;color:#17364d;font-size:17px;margin-bottom:9px}
-        .fc-empty p{color:#71808c;line-height:1.7;margin:0}
-        .fc-note{padding:16px;background:#f8f5ee;border-left:4px solid #b18a48;border-radius:5px;color:#705d3d;line-height:1.7}
-        .fc-link{display:inline-block;margin-top:20px;background:#17364d;color:#fff;text-decoration:none;padding:12px 18px;border-radius:7px;font-size:13px;font-weight:700}
-        .fc-footer{text-align:center;padding:23px;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
-        @media(max-width:600px){.fc-page{padding:38px 16px}.fc-panel{padding:19px}}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Calendario de actividades de la Feria Científica 2027.">
+<title>Calendario | Feria Científica 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.page-hero{background:var(--navy);color:white;padding:65px 0}
+.page-hero h1{font-family:var(--font-heading);font-size:clamp(38px,5vw,58px);font-weight:500;margin-top:15px}
+.page-hero p{max-width:700px;color:#d8e0e6;font-size:14px;line-height:1.9;margin-top:15px}
+.calendar-section{padding:65px 0 90px;background:var(--cream)}
+.calendar-wrap{max-width:1000px;margin:auto}
+.calendar-heading{margin-bottom:28px}
+.calendar-heading h2{font-family:var(--font-heading);font-size:30px;font-weight:500;color:var(--navy);margin-top:9px}
+.calendar-heading p{font-size:13px;color:var(--gray);margin-top:8px;line-height:1.8}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:18px 20px;background:white;border:1px solid var(--gray-light)}
+.calendar-toolbar strong{font-size:14px;color:var(--navy)}
+.calendar-toolbar span{font-size:11px;color:var(--gray)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:white;border:1px solid var(--gray-light);border-top:0}
+.calendar-day-name{text-align:center;padding:12px 3px;background:#f5f6f4;color:#65717a;font-size:10px;font-weight:800}
+.calendar-cell{min-height:95px;padding:10px;border:1px solid #eff0ec}
+.calendar-cell small{color:#89949b;font-size:10px}
+.calendar-cell.today{background:#fbf6eb}
+.calendar-cell .event-dot{display:block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin-top:9px}
+.events-panel{margin-top:30px;background:white;border:1px solid var(--gray-light);padding:25px}
+.events-panel h3{font-family:var(--font-heading);font-size:23px;color:var(--navy);font-weight:500;margin-bottom:15px}
+.event-row{display:grid;grid-template-columns:115px 1fr;gap:15px;padding:17px 0;border-bottom:1px solid #eceeea}
+.event-row:last-child{border-bottom:0}
+.event-date{font-size:11px;font-weight:700;color:#a17d43}
+.event-title{font-size:13px;font-weight:700;color:var(--navy)}
+.event-description{font-size:11px;color:var(--gray);margin-top:4px;line-height:1.7}
+.empty-calendar{padding:22px;background:#fbf6eb;border-left:3px solid var(--gold);font-size:12px;color:#705d3d;line-height:1.9}
+.calendar-note{margin-top:20px;font-size:11px;color:var(--gray);line-height:1.8}
+@media(max-width:650px){.calendar-cell{min-height:55px;padding:6px}.calendar-cell small{font-size:9px}.calendar-day-name{font-size:9px}.event-row{grid-template-columns:1fr;gap:5px}.events-panel{padding:20px 16px}}
+</style>
 </head>
 <body>
+<div class="topbar"><div class="container topbar-content"><span>Instituto Benigno Jiménez Garay</span><span>Feria Científica 2027</span></div></div>
+
 <header class="site-header">
-    <div class="container">
-        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav class="main-navigation" id="mainNavigation">
-            <a href="index.html">Inicio</a>
-            <a href="convocatoria.html">Convocatoria</a>
-            <a href="areas.html">Áreas científicas</a>
-            <a href="inscripcion.html">Inscripciones</a>
-            <a href="comunicados.html">Comunicados</a>
-            <a href="calendario.html" aria-current="page">Calendario</a>
-        </nav>
-    </div>
+<div class="container header-content">
+<a href="index.html" class="brand">
+<div class="brand-symbol"><span>FC</span><small>2027</small></div>
+<div class="brand-text"><strong>FERIA CIENTÍFICA</strong><span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span></div>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
+<nav class="main-navigation" id="mainNavigation">
+<a href="index.html" class="nav-link">Inicio</a>
+<a href="convocatoria.html" class="nav-link">Convocatoria</a>
+<a href="areas.html" class="nav-link">Áreas científicas</a>
+<a href="inscripcion.html" class="nav-link">Inscripciones</a>
+<a href="consulta.html" class="nav-link">Consultar proyecto</a>
+<a href="correcciones.html" class="nav-link">Correcciones</a>
+</nav>
+</div>
 </header>
 
-<main class="fc-page">
-    <section class="fc-heading">
-        <span class="fc-eyebrow">ORGANIZACIÓN INSTITUCIONAL</span>
-        <h1>Calendario de actividades</h1>
-        <p>Consulta las fechas importantes y las actividades programadas para la Feria Científica 2027.</p>
-    </section>
+<main>
+<section class="page-hero">
+<div class="container">
+<span class="section-label light-label">ORGANIZACIÓN INSTITUCIONAL</span>
+<h1>Calendario de actividades</h1>
+<p>Consulta las fechas y actividades oficiales relacionadas con la Feria Científica 2027.</p>
+</div>
+</section>
 
-    <section class="fc-panel">
-        <h2>Próximas actividades</h2>
-        <div class="fc-empty">
-            <strong>Aún no hay actividades publicadas</strong>
-            <p>Las fechas oficiales aparecerán aquí cuando la coordinación las registre y publique.</p>
-        </div>
-    </section>
+<section class="calendar-section">
+<div class="container calendar-wrap">
+<div class="calendar-heading">
+<span class="section-label">AGENDA 2027</span>
+<h2>Planificación de la feria</h2>
+<p>Las actividades y fechas se mostrarán una vez que sean aprobadas y publicadas por la coordinación.</p>
+</div>
 
-    <section class="fc-panel">
-        <h2>Etapas de la feria</h2>
-        <div class="fc-note">
-            La programación incluirá los periodos de inscripción, revisión de expedientes, preparación, presentación de proyectos y evaluación. Las fechas se anunciarán oficialmente.
-        </div>
-    </section>
+<div class="calendar-toolbar">
+<strong>Calendario institucional 2027</strong>
+<span>Zona horaria: Panamá · America/Panama</span>
+</div>
 
-    <section class="fc-panel">
-        <h2>Información para participantes</h2>
-        <p>Los participantes deberán consultar periódicamente esta sección y los comunicados institucionales para mantenerse informados sobre posibles cambios de programación.</p>
-        <a class="fc-link" href="comunicados.html">Consultar comunicados</a>
-    </section>
+<div class="calendar-grid" aria-label="Estructura de calendario semanal">
+<div class="calendar-day-name">DOM</div>
+<div class="calendar-day-name">LUN</div>
+<div class="calendar-day-name">MAR</div>
+<div class="calendar-day-name">MIÉ</div>
+<div class="calendar-day-name">JUE</div>
+<div class="calendar-day-name">VIE</div>
+<div class="calendar-day-name">SÁB</div>
+<div class="calendar-cell"><small>Fechas oficiales pendientes</small></div>
+<div class="calendar-cell"><small> </small></div>
+<div class="calendar-cell"><small> </small></div>
+<div class="calendar-cell"><small> </small></div>
+<div class="calendar-cell"><small> </small></div>
+<div class="calendar-cell"><small> </small></div>
+<div class="calendar-cell"><small> </small></div>
+</div>
+
+<div class="events-panel">
+<h3>Próximas actividades</h3>
+<div id="eventsContainer">
+<div class="empty-calendar">Todavía no hay actividades publicadas. Cuando la coordinación registre las fechas oficiales, aparecerán en esta sección.</div>
+</div>
+</div>
+
+<p class="calendar-note">Este calendario es informativo. La programación individual de cada proyecto y las asignaciones de horario serán consultables mediante el código de proyecto, según la información habilitada por la administración.</p>
+</div>
+</section>
 </main>
 
-<footer class="fc-footer">
-    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
+<footer class="site-footer">
+<div class="container footer-bottom-content"><span>© 2027 Instituto Benigno Jiménez Garay.</span><span>FERIA CIENTÍFICA 2027</span></div>
 </footer>
+
+<script src="js/api.js"></script>
 <script src="js/main.js" defer></script>
+<script>
+"use strict";
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("eventsContainer");
+    if (!window.FERIA_API) return;
+
+    try {
+        const response = await FERIA_API.ejecutar("obtenerCalendarioPublico", {});
+        const data = FERIA_API.obtenerDatos(response);
+        const events = Array.isArray(data.actividades) ? data.actividades : [];
+
+        if (!events.length) return;
+
+        container.replaceChildren();
+
+        events.forEach(event => {
+            const row = document.createElement("article");
+            row.className = "event-row";
+
+            const date = document.createElement("div");
+            date.className = "event-date";
+            date.textContent = event.fecha || "Fecha pendiente";
+
+            const content = document.createElement("div");
+            const title = document.createElement("div");
+            title.className = "event-title";
+            title.textContent = event.titulo || event.actividad || "Actividad institucional";
+
+            const description = document.createElement("p");
+            description.className = "event-description";
+            description.textContent = event.descripcion || "";
+
+            content.append(title, description);
+            row.append(date, content);
+            container.appendChild(row);
+        });
+    } catch (error) {
+        console.error("No se pudo cargar el calendario público:", error);
+    }
+});
+</script>
 </body>
 </html>
