@@ -1,102 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revisión de expedientes | Feria Científica 2027</title>
+  <title>Revisiones | Feria Científica 2027</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/auth.css">
   <style>
-    .module{max-width:1200px;margin:40px auto;padding:24px}
-    .module-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:25px}
-    .module h1{margin-bottom:8px}
-    .module p{color:var(--muted,#64748b)}
-    .module-card{background:var(--card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:14px;padding:22px;margin-bottom:20px}
-    .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-    .stat{padding:18px;border:1px solid var(--border,#e2e8f0);border-radius:12px}
-    .stat strong{display:block;font-size:27px;margin-top:8px}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-    .toolbar input,.toolbar select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;min-width:180px}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;min-width:650px}
-    th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0}
-    th{background:#f8fafc}
-    .notice{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:14px;border-radius:10px;margin-bottom:20px}
-    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#f1f5f9;font-size:12px}
-    .actions a{margin-right:10px}
-    @media(max-width:600px){.module{padding:15px;margin:20px auto}.module-card{padding:15px}}
+    .module-container{max-width:1200px;margin:35px auto;padding:0 20px}
+    .module-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .module-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+    .module-field{display:flex;flex-direction:column;gap:7px}
+    .module-field label{font-weight:600;font-size:14px}
+    .module-field input,.module-field select,.module-field textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .module-field textarea{min-height:120px;resize:vertical}
+    .module-button{border:0;border-radius:8px;padding:10px 15px;font-weight:600;cursor:pointer;background:#123b66;color:#fff}
+    .module-button.secondary{background:#e8eef5;color:#123b66}
+    .module-button.success{background:#176b36}
+    .module-button.danger{background:#a52a2a}
+    .module-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+    .module-table-wrap{overflow-x:auto}
+    .module-table{width:100%;border-collapse:collapse;min-width:750px}
+    .module-table th,.module-table td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:14px;vertical-align:top}
+    .module-table th{background:#f5f7fa}
+    .module-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .module-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .module-message.error{display:block;background:#fdecec;color:#922b2b}
+    .module-muted{color:#64748b;font-size:13px}
+    .module-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8eef5;color:#123b66;font-size:12px;font-weight:700}
+    .empty-state{text-align:center;padding:25px;color:#64748b}
+    @media(max-width:600px){.module-container{padding:0 12px}.module-card{padding:16px}}
   </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="index.html">Feria Científica 2027</a>
-    <nav><a href="panel-admin.html">Panel administrativo</a></nav>
-  </div>
-</header>
+  <main class="module-container">
+    <header class="module-header">
+      <div>
+        <p class="module-muted">FERIA CIENTÍFICA 2027 · ADMINISTRACIÓN</p>
+        <h1>Revisión de proyectos</h1>
+        <p class="module-muted">Control de observaciones, aprobación, rechazo y correcciones.</p>
+      </div>
+      <button class="module-button secondary" onclick="location.href='panel-admin.html'">Volver al panel</button>
+    </header>
 
-<main class="module">
-  <div class="module-head">
-    <div>
-      <p>GESTIÓN ACADÉMICA</p>
-      <h1>Revisión de inscripciones</h1>
-      <p>Control y verificación de los expedientes recibidos.</p>
-    </div>
-    <a class="btn btn-secondary" href="panel-admin.html">Volver al panel</a>
-  </div>
+    <div id="mensaje" class="module-message"></div>
 
-  <div class="notice">
-    <strong>Conexión pendiente:</strong> esta pantalla todavía no consulta expedientes reales ni permite aprobar o rechazar inscripciones.
-  </div>
+    <section class="module-card">
+      <h2>Proyectos para revisión</h2>
+      <div class="module-grid">
+        <div class="module-field">
+          <label for="buscar">Buscar proyecto</label>
+          <input id="buscar" placeholder="Código o nombre..." oninput="renderizar()">
+        </div>
+        <div class="module-field">
+          <label for="filtroEstado">Estado</label>
+          <select id="filtroEstado" onchange="renderizar()">
+            <option value="">Todos los estados</option>
+            <option value="RECIBIDO">Recibido</option>
+            <option value="EN_REVISION">En revisión</option>
+            <option value="APROBADO">Aprobado</option>
+            <option value="RECHAZADO">Rechazado</option>
+            <option value="CORRECCION_SOLICITADA">Corrección solicitada</option>
+          </select>
+        </div>
+        <div class="module-field" style="justify-content:end">
+          <label>&nbsp;</label>
+          <button class="module-button secondary" onclick="cargarProyectos()">Actualizar listado</button>
+        </div>
+      </div>
 
-  <section class="module-grid">
-    <div class="stat"><span>Recibidas</span><strong>—</strong></div>
-    <div class="stat"><span>Pendientes de revisión</span><strong>—</strong></div>
-    <div class="stat"><span>Aprobadas</span><strong>—</strong></div>
-    <div class="stat"><span>Con observaciones</span><strong>—</strong></div>
-  </section>
+      <div class="module-table-wrap" style="margin-top:18px">
+        <table class="module-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Proyecto</th>
+              <th>Área</th>
+              <th>Nivel</th>
+              <th>Fecha de inscripción</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaProyectos">
+            <tr><td colspan="7">Cargando proyectos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section class="module-card" style="margin-top:22px">
-    <h2>Expedientes</h2>
-    <div class="toolbar">
-      <input type="search" placeholder="Buscar por código o proyecto" aria-label="Buscar expediente">
-      <select aria-label="Filtrar por estado">
-        <option value="">Todos los estados</option>
-        <option>Pendiente</option>
-        <option>En revisión</option>
-        <option>Aprobado</option>
-        <option>Con observaciones</option>
-      </select>
-      <select aria-label="Filtrar por área">
-        <option value="">Todas las áreas</option>
-        <option>Ciencias Naturales</option>
-        <option>Tecnología e Ingeniería</option>
-        <option>Ciencias Sociales</option>
-        <option>Matemática</option>
-      </select>
-    </div>
+    <section class="module-card" id="panelRevision" hidden>
+      <h2>Gestionar revisión</h2>
+      <p class="module-muted">Proyecto seleccionado: <strong id="proyectoSeleccionado"></strong></p>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Proyecto</th>
-            <th>Área</th>
-            <th>Fecha de envío</th>
-            <th>Estado</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td colspan="6">Los expedientes aparecerán aquí cuando se conecte el backend.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-</main>
-<script src="js/main.js"></script>
+      <form id="formRevision">
+        <input type="hidden" id="idProyecto">
+        <input type="hidden" id="codigoSeleccionado">
+
+        <div class="module-grid">
+          <div class="module-field">
+            <label for="nuevoEstado">Decisión administrativa *</label>
+            <select id="nuevoEstado" required>
+              <option value="">Seleccionar decisión</option>
+              <option value="EN_REVISION">En revisión</option>
+              <option value="APROBADO">Aprobar proyecto</option>
+              <option value="RECHAZADO">Rechazar proyecto</option>
+              <option value="CORRECCION_SOLICITADA">Solicitar corrección</option>
+            </select>
+          </div>
+          <div class="module-field" style="grid-column:1/-1">
+            <label for="observaciones">Observaciones para el expediente *</label>
+            <textarea id="observaciones" maxlength="5000" required placeholder="Explica la decisión o detalla los cambios que debe realizar el proyecto."></textarea>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button class="module-button" id="btnGuardar" type="submit">Guardar revisión</button>
+          <button class="module-button secondary" type="button" onclick="cerrarEditor()">Cancelar</button>
+        </div>
+        <p class="module-muted">La decisión quedará registrada en el expediente. Los correos automáticos se gestionarán desde el backend y se enviarán al líder del proyecto cuando corresponda.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    let proyectos = [];
+
+    function mostrarMensaje(texto,tipo) {
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="module-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function escapar(valor) {
+      return String(valor??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
+
+    function obtenerLista(resultado) {
+      const datos=FERIA_API.obtenerDatos(resultado);
+      for(const clave of ["proyectos","registros","lista","items"]) {
+        if(Array.isArray(datos[clave])) return datos[clave];
+      }
+      return Array.isArray(resultado)?resultado:[];
+    }
+
+    async function cargarProyectos() {
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token) {
+        mostrarMensaje("No hay una sesión administrativa activa.","error");
+        return;
+      }
+
+      document.getElementById("tablaProyectos").innerHTML=
+        '<tr><td colspan="7">Cargando...</td></tr>';
+
+      try {
+        const resultado=await FERIA_API.ejecutar("adminListar",{
+          tokenSesion:token,
+          modulo:"PROYECTOS"
+        });
+        proyectos=obtenerLista(resultado);
+        renderizar();
+      } catch(error) {
+        document.getElementById("tablaProyectos").innerHTML=
+          '<tr><td colspan="7">No fue posible cargar los proyectos.</td></tr>';
+        mostrarMensaje(error.message||"Error al consultar proyectos.","error");
+      }
+    }
+
+    function renderizar() {
+      const texto=document.getElementById("buscar").value.trim().toLowerCase();
+      const estado=document.getElementById("filtroEstado").value;
+
+      const lista=proyectos.filter(p=>{
+        const contenido=[p.codigo,p.codigoProyecto,p.nombre,p.nombreProyecto,p.area,p.areaCientifica]
+          .join(" ").toLowerCase();
+        const estadoProyecto=String(p.estado||"RECIBIDO").toUpperCase();
+        return (!texto||contenido.includes(texto))&&(!estado||estadoProyecto===estado);
+      });
+
+      const tbody=document.getElementById("tablaProyectos");
+      if(!lista.length) {
+        tbody.innerHTML='<tr><td colspan="7" class="empty-state">No hay proyectos que coincidan con la búsqueda.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML=lista.map((p,i)=>`
+        <tr>
+          <td>${escapar(p.codigo||p.codigoProyecto||"")}</td>
+          <td>${escapar(p.nombre||p.nombreProyecto||"")}</td>
+          <td>${escapar(p.area||p.areaCientifica||"")}</td>
+          <td>${escapar(p.nivel||p.nivelParticipacion||"")}</td>
+          <td>${escapar(p.fechaRegistro||p.fechaInscripcion||"")}</td>
+          <td><span class="module-status">${escapar(p.estado||"RECIBIDO")}</span></td>
+          <td><button class="module-button" type="button" onclick="abrirRevision(${proyectos.indexOf(p)})">Revisar</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function abrirRevision(indice) {
+      const p=proyectos[indice];
+      if(!p) return;
+
+      document.getElementById("panelRevision").hidden=false;
+      document.getElementById("idProyecto").value=p.id||p.ID||"";
+      document.getElementById("codigoSeleccionado").value=p.codigo||p.codigoProyecto||"";
+      document.getElementById("proyectoSeleccionado").textContent=
+        (p.codigo||p.codigoProyecto||"")+" — "+(p.nombre||p.nombreProyecto||"");
+      document.getElementById("nuevoEstado").value=
+        String(p.estado||"RECIBIDO").toUpperCase();
+      document.getElementById("observaciones").value=p.observaciones||"";
+      document.getElementById("panelRevision").scrollIntoView({behavior:"smooth"});
+    }
+
+    function cerrarEditor() {
+      document.getElementById("panelRevision").hidden=true;
+      document.getElementById("formRevision").reset();
+    }
+
+    document.getElementById("formRevision").addEventListener("submit",async event=>{
+      event.preventDefault();
+
+      const token=FERIA_API.obtenerToken("admin");
+      if(!token) {
+        mostrarMensaje("La sesión administrativa ha expirado.","error");
+        return;
+      }
+
+      const estado=document.getElementById("nuevoEstado").value;
+      const observaciones=document.getElementById("observaciones").value.trim();
+      const codigo=document.getElementById("codigoSeleccionado").value;
+      const id=document.getElementById("idProyecto").value;
+
+      if(!estado||!observaciones) {
+        mostrarMensaje("Selecciona una decisión y escribe las observaciones.","error");
+        return;
+      }
+
+      if(!confirm("¿Confirmas guardar esta decisión para el proyecto "+codigo+"?")) return;
+
+      const boton=document.getElementById("btnGuardar");
+      boton.disabled=true;
+      boton.textContent="Guardando...";
+
+      try {
+        await FERIA_API.ejecutar("adminActualizar",{
+          tokenSesion:token,
+          modulo:"PROYECTOS",
+          id,
+          codigo,
+          datos:{estado,observaciones}
+        });
+
+        mostrarMensaje("La revisión fue enviada para su registro.","success");
+        cerrarEditor();
+        await cargarProyectos();
+      } catch(error) {
+        mostrarMensaje(error.message||"No fue posible guardar la revisión.","error");
+      } finally {
+        boton.disabled=false;
+        boton.textContent="Guardar revisión";
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded",cargarProyectos);
+  </script>
 </body>
 </html>
