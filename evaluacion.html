@@ -2,107 +2,417 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Evaluación de proyecto | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .fe-page{max-width:900px;margin:auto;padding:45px 20px 65px}
-        .fe-heading h1{font:700 clamp(28px,4vw,40px) "Playfair Display",serif;color:#17364d;margin:0 0 10px}
-        .fe-heading p{color:#71808c;line-height:1.7}
-        .fe-warning{padding:15px 18px;margin:22px 0;background:#fff5e5;border-left:4px solid #bd8d42;border-radius:5px;color:#745b32;font-size:12px;line-height:1.7}
-        .fe-form{padding:28px;background:white;border:1px solid #e5eaf0;border-radius:12px}
-        .fe-form h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 20px}
-        .fe-field{margin-bottom:19px}
-        .fe-field label{display:block;margin-bottom:7px;color:#344f63;font-size:13px;font-weight:700}
-        .fe-field input,.fe-field select,.fe-field textarea{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid #dce3e9;border-radius:7px;font:14px "DM Sans",sans-serif;color:#17364d;background:#fff}
-        .fe-field textarea{min-height:105px;resize:vertical}
-        .fe-field input:focus,.fe-field select:focus,.fe-field textarea:focus{outline:2px solid #b18a48;outline-offset:1px}
-        .fe-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-        .fe-submit{padding:14px 22px;border:0;border-radius:7px;background:#17364d;color:white;font:700 13px "DM Sans",sans-serif;cursor:pointer}
-        .fe-submit:hover{background:#254d68}
-        .fe-footer{text-align:center;padding:20px;background:white;color:#87939c;font-size:11px}
-        @media(max-width:600px){.fe-page{padding:32px 15px}.fe-form{padding:20px}.fe-grid{grid-template-columns:1fr}}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación científica | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .eval-container{max-width:1100px;margin:30px auto;padding:0 18px}
+    .eval-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+    .eval-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+    .eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .eval-field{display:flex;flex-direction:column;gap:7px}
+    .eval-field label{font-weight:600;font-size:14px}
+    .eval-field input,.eval-field select,.eval-field textarea{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;box-sizing:border-box}
+    .eval-field textarea{min-height:100px;resize:vertical}
+    .eval-button{border:0;border-radius:8px;padding:11px 17px;font-weight:700;cursor:pointer;background:#123b66;color:#fff}
+    .eval-button.secondary{background:#e8eef5;color:#123b66}
+    .eval-button:disabled{opacity:.55;cursor:not-allowed}
+    .eval-muted{color:#64748b;font-size:13px}
+    .eval-message{padding:12px;border-radius:8px;margin:12px 0;display:none}
+    .eval-message.success{display:block;background:#e8f7ed;color:#176b36}
+    .eval-message.error{display:block;background:#fdecec;color:#922b2b}
+    .eval-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e5e7eb;padding-bottom:12px;margin-bottom:15px}
+    .eval-section-title h2{margin:0;font-size:19px}
+    .eval-criterion{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:15px;align-items:center;padding:15px 0;border-bottom:1px solid #edf0f3}
+    .eval-criterion:last-child{border-bottom:0}
+    .eval-criterion p{margin:0;line-height:1.5}
+    .eval-criterion small{display:block;color:#64748b;margin-top:5px}
+    .eval-score{display:flex;flex-direction:column;gap:5px}
+    .eval-score input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px}
+    .eval-total{position:sticky;bottom:10px;background:#123b66;color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 5px 18px rgba(0,0,0,.15);z-index:5}
+    .eval-total strong{font-size:28px}
+    .eval-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .eval-project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .eval-project{border:1px solid #e5e7eb;border-radius:10px;padding:15px}
+    .eval-project button{margin-top:10px}
+    @media(max-width:600px){.eval-container{padding:0 10px}.eval-card{padding:15px}.eval-criterion{grid-template-columns:1fr 100px}.eval-total{bottom:5px}}
+  </style>
 </head>
 <body>
-<header class="site-header">
-    <div class="container">
-        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav class="main-navigation" id="mainNavigation">
-            <a href="index.html">Inicio</a>
-            <a href="acceso-evaluador.html">Acceso evaluadores</a>
-            <a href="panel-evaluador.html">Panel evaluador</a>
-        </nav>
-    </div>
-</header>
+  <main class="eval-container">
+    <header class="eval-header">
+      <div>
+        <p class="eval-muted">FERIA CIENTÍFICA 2027 · EVALUACIÓN</p>
+        <h1>Evaluación de proyectos</h1>
+        <p class="eval-muted">Rúbrica oficial institucional · 100 puntos</p>
+      </div>
+      <button class="eval-button secondary" onclick="location.href='panel-evaluador.html'">Volver al panel</button>
+    </header>
 
-<main class="fe-page">
-    <section class="fe-heading">
-        <h1>Evaluación de proyecto</h1>
-        <p>Formulario de estructura inicial para registrar los resultados de una evaluación.</p>
+    <div id="mensaje" class="eval-message"></div>
+
+    <section class="eval-card" id="seccionAsignaciones">
+      <h2>Mis proyectos asignados</h2>
+      <p class="eval-muted">Selecciona un proyecto asignado a tu cuenta para iniciar o continuar su evaluación.</p>
+      <div id="listaAsignaciones" class="eval-project-list">
+        <p>Cargando asignaciones...</p>
+      </div>
     </section>
 
-    <div class="fe-warning">
-        <strong>Importante:</strong> este formulario todavía no guarda calificaciones. Antes de habilitarlo se conectará con la sesión del evaluador, se verificará que el proyecto esté asignado a su cuenta y se aplicará la rúbrica oficial.
-    </div>
+    <section class="eval-card" id="seccionEvaluacion" hidden>
+      <div class="eval-section-title">
+        <div>
+          <h2 id="tituloProyecto">Evaluación del proyecto</h2>
+          <p class="eval-muted" id="codigoProyecto"></p>
+        </div>
+        <button type="button" class="eval-button secondary" onclick="volverAsignaciones()">Cambiar proyecto</button>
+      </div>
 
-    <form class="fe-form" data-pending-backend>
-        <h2>Identificación del proyecto</h2>
+      <div class="eval-grid">
+        <div class="eval-field">
+          <label for="nombreEvaluador">Evaluador</label>
+          <input id="nombreEvaluador" readonly>
+        </div>
+        <div class="eval-field">
+          <label for="fechaEvaluacion">Fecha de evaluación</label>
+          <input id="fechaEvaluacion" readonly>
+        </div>
+      </div>
 
-        <div class="fe-grid">
-            <div class="fe-field">
-                <label for="projectCode">Código del proyecto</label>
-                <input id="projectCode" name="codigoProyecto" type="text" maxlength="40" required>
+      <div id="contenedorRubrica" style="margin-top:22px"></div>
+
+      <section style="margin-top:22px">
+        <h2>Observaciones generales</h2>
+        <div class="eval-field">
+          <label for="comentarios">Comentarios del evaluador</label>
+          <textarea id="comentarios" maxlength="5000" placeholder="Escribe observaciones, fortalezas y recomendaciones sobre el proyecto."></textarea>
+        </div>
+      </section>
+
+      <div class="eval-total">
+        <div>
+          <span>Total de evaluación</span>
+          <div class="eval-muted" style="color:#dce8f5">Puntuación acumulada</div>
+        </div>
+        <strong><span id="totalPuntos">0</span><span style="font-size:16px"> / 100</span></strong>
+      </div>
+
+      <div class="eval-actions">
+        <button class="eval-button" id="btnEnviar" type="button" onclick="enviarEvaluacion()">Enviar evaluación</button>
+        <button class="eval-button secondary" type="button" onclick="limpiarPuntajes()">Limpiar puntuaciones</button>
+      </div>
+      <p class="eval-muted">Antes de enviar, verifica que todos los criterios tengan una puntuación. Una vez registrada, la evaluación quedará vinculada al evaluador y al proyecto.</p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    "use strict";
+
+    const RUBRICA = [
+      {
+        titulo:"I. Pregunta de investigación",
+        criterios:[
+          {id:1,texto:"Pregunta específica, enfocada y delimita claramente el problema.",max:3},
+          {id:2,texto:"Pregunta investigable y puede responderse con datos, evidencia u observaciones.",max:3}
+        ]
+      },
+      {
+        titulo:"II. Hipótesis",
+        criterios:[
+          {id:3,texto:"Hipótesis clara, establece relación entre variables o anticipa un resultado.",max:3},
+          {id:4,texto:"Coherente con la pregunta de investigación y el conocimiento previo.",max:3}
+        ]
+      },
+      {
+        titulo:"III. Marco teórico",
+        criterios:[
+          {id:5,texto:"Marco teórico y antecedentes sustentados en fuentes confiables.",max:2},
+          {id:6,texto:"Explica los conceptos clave del proyecto.",max:2},
+          {id:7,texto:"Comprende las fuentes y las relaciona con las decisiones del proyecto.",max:2}
+        ]
+      },
+      {
+        titulo:"IV. Diseño y metodología",
+        criterios:[
+          {id:8,texto:"Identifica variables independientes, dependientes y de control.",max:3},
+          {id:9,texto:"Presenta un procedimiento claro y replicable.",max:4},
+          {id:10,texto:"Utiliza una muestra y repeticiones adecuadas.",max:2},
+          {id:11,texto:"Aplica medidas para reducir sesgos y errores.",max:3},
+          {id:12,texto:"Mantiene una bitácora continua y organizada.",max:2}
+        ]
+      },
+      {
+        titulo:"V. Recopilación, análisis e interpretación",
+        criterios:[
+          {id:13,texto:"Recopila y organiza adecuadamente los datos.",max:5},
+          {id:14,texto:"Utiliza análisis estadístico o matemático apropiado.",max:5},
+          {id:15,texto:"Las conclusiones responden la pregunta y contrastan la hipótesis.",max:5},
+          {id:16,texto:"Reconoce las limitaciones y plantea oportunidades de mejora.",max:5}
+        ]
+      },
+      {
+        titulo:"VI. Creatividad e innovación",
+        criterios:[
+          {id:17,texto:"Demuestra originalidad en la propuesta.",max:4},
+          {id:18,texto:"Incorpora decisiones creativas durante el desarrollo.",max:5},
+          {id:19,texto:"Presenta aplicabilidad y relevancia.",max:4}
+        ]
+      },
+      {
+        titulo:"VII-A. Presentación: cartel",
+        criterios:[
+          {id:20,texto:"Comunica claramente el proceso de investigación.",max:4},
+          {id:21,texto:"Presenta gráficos, tablas e imágenes legibles.",max:3},
+          {id:22,texto:"Incluye bibliografía correctamente presentada.",max:3}
+        ]
+      },
+      {
+        titulo:"VII-B. Presentación: entrevista",
+        criterios:[
+          {id:23,texto:"Explica el propósito, proceso y hallazgos del proyecto.",max:5},
+          {id:24,texto:"Demuestra comprensión de los conceptos y fundamentos.",max:5},
+          {id:25,texto:"Justifica la metodología y reconoce sus limitaciones.",max:4},
+          {id:26,texto:"Demuestra autonomía e iniciativa.",max:4},
+          {id:27,texto:"Explica el aporte potencial del proyecto.",max:3},
+          {id:28,texto:"Propone ideas para futuras investigaciones o mejoras.",max:3},
+          {id:29,texto:"Todos los integrantes demuestran haber contribuido.",max:1}
+        ]
+      }
+    ];
+
+    let asignaciones=[];
+    let proyectoActual=null;
+    let evaluadorActual=null;
+
+    function mostrarMensaje(texto,tipo) {
+      const el=document.getElementById("mensaje");
+      el.textContent=texto;
+      el.className="eval-message "+tipo;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function escapar(valor) {
+      return String(valor??"").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
+
+    function obtenerLista(resultado) {
+      const datos=FERIA_API.obtenerDatos(resultado);
+      for(const clave of ["asignaciones","proyectos","registros","lista","items"]) {
+        if(Array.isArray(datos[clave])) return datos[clave];
+      }
+      return Array.isArray(resultado)?resultado:[];
+    }
+
+    function obtenerTotalRubrica() {
+      return RUBRICA.reduce((s,seccion)=>
+        s+seccion.criterios.reduce((a,c)=>a+c.max,0),0);
+    }
+
+    async function cargarAsignaciones() {
+      const token=FERIA_API.obtenerToken("evaluator");
+      if(!token) {
+        mostrarMensaje("No hay una sesión de evaluador activa. Inicia sesión nuevamente.","error");
+        document.getElementById("listaAsignaciones").innerHTML=
+          "<p>Sesión no disponible.</p>";
+        return;
+      }
+
+      try {
+        const resultado=await FERIA_API.ejecutar("evaluadorListarAsignaciones",{
+          tokenSesion:token
+        });
+
+        asignaciones=obtenerLista(resultado);
+        const datos=FERIA_API.obtenerDatos(resultado);
+        evaluadorActual=datos.evaluador||FERIA_API.obtenerUsuario("evaluator")||{};
+        document.getElementById("nombreEvaluador").value=
+          evaluadorActual.nombre||evaluadorActual.nombreCompleto||evaluadorActual.correo||"Evaluador";
+
+        renderizarAsignaciones();
+      } catch(error) {
+        document.getElementById("listaAsignaciones").innerHTML=
+          "<p>No fue posible consultar las asignaciones.</p>";
+        mostrarMensaje(error.message||"Error al cargar asignaciones.","error");
+      }
+    }
+
+    function renderizarAsignaciones() {
+      const contenedor=document.getElementById("listaAsignaciones");
+
+      if(!asignaciones.length) {
+        contenedor.innerHTML="<p>No tienes proyectos asignados actualmente.</p>";
+        return;
+      }
+
+      contenedor.innerHTML=asignaciones.map((p,i)=>`
+        <article class="eval-project">
+          <strong>${escapar(p.nombreProyecto||p.nombre||"Proyecto sin nombre")}</strong>
+          <p class="eval-muted">Código: ${escapar(p.codigoProyecto||p.codigo||"")}</p>
+          <p class="eval-muted">Área: ${escapar(p.area||p.areaCientifica||"No especificada")}</p>
+          <p class="eval-muted">Estado: ${escapar(p.estadoEvaluacion||p.estado||"Pendiente")}</p>
+          <button class="eval-button" type="button" onclick="seleccionarProyecto(${i})">Evaluar proyecto</button>
+        </article>
+      `).join("");
+    }
+
+    function construirRubrica() {
+      const contenedor=document.getElementById("contenedorRubrica");
+      contenedor.innerHTML=RUBRICA.map(seccion=>{
+        const subtotal=seccion.criterios.reduce((s,c)=>s+c.max,0);
+        return `
+          <section class="eval-card">
+            <div class="eval-section-title">
+              <h2>${escapar(seccion.titulo)}</h2>
+              <strong>${subtotal} puntos</strong>
             </div>
-            <div class="fe-field">
-                <label for="evaluationEdition">Edición</label>
-                <input id="evaluationEdition" name="edicion" type="text" value="2027" readonly>
-            </div>
-        </div>
+            ${seccion.criterios.map(c=>`
+              <div class="eval-criterion">
+                <div>
+                  <p><strong>${c.id}.</strong> ${escapar(c.texto)}</p>
+                  <small>Puntuación máxima: ${c.max} ${c.max===1?"punto":"puntos"}</small>
+                </div>
+                <div class="eval-score">
+                  <label for="criterio_${c.id}">Puntaje</label>
+                  <input
+                    type="number"
+                    id="criterio_${c.id}"
+                    min="0"
+                    max="${c.max}"
+                    step="1"
+                    value="0"
+                    data-criterio="${c.id}"
+                    data-maximo="${c.max}"
+                    oninput="validarPuntaje(this);calcularTotal()"
+                    required
+                  >
+                </div>
+              </div>
+            `).join("")}
+          </section>
+        `;
+      }).join("");
 
-        <h2>Valoración preliminar</h2>
+      calcularTotal();
+    }
 
-        <div class="fe-field">
-            <label for="criterionResearch">Calidad de la investigación</label>
-            <select id="criterionResearch" name="investigacion" required>
-                <option value="">Seleccionar valoración</option>
-                <option value="pendiente">Pendiente de definir escala oficial</option>
-            </select>
-        </div>
+    function validarPuntaje(input) {
+      const max=Number(input.dataset.maximo);
+      let valor=Number(input.value);
 
-        <div class="fe-field">
-            <label for="criterionMethod">Metodología y procedimiento</label>
-            <select id="criterionMethod" name="metodologia" required>
-                <option value="">Seleccionar valoración</option>
-                <option value="pendiente">Pendiente de definir escala oficial</option>
-            </select>
-        </div>
+      if(input.value==="") return;
+      if(!Number.isFinite(valor)) valor=0;
+      valor=Math.max(0,Math.min(max,Math.floor(valor)));
+      input.value=valor;
+    }
 
-        <div class="fe-field">
-            <label for="criterionPresentation">Presentación y explicación</label>
-            <select id="criterionPresentation" name="presentacion" required>
-                <option value="">Seleccionar valoración</option>
-                <option value="pendiente">Pendiente de definir escala oficial</option>
-            </select>
-        </div>
+    function calcularTotal() {
+      let total=0;
+      document.querySelectorAll("[data-criterio]").forEach(input=>{
+        total+=Number(input.value||0);
+      });
+      document.getElementById("totalPuntos").textContent=total;
+      return total;
+    }
 
-        <div class="fe-field">
-            <label for="evaluationComments">Observaciones del evaluador</label>
-            <textarea id="evaluationComments" name="observaciones" maxlength="3000" placeholder="Observaciones y recomendaciones sobre el proyecto..."></textarea>
-        </div>
+    function seleccionarProyecto(indice) {
+      const p=asignaciones[indice];
+      if(!p) return;
 
-        <button class="fe-submit" type="submit">Registrar evaluación</button>
-        <p data-form-status role="status" aria-live="polite"></p>
-    </form>
-</main>
+      proyectoActual=p;
+      const codigo=p.codigoProyecto||p.codigo||"";
+      const nombre=p.nombreProyecto||p.nombre||"Proyecto";
 
-<footer class="fe-footer">© 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027</footer>
-<script src="js/main.js" defer></script>
+      document.getElementById("tituloProyecto").textContent=nombre;
+      document.getElementById("codigoProyecto").textContent="Código: "+codigo;
+      document.getElementById("fechaEvaluacion").value=new Date().toLocaleString("es-PA",{
+        timeZone:"America/Panama"
+      });
+
+      construirRubrica();
+      document.getElementById("comentarios").value="";
+      document.getElementById("seccionAsignaciones").hidden=true;
+      document.getElementById("seccionEvaluacion").hidden=false;
+      document.getElementById("seccionEvaluacion").scrollIntoView({behavior:"smooth"});
+    }
+
+    function volverAsignaciones() {
+      proyectoActual=null;
+      document.getElementById("seccionEvaluacion").hidden=true;
+      document.getElementById("seccionAsignaciones").hidden=false;
+      document.getElementById("seccionAsignaciones").scrollIntoView({behavior:"smooth"});
+    }
+
+    function limpiarPuntajes() {
+      if(!confirm("¿Deseas reiniciar todas las puntuaciones de esta evaluación?")) return;
+      document.querySelectorAll("[data-criterio]").forEach(input=>input.value="0");
+      calcularTotal();
+    }
+
+    async function enviarEvaluacion() {
+      const token=FERIA_API.obtenerToken("evaluator");
+      if(!token||!proyectoActual) {
+        mostrarMensaje("No se encontró una sesión o un proyecto seleccionado.","error");
+        return;
+      }
+
+      const criterios={};
+      let completo=true;
+
+      document.querySelectorAll("[data-criterio]").forEach(input=>{
+        if(input.value==="") completo=false;
+        criterios[input.dataset.criterio]={
+          puntaje:Number(input.value),
+          maximo:Number(input.dataset.maximo)
+        };
+      });
+
+      if(!completo) {
+        mostrarMensaje("Debes asignar una puntuación a cada criterio antes de enviar.","error");
+        return;
+      }
+
+      const total=calcularTotal();
+      const codigo=proyectoActual.codigoProyecto||proyectoActual.codigo||"";
+      const comentarios=document.getElementById("comentarios").value.trim();
+
+      if(!confirm("¿Confirmas enviar la evaluación de "+codigo+" con un total de "+total+"/100 puntos?")) return;
+
+      const boton=document.getElementById("btnEnviar");
+      boton.disabled=true;
+      boton.textContent="Enviando evaluación...";
+
+      try {
+        await FERIA_API.ejecutar("evaluadorGuardarEvaluacion",{
+          tokenSesion:token,
+          codigoProyecto:codigo,
+          idProyecto:proyectoActual.id||proyectoActual.ID||"",
+          criterios,
+          total,
+          comentarios
+        });
+
+        mostrarMensaje("La evaluación fue enviada para su registro.","success");
+        volverAsignaciones();
+        await cargarAsignaciones();
+      } catch(error) {
+        mostrarMensaje(error.message||"No fue posible guardar la evaluación.","error");
+      } finally {
+        boton.disabled=false;
+        boton.textContent="Enviar evaluación";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      if(obtenerTotalRubrica()!==100) {
+        mostrarMensaje("Error interno: la rúbrica no suma 100 puntos. Contacta con administración.","error");
+        return;
+      }
+      cargarAsignaciones();
+    });
+  </script>
 </body>
 </html>
