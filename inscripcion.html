@@ -2,407 +2,592 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102b46">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Inscripción oficial de proyectos de la Feria Científica 2027.">
+<title>Inscripción | Feria Científica 2027</title>
 
-    <meta name="description" content="Inscripción de proyectos para la Feria Científica 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 
-    <title>Inscripción de proyectos | Feria Científica 2027</title>
+<script src="https://unpkg.com/html5-qrcode" defer></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/styles.css">
-
-    <style>
-        .page-banner {
-            background: var(--navy);
-            color: white;
-            padding: 65px 0;
-        }
-
-        .page-banner h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(36px, 5vw, 55px);
-            font-weight: 500;
-            margin-top: 12px;
-        }
-
-        .page-banner p {
-            color: rgba(255,255,255,.75);
-            margin-top: 12px;
-            font-size: 14px;
-        }
-
-        .form-section {
-            padding: 75px 0 100px;
-            background: var(--cream);
-        }
-
-        .form-wrapper {
-            max-width: 850px;
-            margin: auto;
-            padding: 42px;
-            background: white;
-            border: 1px solid var(--gray-light);
-        }
-
-        .form-intro {
-            margin-bottom: 35px;
-        }
-
-        .form-intro h2 {
-            color: var(--navy);
-            font-family: var(--font-heading);
-            font-size: 30px;
-            font-weight: 500;
-        }
-
-        .form-intro p {
-            color: var(--gray);
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .field.full {
-            grid-column: 1 / -1;
-        }
-
-        .field label {
-            color: var(--navy);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .field input,
-        .field select,
-        .field textarea {
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 14px;
-            color: var(--text);
-            background: #fff;
-            border: 1px solid #dcdedc;
-            border-radius: 0;
-            font-size: 13px;
-            outline: none;
-        }
-
-        .field textarea {
-            min-height: 125px;
-            resize: vertical;
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 2px rgba(196,154,85,.12);
-        }
-
-        .required-note {
-            color: var(--gray);
-            font-size: 11px;
-            margin: 20px 0;
-        }
-
-        .form-notice {
-            padding: 15px;
-            margin-bottom: 25px;
-            background: #f7f3e9;
-            border-left: 3px solid var(--gold);
-            color: #65563d;
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        .form-actions {
-            margin-top: 25px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .form-status {
-            margin-top: 20px;
-            padding: 14px;
-            color: #704f20;
-            background: #fff4dc;
-            border: 1px solid #ead4a9;
-            font-size: 12px;
-        }
-
-        .back-link {
-            color: var(--navy);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        @media(max-width: 650px) {
-            .form-wrapper {
-                padding: 25px 18px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .field.full {
-                grid-column: auto;
-            }
-
-            .form-actions {
-                align-items: stretch;
-                flex-direction: column;
-            }
-        }
-    </style>
+<style>
+.page-banner{background:var(--navy);color:white;padding:60px 0}
+.page-banner h1{font-family:var(--font-heading);font-size:clamp(36px,5vw,55px);font-weight:500;margin-top:12px}
+.page-banner p{color:rgba(255,255,255,.75);margin-top:12px;font-size:14px}
+.form-section{padding:65px 0 95px;background:var(--cream)}
+.form-wrapper{max-width:950px;margin:auto;padding:38px;background:#fff;border:1px solid var(--gray-light)}
+.form-intro{margin-bottom:30px}
+.form-intro h2,.form-block h3{color:var(--navy);font-family:var(--font-heading);font-weight:500}
+.form-intro h2{font-size:30px;margin-top:8px}
+.form-intro p,.form-help{color:var(--gray);font-size:13px;line-height:1.8;margin-top:8px}
+.form-block{padding:27px 0;border-top:1px solid #e8e8e4}
+.form-block h3{font-size:23px;margin-bottom:7px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:22px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--navy)}
+.field input,.field select,.field textarea{width:100%;min-height:47px;padding:12px 13px;border:1px solid #d8dcd9;background:white;color:var(--text);font:inherit;font-size:13px;border-radius:0}
+.field textarea{min-height:115px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(196,154,85,.25);border-color:var(--gold)}
+.field input[type=file]{padding:10px}
+.required-note{font-size:11px;color:var(--gray);margin-top:20px}
+.form-notice{padding:15px;margin:18px 0;background:#f7f3e9;border-left:3px solid var(--gold);color:#65563d;font-size:12px;line-height:1.8}
+.member-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.member-count{font-size:12px;color:var(--gray)}
+.member-list{display:grid;gap:15px;margin-top:18px}
+.member-card{padding:18px;border:1px solid #e2e5e2;background:#fbfcfb}
+.member-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.member-card-head strong{font-size:13px;color:var(--navy)}
+.member-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.small-button{border:1px solid #cbd3d7;background:white;color:var(--navy);padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.small-button:hover{border-color:var(--gold)}
+.qr-panel{margin-top:18px;padding:18px;border:1px solid #e3e5e1;background:#fafbf9}
+.qr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#qrReader{width:100%;max-width:430px;margin:18px auto 0}
+.qr-result{font-size:12px;line-height:1.7;margin-top:10px;color:var(--gray)}
+.file-meta{font-size:12px;color:var(--gray);margin-top:8px;overflow-wrap:anywhere}
+.declaration{padding:19px;border:1px solid #e2e5e2;background:#fafbf9;margin-top:15px}
+.declaration p{font-size:12px;line-height:1.9;color:#4e5960;margin-bottom:14px}
+.checkline{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.7;color:var(--navy);font-weight:600}
+.checkline input{margin-top:3px;flex:0 0 auto}
+.form-actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:25px}
+.form-actions button:disabled{opacity:.55;cursor:not-allowed}
+.form-status{padding:15px;margin-top:20px;font-size:12px;line-height:1.8;border:1px solid #ead4a9;background:#fff4dc;color:#704f20;overflow-wrap:anywhere}
+.form-status.error{background:#fff0ef;border-color:#efc5c1;color:#923c35}
+.form-status.success{background:#edf7ef;border-color:#c7e2cc;color:#316642}
+.back-link{color:var(--navy);font-size:12px;font-weight:700}
+@media(max-width:700px){.form-wrapper{padding:25px 18px}.form-grid,.member-fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-section{padding:45px 0 65px}.form-actions{align-items:stretch;flex-direction:column}.form-actions .btn{width:100%;justify-content:center}}
+</style>
 </head>
 
 <body>
+<div class="topbar">
+<div class="container topbar-content">
+<span>Instituto Benigno Jiménez Garay</span>
+<span>Feria Científica 2027</span>
+</div>
+</div>
 
-    <div class="topbar">
-        <div class="container topbar-content">
-            <span>Instituto Benigno Jiménez Garay</span>
-            <span>Feria Científica 2027</span>
-        </div>
-    </div>
+<header class="site-header">
+<div class="container header-content">
+<a href="index.html" class="brand">
+<div class="brand-symbol"><span>FC</span><small>2027</small></div>
+<div class="brand-text"><strong>FERIA CIENTÍFICA</strong><span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span></div>
+</a>
+<a href="index.html" class="back-link">← Volver al inicio</a>
+</div>
+</header>
 
-    <header class="site-header">
-        <div class="container header-content">
+<main>
+<section class="page-banner">
+<div class="container">
+<span class="section-label light-label">PARTICIPA EN NUESTRA FERIA</span>
+<h1>Inscripción de proyectos</h1>
+<p>Completa todos los datos requeridos para registrar tu investigación.</p>
+</div>
+</section>
 
-            <a href="index.html" class="brand">
-                <div class="brand-symbol">
-                    <span>FC</span>
-                    <small>2027</small>
-                </div>
+<section class="form-section">
+<div class="container">
+<div class="form-wrapper">
 
-                <div class="brand-text">
-                    <strong>FERIA CIENTÍFICA</strong>
-                    <span>INSTITUTO BENIGNO JIMÉNEZ GARAY</span>
-                </div>
-            </a>
+<div class="form-intro">
+<span class="section-label">REGISTRO ACADÉMICO</span>
+<h2>Formulario de inscripción</h2>
+<p>La información enviada será registrada en el expediente oficial del proyecto. Revisa cuidadosamente los datos antes de enviar.</p>
+</div>
 
-            <a href="index.html" class="back-link">← Volver al inicio</a>
+<form id="registrationForm" novalidate>
 
-        </div>
-    </header>
+<!-- DATOS DEL PROYECTO -->
+<section class="form-block">
+<h3>1. Información del proyecto</h3>
+<p class="form-help">Datos generales de la investigación que será presentada.</p>
 
-    <main>
+<div class="form-grid">
+<div class="field full">
+<label for="projectTitle">Nombre del proyecto *</label>
+<input id="projectTitle" name="projectTitle" type="text" maxlength="180" required placeholder="Título completo de la investigación">
+</div>
 
-        <section class="page-banner">
-            <div class="container">
-                <span class="section-label light-label">
-                    PARTICIPA EN NUESTRA FERIA
-                </span>
+<div class="field">
+<label for="scientificArea">Área científica *</label>
+<select id="scientificArea" name="scientificArea" required>
+<option value="">Seleccionar área</option>
+<option value="CIENCIAS_NATURALES">Ciencias Naturales</option>
+<option value="TECNOLOGIA_INFORMATICA">Tecnología e Informática</option>
+<option value="FISICA_MATEMATICAS">Física y Matemáticas</option>
+<option value="MEDIO_AMBIENTE">Medio Ambiente</option>
+<option value="OTRA">Otra área</option>
+</select>
+</div>
 
-                <h1>Inscripción de proyectos</h1>
+<div class="field">
+<label for="participationLevel">Nivel de participación *</label>
+<select id="participationLevel" name="participationLevel" required>
+<option value="">Seleccionar nivel</option>
+<option value="PRIMARIA">Primaria</option>
+<option value="PREMEDIA">Premedia</option>
+<option value="MEDIA">Media</option>
+</select>
+</div>
 
-                <p>
-                    Registra la información inicial de tu propuesta científica.
-                </p>
-            </div>
-        </section>
+<div class="field full">
+<label for="projectSummary">Resumen del proyecto *</label>
+<textarea id="projectSummary" name="projectSummary" minlength="20" maxlength="2500" required placeholder="Explica brevemente qué investigará el proyecto, qué problema aborda y cuál es su propuesta."></textarea>
+</div>
+</div>
+</section>
 
-        <section class="form-section">
+<!-- LÍDER -->
+<section class="form-block">
+<h3>2. Datos del líder del proyecto</h3>
+<p class="form-help">El líder será el responsable de la inscripción y recibirá los correos oficiales.</p>
 
-            <div class="container">
+<div class="form-grid">
+<div class="field full">
+<label for="leaderName">Nombre completo del líder *</label>
+<input id="leaderName" name="leaderName" type="text" maxlength="160" autocomplete="name" required>
+</div>
 
-                <div class="form-wrapper">
+<div class="field">
+<label for="leaderId">Número de cédula *</label>
+<input id="leaderId" name="leaderId" type="text" maxlength="30" autocomplete="off" required placeholder="Número de cédula">
+</div>
 
-                    <div class="form-intro">
-                        <span class="section-label">REGISTRO ACADÉMICO</span>
-                        <h2>Información del proyecto</h2>
-                        <p>
-                            Completa los campos solicitados.
-                            Los campos marcados con * son obligatorios.
+<div class="field">
+<label for="leaderPhone">Teléfono de contacto *</label>
+<input id="leaderPhone" name="leaderPhone" type="tel" maxlength="30" autocomplete="tel" required placeholder="Número de contacto">
+</div>
 
-                    <form id="registrationForm" data-pending-backend>
+<div class="field full">
+<label for="leaderEmail">Correo electrónico *</label>
+<input id="leaderEmail" name="leaderEmail" type="email" maxlength="180" autocomplete="email" required placeholder="correo@ejemplo.com">
+</div>
+</div>
 
-                        <div class="form-grid">
+<div class="qr-panel">
+<strong>Lectura QR de la cédula</strong>
+<p class="form-help">Puedes utilizar la cámara para leer un código QR compatible. Los datos detectados se colocarán en el formulario para que los verifiques. No se almacena ninguna fotografía de la cédula.</p>
+<div class="qr-actions">
+<button type="button" class="small-button" id="startQrButton">Activar lector QR</button>
+<button type="button" class="small-button" id="stopQrButton" disabled>Detener lector</button>
+</div>
+<div id="qrReader" hidden></div>
+<div id="qrResult" class="qr-result" aria-live="polite"></div>
+</div>
+</section>
 
-                            <div class="field full">
-                                <label for="projectTitle">
-                                    Título del proyecto *
-                                </label>
+<!-- INTEGRANTES -->
+<section class="form-block">
+<h3>3. Integrantes del proyecto</h3>
+<p class="form-help">El líder ya está incluido. Puedes registrar hasta 10 estudiantes adicionales, para un máximo de 11 participantes por proyecto.</p>
 
-                                <input
-                                    type="text"
-                                    id="projectTitle"
-                                    name="projectTitle"
-                                    maxlength="180"
-                                    placeholder="Nombre de la investigación"
-                                    required>
-                            </div>
+<div class="member-toolbar">
+<label class="field" for="memberCount">
+<strong style="font-size:12px;color:var(--navy)">Cantidad de integrantes adicionales</strong>
+<select id="memberCount">
+<option value="0">Solo el líder</option>
+<option value="1">1 integrante adicional</option>
+<option value="2">2 integrantes adicionales</option>
+<option value="3">3 integrantes adicionales</option>
+<option value="4">4 integrantes adicionales</option>
+<option value="5">5 integrantes adicionales</option>
+<option value="6">6 integrantes adicionales</option>
+<option value="7">7 integrantes adicionales</option>
+<option value="8">8 integrantes adicionales</option>
+<option value="9">9 integrantes adicionales</option>
+<option value="10">10 integrantes adicionales</option>
+</select>
+</label>
+<span class="member-count" id="memberCountLabel">0 de 10 integrantes adicionales</span>
+</div>
 
-                            <div class="field">
-                                <label for="scientificArea">
-                                    Área científica *
-                                </label>
+<div class="member-list" id="memberList"></div>
+</section>
 
-                                <select
-                                    id="scientificArea"
-                                    name="scientificArea"
-                                    required>
+<!-- ANTEPROYECTO -->
+<section class="form-block">
+<h3>4. Anteproyecto</h3>
+<p class="form-help">Debes adjuntar el documento oficial del anteproyecto en formato PDF.</p>
 
-                                    <option value="">Seleccionar área</option>
-                                    <option value="ciencias-naturales">Ciencias Naturales</option>
-                                    <option value="tecnologia">Tecnología e Informática</option>
-                                    <option value="fisica-matematicas">Física y Matemáticas</option>
-                                    <option value="medio-ambiente">Medio Ambiente</option>
-                                    <option value="otra">Otra área</option>
+<div class="form-grid">
+<div class="field full">
+<label for="proposalFile">Documento del anteproyecto (PDF) *</label>
+<input id="proposalFile" name="proposalFile" type="file" accept="application/pdf,.pdf" required>
+<div class="file-meta" id="fileMeta">Formato permitido: PDF. Tamaño máximo: 100 MB.</div>
+</div>
+</div>
 
-                                </select>
-                            </div>
+<div class="form-notice">
+El anteproyecto es obligatorio. Verifica que el documento corresponda al proyecto inscrito y que pueda abrirse correctamente. No se aceptarán otros formatos.
+</div>
+</section>
 
-                            <div class="field">
-                                <label for="academicLevel">
-                                    Nivel o grado *
-                                </label>
+<!-- DECLARACIÓN -->
+<section class="form-block">
+<h3>5. Declaración y autorización</h3>
 
-                                <select
-                                    id="academicLevel"
-                                    name="academicLevel"
-                                    required>
+<div class="declaration">
+<p>Declaro que toda la información y documentación proporcionada en este formulario es correcta y definitiva. Una vez enviada la inscripción, no se permitirá modificar libremente la información registrada. Cualquier modificación no autorizada podrá ocasionar la descalificación del proyecto. Si se requiere realizar algún cambio menor, el responsable del proyecto podrá presentar una solicitud de modificación para su revisión y autorización por parte de la administración de la Feria Científica 2027. La presentación de una solicitud no garantiza su aprobación.</p>
 
-                                    <option value="">Seleccionar nivel</option>
-                                    <option value="primaria">Primaria</option>
-                                    <option value="premedia">Premedia</option>
-                                    <option value="media">Media</option>
+<label class="checkline">
+<input type="checkbox" id="declarationAccepted" required>
+<span>He leído y acepto la declaración anterior. Confirmo que los datos proporcionados son correctos. *</span>
+</label>
+</div>
+</section>
 
-                                </select>
-                            </div>
+<p class="required-note">* Todos los campos marcados son obligatorios. La inscripción quedará sujeta a la validación del sistema.</p>
 
-                            <div class="field">
-                                <label for="teamName">
-                                    Nombre del equipo
-                                </label>
+<div class="form-actions">
+<button type="submit" class="btn btn-primary" id="submitRegistration">Enviar inscripción <span>→</span></button>
+<a href="index.html" class="back-link">Cancelar y volver al inicio</a>
+</div>
 
-                                <input
-                                    type="text"
-                                    id="teamName"
-                                    name="teamName"
-                                    maxlength="100"
-                                    placeholder="Nombre del equipo">
-                            </div>
+<div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+</form>
+</div>
+</div>
+</section>
+</main>
 
-                            <div class="field">
-                                <label for="studentCount">
-                                    Cantidad de integrantes *
-                                </label>
+<footer class="site-footer">
+<div class="container footer-bottom-content">
+<span>© 2027 Instituto Benigno Jiménez Garay.</span>
+<span>FERIA CIENTÍFICA 2027</span>
+</div>
+</footer>
 
-                                <select
-                                    id="studentCount"
-                                    name="studentCount"
-                                    required>
+<script src="js/api.js"></script>
+<script>
+"use strict";
 
-                                    <option value="">Seleccionar cantidad</option>
-                                    <option value="1">1 integrante</option>
-                                    <option value="2">2 integrantes</option>
-                                    <option value="3">3 integrantes</option>
-                                    <option value="4">4 integrantes</option>
-                                    <option value="5">5 integrantes</option>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("registrationForm");
+    const memberCount = document.getElementById("memberCount");
+    const memberList = document.getElementById("memberList");
+    const memberCountLabel = document.getElementById("memberCountLabel");
+    const fileInput = document.getElementById("proposalFile");
+    const fileMeta = document.getElementById("fileMeta");
+    const statusBox = document.getElementById("formStatus");
+    const submitButton = document.getElementById("submitRegistration");
 
-                                </select>
-                            </div>
+    const MAX_FILE_SIZE = 100 * 1024 * 1024;
+    const CHUNK_SIZE = 512 * 1024;
 
-                            <div class="field full">
-                                <label for="projectSummary">
-                                    Descripción breve del proyecto *
-                                </label>
+    let qrScanner = null;
+    let qrRunning = false;
 
-                                <textarea
-                                    id="projectSummary"
-                                    name="projectSummary"
-                                    minlength="20"
-                                    maxlength="1500"
-                                    placeholder="Explica qué investigarás, cuál es el problema y qué esperas conseguir."
-                                    required></textarea>
-                            </div>
+    function showStatus(message, type = "") {
+        statusBox.hidden = false;
+        statusBox.className = "form-status " + type;
+        statusBox.textContent = message;
+    }
 
-                            <div class="field full">
-                                <label for="projectObjective">
-                                    Objetivo principal *
-                                </label>
+    function createMemberFields(count) {
+        memberList.replaceChildren();
 
-                                <textarea
-                                    id="projectObjective"
-                                    name="projectObjective"
-                                    maxlength="800"
-                                    placeholder="Describe el objetivo principal de tu investigación."
-                                    required></textarea>
-                            </div>
+        for (let i = 0; i < count; i++) {
+            const card = document.createElement("div");
+            card.className = "member-card";
 
-                        </div>
+            const head = document.createElement("div");
+            head.className = "member-card-head";
 
-                        <p class="required-note">
-                            * Campos obligatorios.
-                        </p>
+            const title = document.createElement("strong");
+            title.textContent = "Integrante " + (i + 1);
+            head.appendChild(title);
 
-                        <div class="form-actions">
+            const fields = document.createElement("div");
+            fields.className = "member-fields";
 
-                            <button
-                                type="submit"
-                                class="btn btn-primary">
+            const nameWrap = document.createElement("div");
+            nameWrap.className = "field";
+            const nameLabel = document.createElement("label");
+            nameLabel.textContent = "Nombre completo *";
+            nameLabel.htmlFor = "memberName" + i;
+            const nameInput = document.createElement("input");
+            nameInput.id = "memberName" + i;
+            nameInput.name = "memberName";
+            nameInput.type = "text";
+            nameInput.maxLength = 160;
+            nameInput.required = true;
+            nameWrap.append(nameLabel, nameInput);
 
-                                Continuar inscripción
-                                <span>→</span>
+            const idWrap = document.createElement("div");
+            idWrap.className = "field";
+            const idLabel = document.createElement("label");
+            idLabel.textContent = "Número de cédula *";
+            idLabel.htmlFor = "memberId" + i;
+            const idInput = document.createElement("input");
+            idInput.id = "memberId" + i;
+            idInput.name = "memberId";
+            idInput.type = "text";
+            idInput.maxLength = 30;
+            idInput.required = true;
+            idWrap.append(idLabel, idInput);
 
-                            </button>
+            fields.append(nameWrap, idWrap);
+            card.append(head, fields);
+            memberList.appendChild(card);
+        }
 
-                            <a href="index.html" class="back-link">
-                                Cancelar
-                            </a>
+        memberCountLabel.textContent = count + " de 10 integrantes adicionales";
+    }
 
-                        </div>
+    memberCount.addEventListener("change", () => {
+        createMemberFields(Number(memberCount.value));
+    });
 
-                        <div
-                            class="form-status"
-                            data-form-status
-                            hidden
-                            aria-live="polite">
-                        </div>
+    createMemberFields(0);
 
-                    </form>
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        if (!file) {
+            fileMeta.textContent = "Formato permitido: PDF. Tamaño máximo: 100 MB.";
+            return;
+        }
 
-                </div>
+        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+            fileInput.value = "";
+            fileMeta.textContent = "Archivo rechazado. Debes seleccionar un PDF.";
+            showStatus("El anteproyecto debe estar en formato PDF.", "error");
+            return;
+        }
 
-            </div>
+        if (file.size > MAX_FILE_SIZE) {
+            fileInput.value = "";
+            fileMeta.textContent = "El archivo supera el límite de 100 MB.";
+            showStatus("El PDF supera el tamaño máximo permitido de 100 MB.", "error");
+            return;
+        }
 
-        </section>
+        fileMeta.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+        statusBox.hidden = true;
+    });
 
-    </main>
+    function extractQrData(decodedText) {
+        let data = {};
+        try {
+            data = JSON.parse(decodedText);
+        } catch (_) {
+            decodedText.split(/[;\n|]+/).forEach(part => {
+                const pair = part.split(/[:=]/);
+                if (pair.length >= 2) {
+                    const key = pair.shift().trim().toLowerCase();
+                    data[key] = pair.join(":").trim();
+                }
+            });
+        }
 
-    <footer class="site-footer">
+        const normalized = {};
+        Object.keys(data || {}).forEach(key => {
+            normalized[key.toLowerCase().replace(/[^a-z0-9]/g, "")] = data[key];
+        });
 
-        <div class="container footer-bottom-content">
-            <span>
-                © 2027 Instituto Benigno Jiménez Garay.
-            </span>
+        const name = normalized.nombre || normalized.nombrecompleto ||
+            normalized.name || normalized.fullname || "";
+        const id = normalized.cedula || normalized.identificacion ||
+            normalized.documento || normalized.id || "";
 
-            <span>FERIA CIENTÍFICA 2027</span>
-        </div>
+        if (name) document.getElementById("leaderName").value = String(name);
+        if (id) document.getElementById("leaderId").value = String(id);
 
-    </footer>
+        if (name || id) {
+            document.getElementById("qrResult").textContent =
+                "Datos detectados. Verifica y corrige la información antes de continuar.";
+        } else {
+            document.getElementById("qrResult").textContent =
+                "Se leyó el QR, pero su contenido no tiene un formato reconocible para completar automáticamente los campos. Introduce los datos manualmente.";
+        }
+    }
 
-    <script src="js/api.js"></script>
-<script src="js/main.js" defer></script>
+    document.getElementById("startQrButton").addEventListener("click", async () => {
+        const result = document.getElementById("qrResult");
+        const reader = document.getElementById("qrReader");
 
+        if (!window.Html5Qrcode) {
+            result.textContent = "No se pudo cargar el lector QR. Verifica tu conexión e inténtalo nuevamente.";
+            return;
+        }
+
+        if (qrRunning) return;
+
+        try {
+            reader.hidden = false;
+            qrScanner = new Html5Qrcode("qrReader");
+            await qrScanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 240, height: 240 } },
+                decodedText => {
+                    extractQrData(decodedText);
+                    stopQr();
+                },
+                () => {}
+            );
+
+            qrRunning = true;
+            document.getElementById("startQrButton").disabled = true;
+            document.getElementById("stopQrButton").disabled = false;
+            result.textContent = "Lector activo. Coloca el código QR frente a la cámara.";
+        } catch (error) {
+            reader.hidden = true;
+            result.textContent = "No se pudo activar la cámara. Comprueba los permisos del navegador y utiliza una conexión HTTPS.";
+        }
+    });
+
+    async function stopQr() {
+        if (qrScanner && qrRunning) {
+            try {
+                await qrScanner.stop();
+                await qrScanner.clear();
+            } catch (_) {}
+        }
+
+        qrRunning = false;
+        document.getElementById("startQrButton").disabled = false;
+        document.getElementById("stopQrButton").disabled = true;
+        document.getElementById("qrReader").hidden = true;
+    }
+
+    document.getElementById("stopQrButton").addEventListener("click", stopQr);
+
+    function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const result = String(reader.result || "");
+                resolve(result.substring(result.indexOf(",") + 1));
+            };
+            reader.onerror = () => reject(new Error("No se pudo leer el PDF seleccionado."));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function uploadInChunks(file) {
+        const base64 = await readFileAsBase64(file);
+        const start = await FERIA_API.ejecutar("iniciarCargaAnteproyecto", {
+            nombreArchivo: file.name,
+            tipoArchivo: "application/pdf",
+            tamano: file.size
+        });
+
+        const uploadData = FERIA_API.obtenerDatos(start);
+        const uploadId = uploadData.uploadId;
+
+        if (!uploadId) throw new Error("El servidor no devolvió el identificador de carga.");
+
+        const total = Math.ceil(base64.length / CHUNK_SIZE);
+
+        for (let i = 0; i < total; i++) {
+            const fragmento = base64.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+
+            showStatus("Subiendo anteproyecto: fragmento " + (i + 1) + " de " + total + "...");
+
+            await FERIA_API.ejecutar("subirFragmentoAnteproyecto", {
+                uploadId,
+                numeroFragmento: i,
+                totalFragmentos: total,
+                fragmento
+            });
+        }
+
+        const completed = await FERIA_API.ejecutar("finalizarCargaAnteproyecto", { uploadId });
+        const completedData = FERIA_API.obtenerDatos(completed);
+
+        if (!completedData.documentoId) {
+            throw new Error("No se recibió la confirmación del documento.");
+        }
+
+        return completedData.documentoId;
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        statusBox.hidden = true;
+
+        if (!form.reportValidity()) {
+            showStatus("Revisa los campos obligatorios antes de enviar.", "error");
+            return;
+        }
+
+        const file = fileInput.files[0];
+        if (!file || file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+            showStatus("Debes adjuntar el anteproyecto en formato PDF.", "error");
+            return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            showStatus("El PDF supera el máximo de 100 MB.", "error");
+            return;
+        }
+
+        if (!window.FERIA_API) {
+            showStatus("No se cargó el módulo de conexión. Recarga la página.", "error");
+            return;
+        }
+
+        const integrantes = Array.from(memberList.querySelectorAll(".member-card")).map(card => ({
+            nombreCompleto: card.querySelector('[name="memberName"]').value.trim(),
+            cedula: card.querySelector('[name="memberId"]').value.trim()
+        }));
+
+        const datos = {
+            titulo: document.getElementById("projectTitle").value.trim(),
+            areaCientifica: document.getElementById("scientificArea").value,
+            nivelParticipacion: document.getElementById("participationLevel").value,
+            resumen: document.getElementById("projectSummary").value.trim(),
+            lider: {
+                nombreCompleto: document.getElementById("leaderName").value.trim(),
+                cedula: document.getElementById("leaderId").value.trim(),
+                correo: document.getElementById("leaderEmail").value.trim(),
+                telefono: document.getElementById("leaderPhone").value.trim()
+            },
+            integrantes,
+            declaracionAceptada: document.getElementById("declarationAccepted").checked
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Procesando inscripción...";
+
+        try {
+            showStatus("Preparando el anteproyecto para enviarlo de forma segura...");
+
+            const documentoId = await uploadInChunks(file);
+            showStatus("Documento recibido. Registrando el proyecto...");
+
+            const response = await FERIA_API.ejecutar("enviarInscripcion", {
+                datos,
+                documentoId
+            });
+
+            const result = FERIA_API.obtenerDatos(response);
+            const codigo = result.codigoProyecto || result.codigo || "";
+
+            if (!codigo) {
+                throw new Error("El servidor no devolvió el código del proyecto. Contacta a la administración antes de volver a enviar.");
+            }
+
+            showStatus("Inscripción recibida correctamente. Tu código de proyecto es: " + codigo + ". Guarda este código para consultar el estado de tu inscripción.", "success");
+
+            form.reset();
+            createMemberFields(0);
+            fileMeta.textContent = "Formato permitido: PDF. Tamaño máximo: 100 MB.";
+
+        } catch (error) {
+            showStatus(error.message || "No fue posible completar la inscripción.", "error");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Enviar inscripción <span>→</span>';
+        }
+    });
+});
+</script>
 </body>
 </html>
