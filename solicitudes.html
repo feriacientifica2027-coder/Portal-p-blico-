@@ -2,101 +2,266 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102d46">
-    <title>Solicitudes | Feria Científica 2027</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        .rq-page{max-width:850px;margin:auto;padding:55px 22px 70px}
-        .rq-heading{margin-bottom:32px}
-        .rq-eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
-        .rq-heading h1{font:700 clamp(32px,5vw,46px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
-        .rq-heading p{color:#71808c;line-height:1.8}
-        .rq-form{padding:30px;background:#fff;border:1px solid #e5eaf0;border-radius:13px}
-        .rq-form h2{font:700 22px "Playfair Display",serif;color:#17364d;margin:0 0 22px}
-        .rq-field{margin-bottom:18px}
-        .rq-field label{display:block;margin-bottom:7px;color:#344f63;font-size:13px;font-weight:700}
-        .rq-field input,.rq-field select,.rq-field textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #dce3e9;border-radius:7px;font:14px "DM Sans",sans-serif;color:#17364d;background:#fff}
-        .rq-field textarea{min-height:130px;resize:vertical}
-        .rq-field input:focus,.rq-field select:focus,.rq-field textarea:focus{outline:2px solid #b18a48;outline-offset:1px}
-        .rq-submit{padding:14px 22px;border:0;border-radius:7px;background:#17364d;color:white;font:700 13px "DM Sans",sans-serif;cursor:pointer}
-        .rq-submit:hover{background:#254d68}
-        .rq-privacy{margin-top:17px;color:#89949c;font-size:11px;line-height:1.7}
-        .rq-footer{text-align:center;padding:23px;background:white;border-top:1px solid #e5e9ed;color:#87939c;font-size:12px}
-        @media(max-width:600px){.rq-page{padding:38px 16px}.rq-form{padding:21px}}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d46">
+  <title>Solicitud de modificación | Feria Científica 2027</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    *{box-sizing:border-box}
+    body{background:#f5f7f9}
+    .page{max-width:850px;margin:auto;padding:45px 20px 70px}
+    .heading{margin-bottom:27px}
+    .eyebrow{color:#a17d43;font-size:11px;font-weight:700;letter-spacing:2px}
+    h1{font:700 clamp(30px,5vw,43px)/1.2 "Playfair Display",serif;color:#17364d;margin:12px 0}
+    .heading p{color:#71808c;line-height:1.8}
+    .card{background:#fff;border:1px solid #e3e9ee;border-radius:13px;padding:25px;margin-bottom:20px}
+    h2{font:700 21px "Playfair Display",serif;color:#17364d;margin:0 0 17px}
+    .field{margin-bottom:17px}
+    label{display:block;margin-bottom:7px;color:#344f63;font-size:13px;font-weight:700}
+    input,select,textarea{width:100%;padding:13px;border:1px solid #d8e1e8;border-radius:7px;background:#fff;color:#17364d;font:14px Arial}
+    textarea{min-height:125px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid #b18a48;outline-offset:1px}
+    .btn{padding:13px 19px;border:0;border-radius:7px;background:#17364d;color:#fff;font-weight:700;cursor:pointer}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .secondary{background:#edf2f5;color:#17364d}
+    .notice{padding:14px 16px;background:#fff7e9;border-left:4px solid #b18a48;border-radius:7px;color:#745b32;font-size:12px;line-height:1.8;margin:18px 0}
+    .project{display:none;background:#f5f8fa;border:1px solid #e2e9ee;border-radius:9px;padding:15px;margin:15px 0}
+    .project strong{color:#17364d}
+    .project p{margin:7px 0;color:#607484;font-size:13px}
+    .message{display:none;margin-top:15px;padding:13px;border-radius:7px;font-size:13px;line-height:1.6}
+    .message.error{display:block;background:#fff0ef;color:#9d3028}
+    .message.success{display:block;background:#eaf6ed;color:#267344}
+    .help{font-size:11px;color:#87939c;line-height:1.7}
+    .footer{text-align:center;padding:22px;color:#87939c;font-size:12px}
+    @media(max-width:600px){.page{padding:30px 15px}.card{padding:18px}}
+  </style>
 </head>
 <body>
 <header class="site-header">
-    <div class="container">
-        <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav class="main-navigation" id="mainNavigation">
-            <a href="index.html">Inicio</a>
-            <a href="inscripcion.html">Inscripciones</a>
-            <a href="consulta.html">Consultar proyecto</a>
-            <a href="solicitudes.html" aria-current="page">Solicitudes</a>
-            <a href="comunicados.html">Comunicados</a>
-        </nav>
-    </div>
+  <div class="container">
+    <a href="index.html" class="logo"><span>IB</span><span>Feria Científica 2027</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-navigation" id="mainNavigation">
+      <a href="index.html">Inicio</a>
+      <a href="inscripcion.html">Inscripciones</a>
+      <a href="consulta.html">Consultar proyecto</a>
+      <a href="solicitudes.html" aria-current="page">Modificaciones</a>
+    </nav>
+  </div>
 </header>
 
-<main class="rq-page">
-    <section class="rq-heading">
-        <span class="rq-eyebrow">ATENCIÓN A PARTICIPANTES</span>
-        <h1>Centro de solicitudes</h1>
-        <p>Utiliza este espacio para preparar una solicitud relacionada con tu participación en la Feria Científica 2027.</p>
-    </section>
+<main class="page">
+  <section class="heading">
+    <span class="eyebrow">ATENCIÓN A PARTICIPANTES</span>
+    <h1>Solicitud de modificación</h1>
+    <p>Si necesitas realizar un cambio menor en la información de tu proyecto, puedes presentar una solicitud para que la administración la revise.</p>
+  </section>
 
-    <form class="rq-form" data-pending-backend>
-        <h2>Datos de la solicitud</h2>
+  <div class="notice">
+    <strong>Importante:</strong> enviar esta solicitud no significa que el cambio esté autorizado. La información original permanecerá intacta hasta que la administración apruebe la modificación. Los cambios sustanciales del proyecto podrán ser rechazados.
+  </div>
 
-        <div class="rq-field">
-            <label for="requestName">Nombre completo</label>
-            <input id="requestName" name="nombre" type="text" maxlength="120" autocomplete="name" required>
-        </div>
+  <section class="card">
+    <h2>1. Identificar el proyecto</h2>
+    <div class="field">
+      <label for="codigoProyecto">Código del proyecto</label>
+      <input id="codigoProyecto" type="text" maxlength="40" autocomplete="off" placeholder="Escribe el código de tu proyecto" required>
+    </div>
+    <button class="btn" id="btnConsultar" type="button">Consultar proyecto</button>
+    <div class="project" id="datosProyecto" aria-live="polite">
+      <strong id="nombreProyecto"></strong>
+      <p id="detalleProyecto"></p>
+      <p id="estadoProyecto"></p>
+    </div>
+    <div class="message" id="mensajeConsulta" role="status" aria-live="polite"></div>
+  </section>
 
-        <div class="rq-field">
-            <label for="requestEmail">Correo electrónico de contacto</label>
-            <input id="requestEmail" name="correo" type="email" maxlength="160" autocomplete="email" required>
-        </div>
+  <form class="card" id="formSolicitud">
+    <h2>2. Datos de la modificación</h2>
+    <div class="field">
+      <label for="campo">¿Qué información deseas modificar?</label>
+      <select id="campo" required>
+        <option value="">Selecciona el dato</option>
+        <option value="NOMBRE_PROYECTO">Nombre del proyecto</option>
+        <option value="RESUMEN">Resumen del proyecto</option>
+        <option value="CORREO_LIDER">Correo electrónico del líder</option>
+        <option value="TELEFONO_LIDER">Teléfono del líder</option>
+        <option value="DATOS_INTEGRANTE">Datos de un integrante</option>
+        <option value="OTRO">Otro cambio menor</option>
+      </select>
+    </div>
 
-        <div class="rq-field">
-            <label for="requestCode">Código del proyecto (si ya lo tienes)</label>
-            <input id="requestCode" name="codigoProyecto" type="text" maxlength="40">
-        </div>
+    <div class="field">
+      <label for="valorActual">Información actualmente registrada</label>
+      <textarea id="valorActual" maxlength="1500" placeholder="Describe el dato que aparece actualmente en el expediente." required></textarea>
+    </div>
 
-        <div class="rq-field">
-            <label for="requestType">Tipo de solicitud</label>
-            <select id="requestType" name="tipo" required>
-                <option value="">Selecciona una opción</option>
-                <option value="actualizacion">Actualización de información</option>
-                <option value="documentacion">Consulta sobre documentación</option>
-                <option value="inscripcion">Consulta sobre inscripción</option>
-                <option value="participacion">Consulta sobre participación</option>
-                <option value="otra">Otra solicitud</option>
-            </select>
-        </div>
+    <div class="field">
+      <label for="valorSolicitado">Información que deseas registrar</label>
+      <textarea id="valorSolicitado" maxlength="1500" placeholder="Escribe exactamente cómo debería quedar." required></textarea>
+    </div>
 
-        <div class="rq-field">
-            <label for="requestDescription">Descripción</label>
-            <textarea id="requestDescription" name="descripcion" maxlength="2000" required placeholder="Explica brevemente tu solicitud..."></textarea>
-        </div>
+    <div class="field">
+      <label for="motivo">Motivo de la solicitud</label>
+      <textarea id="motivo" maxlength="2000" placeholder="Explica por qué necesitas realizar este cambio." required></textarea>
+    </div>
 
-        <button class="rq-submit" type="submit">Enviar solicitud</button>
+    <div class="field">
+      <label for="justificativo">Documento justificativo (opcional)</label>
+      <input id="justificativo" type="file" accept=".pdf,.jpg,.jpeg,.png">
+      <p class="help">Formatos permitidos: PDF, JPG o PNG. Tamaño máximo: 5 MB. No adjuntes fotografías de documentos personales que no sean necesarias para justificar el cambio.</p>
+    </div>
 
-        <p class="rq-privacy">El formulario todavía no está conectado al servidor. No se enviará ni almacenará ninguna información hasta completar la integración.</p>
-        <p data-form-status role="status" aria-live="polite"></p>
-    </form>
+    <label style="display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.6">
+      <input id="declaracion" type="checkbox" required style="width:auto;margin-top:3px">
+      <span>Declaro que la información proporcionada es correcta y entiendo que la modificación solo se realizará si la administración la aprueba.</span>
+    </label>
+
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="btnEnviar" type="submit">Enviar solicitud</button>
+      <button class="btn secondary" type="reset">Limpiar formulario</button>
+    </div>
+    <div class="message" id="mensajeEnvio" role="status" aria-live="polite"></div>
+  </form>
+
+  <section class="card">
+    <h2>¿Qué ocurre después?</h2>
+    <ol class="help" style="line-height:2">
+      <li>La solicitud queda registrada con fecha y hora.</li>
+      <li>La administración revisa el motivo y la información propuesta.</li>
+      <li>La solicitud puede ser aprobada o rechazada.</li>
+      <li>Si se aprueba, el cambio se aplica al expediente y se conserva el historial del dato anterior y el nuevo.</li>
+    </ol>
+  </section>
 </main>
 
-<footer class="rq-footer">
-    © 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027
-</footer>
+<footer class="footer">© 2027 Instituto Benigno Jiménez Garay · Feria Científica 2027</footer>
+
+<script src="js/api.js"></script>
 <script src="js/main.js" defer></script>
+<script>
+"use strict";
+(() => {
+  const API = window.FERIA_API;
+  const $ = id => document.getElementById(id);
+  let proyectoValidado = false;
+
+  function mostrar(id, texto, tipo="error") {
+    const el = $(id);
+    el.textContent = texto;
+    el.className = "message " + tipo;
+  }
+
+  function ocultar(id) {
+    $(id).textContent = "";
+    $(id).className = "message";
+  }
+
+  function datosDe(resultado) {
+    return API.obtenerDatos(resultado);
+  }
+
+  async function consultar() {
+    ocultar("mensajeConsulta");
+    $("datosProyecto").style.display = "none";
+    proyectoValidado = false;
+    const codigo = $("codigoProyecto").value.trim();
+    if (!codigo) return mostrar("mensajeConsulta", "Escribe el código del proyecto.");
+
+    const btn = $("btnConsultar");
+    btn.disabled = true;
+    btn.textContent = "Consultando...";
+    try {
+      const respuesta = await API.ejecutar("publicConsultarProyecto", {codigoProyecto:codigo});
+      const d = datosDe(respuesta);
+      const proyecto = d.proyecto || d;
+      if (!proyecto || !(proyecto.codigo || proyecto.codigoProyecto)) {
+        throw new Error("No se pudo verificar el proyecto con ese código.");
+      }
+      $("nombreProyecto").textContent = proyecto.nombre || proyecto.nombreProyecto || "Proyecto registrado";
+      $("detalleProyecto").textContent = [
+        proyecto.area || proyecto.areaCientifica,
+        proyecto.nivel || proyecto.nivelParticipacion
+      ].filter(Boolean).join(" · ");
+      $("estadoProyecto").textContent = "Estado: " + (proyecto.estado || "Registrado");
+      $("datosProyecto").style.display = "block";
+      proyectoValidado = true;
+      mostrar("mensajeConsulta", "Proyecto identificado. Ya puedes completar la solicitud.", "success");
+    } catch (error) {
+      mostrar("mensajeConsulta", error.message || "No fue posible consultar el proyecto.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Consultar proyecto";
+    }
+  }
+
+  function archivoBase64(file) {
+    return new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+      reader.onerror = () => reject(new Error("No se pudo leer el documento adjunto."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function enviar(evento) {
+    evento.preventDefault();
+    ocultar("mensajeEnvio");
+    if (!proyectoValidado) {
+      return mostrar("mensajeEnvio", "Primero debes consultar y verificar el código del proyecto.");
+    }
+    if (!$("declaracion").checked) {
+      return mostrar("mensajeEnvio", "Debes aceptar la declaración antes de enviar.");
+    }
+
+    const archivo = $("justificativo").files[0];
+    if (archivo && archivo.size > 5 * 1024 * 1024) {
+      return mostrar("mensajeEnvio", "El documento supera el límite de 5 MB.");
+    }
+    if (archivo && !["application/pdf","image/jpeg","image/png"].includes(archivo.type)) {
+      return mostrar("mensajeEnvio", "El archivo debe ser PDF, JPG o PNG.");
+    }
+
+    const btn = $("btnEnviar");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+    try {
+      const datos = {
+        codigoProyecto: $("codigoProyecto").value.trim(),
+        campo: $("campo").value,
+        valorActual: $("valorActual").value.trim(),
+        valorSolicitado: $("valorSolicitado").value.trim(),
+        motivo: $("motivo").value.trim(),
+        declaracionAceptada: true
+      };
+
+      if (archivo) {
+        datos.justificativo = {
+          nombre: archivo.name,
+          tipo: archivo.type,
+          contenidoBase64: await archivoBase64(archivo)
+        };
+      }
+
+      const respuesta = await API.ejecutar("publicCrearSolicitudCambio", datos);
+      mostrar("mensajeEnvio",
+        respuesta.mensaje || "La solicitud fue registrada. Conserva el código de seguimiento que te proporcione el sistema.",
+        "success");
+      $("formSolicitud").reset();
+      $("datosProyecto").style.display = "none";
+      proyectoValidado = false;
+    } catch (error) {
+      mostrar("mensajeEnvio", error.message || "No fue posible registrar la solicitud.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Enviar solicitud";
+    }
+  }
+
+  $("btnConsultar").addEventListener("click", consultar);
+  $("formSolicitud").addEventListener("submit", enviar);
+})();
+</script>
 </body>
 </html>
