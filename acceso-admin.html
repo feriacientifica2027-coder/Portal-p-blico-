@@ -5,201 +5,626 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b4e">
+
   <title>Acceso administrativo | Feria Científica 2027</title>
+
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/auth.css">
+
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/api.js"></script>
+
   <style>
-    .auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:linear-gradient(135deg,#102b4e,#174c78)}
-    .auth-card{width:100%;max-width:470px;background:#fff;border-radius:18px;padding:36px;box-shadow:0 18px 55px #06182d45}
-    .auth-brand{text-align:center;margin-bottom:28px}
-    .auth-brand img{width:76px;height:76px;object-fit:contain;margin-bottom:12px}
-    .auth-brand h1{font-size:1.35rem;color:#102b4e;margin:0}
-    .auth-brand p{color:#64748b;margin:8px 0 0}
-    .auth-tag{display:inline-block;background:#e8f0f8;color:#174c78;padding:6px 12px;border-radius:30px;font-size:.78rem;font-weight:700;margin-bottom:16px}
-    .auth-description{color:#475569;line-height:1.6;text-align:center;margin-bottom:24px}
-    .google-area{display:flex;justify-content:center;min-height:46px;margin:22px 0}
-    .auth-message{display:none;padding:12px 14px;border-radius:9px;margin:16px 0;font-size:.92rem;line-height:1.5}
-    .auth-message.show{display:block}
-    .auth-message.error{background:#fee2e2;color:#991b1b}
-    .auth-message.success{background:#dcfce7;color:#166534}
-    .auth-message.info{background:#e0f2fe;color:#075985}
-    .auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;font-size:.9rem}
-    .auth-links a{color:#174c78;text-decoration:none;font-weight:600}
-    .auth-links a:hover{text-decoration:underline}
-    .auth-security{border-top:1px solid #e2e8f0;margin-top:26px;padding-top:18px;color:#64748b;font-size:.8rem;line-height:1.5;text-align:center}
-    .auth-loading{display:none;text-align:center;color:#174c78;font-weight:600;margin:14px 0}
-    .auth-loading.show{display:block}
-    @media(max-width:480px){.auth-card{padding:26px 20px}.auth-links{justify-content:center}}
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #102b4e, #174c78);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      padding: 36px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 18px 55px #06182d45;
+    }
+
+    .auth-brand {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .auth-brand img {
+      width: 76px;
+      height: 76px;
+      margin-bottom: 12px;
+      object-fit: contain;
+    }
+
+    .auth-brand h1 {
+      margin: 0;
+      color: #102b4e;
+      font-size: 1.35rem;
+    }
+
+    .auth-brand p {
+      margin: 8px 0 0;
+      color: #64748b;
+    }
+
+    .auth-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 30px;
+      background: #e8f0f8;
+      color: #174c78;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .auth-description {
+      margin-bottom: 24px;
+      color: #475569;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .google-area {
+      display: flex;
+      justify-content: center;
+      min-height: 46px;
+      margin: 22px 0;
+    }
+
+    .auth-message {
+      display: none;
+      margin: 16px 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+
+    .auth-message.show {
+      display: block;
+    }
+
+    .auth-message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .auth-message.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .auth-message.info {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      font-size: .9rem;
+    }
+
+    .auth-links a {
+      color: #174c78;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-security {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: .8rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .auth-loading {
+      display: none;
+      margin: 14px 0;
+      color: #174c78;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .auth-loading.show {
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 26px 20px;
+      }
+
+      .auth-links {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <main class="auth-page">
+
     <section class="auth-card" aria-labelledby="titulo">
+
       <header class="auth-brand">
-        <img src="assets/logo.png" alt="Logo institucional"
-             onerror="this.style.display='none'">
+
+        <img
+          src="assets/logo.png"
+          alt="Logo institucional"
+          onerror="this.style.display='none'"
+        >
+
         <span class="auth-tag">ÁREA RESTRINGIDA</span>
+
         <h1 id="titulo">Acceso administrativo</h1>
+
         <p>Feria Científica 2027</p>
+
       </header>
 
+
       <p class="auth-description">
-        Inicia sesión con la cuenta de Google que ha sido registrada
-        y autorizada por la administración de la Feria Científica.
+        Inicia sesión con la cuenta de Google que ha sido
+        registrada y autorizada por la administración de
+        la Feria Científica.
       </p>
 
-      <div id="mensaje" class="auth-message" role="alert" aria-live="polite"></div>
-      <div id="cargando" class="auth-loading" aria-live="polite">
+
+      <div
+        id="mensaje"
+        class="auth-message"
+        role="alert"
+        aria-live="polite"
+      ></div>
+
+
+      <div
+        id="cargando"
+        class="auth-loading"
+        aria-live="polite"
+      >
         Verificando credenciales y permisos…
       </div>
+
 
       <div class="google-area">
         <div id="googleButton"></div>
       </div>
 
+
       <div class="auth-links">
+
         <a href="index.html">← Volver al inicio</a>
-        <a href="acceso-evaluador.html">Acceso de evaluadores</a>
+
+        <a href="acceso-evaluador.html">
+          Acceso de evaluadores
+        </a>
+
       </div>
 
+
       <footer class="auth-security">
-        El acceso está limitado a usuarios autorizados. Todas las
-        operaciones administrativas serán verificadas por el servidor
-        y podrán quedar registradas en el historial de auditoría.
+
+        El acceso está limitado a usuarios autorizados.
+        Todas las operaciones administrativas serán
+        verificadas por el servidor y podrán quedar
+        registradas en el historial de auditoría.
+
       </footer>
+
     </section>
+
   </main>
+
 
   <script>
     "use strict";
 
-    const FERIA_AUTH = {
-      clientId: "194740838209-43r48lqdu94vakfn6c0dt353qp2503s1.apps.googleusercontent.com",
-      apiUrl: "https://script.google.com/macros/s/AKfycbwY62hzFX1HKWGpFfxFEuu_Dpfn82L_pv-T_PiYiUyE3HF1x5zyMLxyjjtHInu4rFG3/exec",
+    /* =====================================================
+       CONFIGURACIÓN
+    ===================================================== */
+
+    const FERIA_AUTH_ADMIN = Object.freeze({
+
       action: "iniciarSesionGoogle",
+
       allowedRoles: [
         "ADMINISTRADOR_UNIVERSAL",
         "ADMINISTRADOR"
       ],
-      storageKey: "feria2027_sesion"
-    };
+
+      legacyStorageKey: "feria2027_sesion",
+
+      destination: "panel-admin.html"
+
+    });
+
+
+    /* =====================================================
+       ELEMENTOS
+    ===================================================== */
 
     const mensaje = document.getElementById("mensaje");
+
     const cargando = document.getElementById("cargando");
+
     const googleButton = document.getElementById("googleButton");
 
-    function mostrarMensaje(texto, tipo) {
+
+    let procesandoAcceso = false;
+
+
+    /* =====================================================
+       MENSAJES
+    ===================================================== */
+
+    function mostrarMensaje(texto, tipo = "info") {
+
       mensaje.textContent = texto;
+
       mensaje.className = "auth-message show " + tipo;
+
     }
+
 
     function mostrarCarga(visible) {
+
       cargando.classList.toggle("show", visible);
-      googleButton.style.pointerEvents = visible ? "none" : "auto";
-      googleButton.style.opacity = visible ? ".55" : "1";
+
+      googleButton.style.pointerEvents =
+        visible ? "none" : "auto";
+
+      googleButton.style.opacity =
+        visible ? ".55" : "1";
+
     }
+
+
+    /* =====================================================
+       NORMALIZAR ROL
+    ===================================================== */
 
     function normalizarRol(rol) {
-      return String(rol || "").trim().toUpperCase();
+
+      return String(rol || "")
+        .trim()
+        .toUpperCase();
+
     }
 
-    async function iniciarSesionGoogle(response) {
-      if (!response || !response.credential) {
-        mostrarMensaje("Google no proporcionó una credencial válida. Inténtalo nuevamente.", "error");
-        return;
+
+    /* =====================================================
+       GUARDAR SESIÓN
+    ===================================================== */
+
+    function guardarSesionAdministrativa(datos, rol) {
+
+      const token = String(
+        datos.token || datos.sesion || ""
+      ).trim();
+
+
+      if (!token) {
+
+        throw new Error(
+          "El servidor no devolvió un identificador de sesión válido."
+        );
+
       }
 
-      mostrarCarga(true);
-      mostrarMensaje("Comprobando tu cuenta y tus permisos…", "info");
+
+      const usuario = (
+        datos.usuario &&
+        typeof datos.usuario === "object"
+      )
+        ? datos.usuario
+        : datos;
+
+
+      const sesion = {
+
+        token: token,
+
+        usuario: usuario,
+
+        rol: rol,
+
+        fechaInicio: new Date().toISOString()
+
+      };
+
 
       try {
-        const respuesta = await fetch(FERIA_AUTH.apiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: FERIA_AUTH.action,
-            idToken: response.credential
-          }),
-          redirect: "follow"
-        });
 
-        if (!respuesta.ok) {
-          throw new Error("No fue posible comunicarse con el servidor.");
-        }
+        /* Almacenamiento central */
 
-        const resultado = await respuesta.json();
+        FERIA_API.guardarSesion(
+          "admin",
+          token,
+          usuario
+        );
 
-        if (!resultado || resultado.correcto !== true) {
-          throw new Error(resultado?.mensaje || "La cuenta no está autorizada.");
-        }
 
-        const datos = resultado.datos || {};
-        const rol = normalizarRol(datos.rol || datos.usuario?.rol);
+        /* Compatibilidad temporal con panel-admin.html */
 
-        if (!FERIA_AUTH.allowedRoles.includes(rol)) {
-          throw new Error("Tu cuenta no tiene permisos para ingresar al área administrativa.");
-        }
+        sessionStorage.setItem(
+          FERIA_AUTH_ADMIN.legacyStorageKey,
+          JSON.stringify(sesion)
+        );
 
-        const sesion = {
-          token: datos.token || datos.sesion || "",
-          usuario: datos.usuario || datos,
-          rol: rol,
-          fechaInicio: new Date().toISOString()
-        };
-
-        if (!sesion.token) {
-          throw new Error("El servidor no devolvió un identificador de sesión válido. Contacta al administrador.");
-        }
-
-        sessionStorage.setItem(FERIA_AUTH.storageKey, JSON.stringify(sesion));
-        mostrarMensaje("Acceso autorizado. Abriendo el panel administrativo…", "success");
-
-        window.location.replace("panel-admin.html");
 
       } catch (error) {
-        mostrarCarga(false);
-        mostrarMensaje(error.message || "Ocurrió un error al iniciar sesión.", "error");
+
+        FERIA_API.cerrarSesionLocal("admin");
+
+        sessionStorage.removeItem(
+          FERIA_AUTH_ADMIN.legacyStorageKey
+        );
+
+        throw new Error(
+          "No fue posible guardar la sesión en este navegador."
+        );
+
       }
+
+
+      return sesion;
+
     }
 
-    function inicializarGoogle() {
-      if (!window.google || !google.accounts || !google.accounts.id) {
-        mostrarMensaje("No se pudo cargar el servicio de autenticación de Google. Verifica tu conexión y recarga la página.", "error");
+
+    /* =====================================================
+       INICIO DE SESIÓN CON GOOGLE
+    ===================================================== */
+
+    async function iniciarSesionGoogle(response) {
+
+      if (procesandoAcceso) {
         return;
       }
 
-      google.accounts.id.initialize({
-        client_id: FERIA_AUTH.clientId,
-        callback: iniciarSesionGoogle,
-        auto_select: false,
-        cancel_on_tap_outside: true
-      });
 
-      google.accounts.id.renderButton(googleButton, {
-        type: "standard",
-        theme: "outline",
-        size: "large",
-        text: "signin_with",
-        shape: "rectangular",
-        logo_alignment: "left",
-        width: 280
-      });
+      if (
+        !response ||
+        !response.credential
+      ) {
+
+        mostrarMensaje(
+          "Google no proporcionó una credencial válida. Inténtalo nuevamente.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      if (!window.FERIA_API) {
+
+        mostrarMensaje(
+          "No se pudo cargar el módulo de comunicación del portal.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      procesandoAcceso = true;
+
+      mostrarCarga(true);
+
+      mostrarMensaje(
+        "Comprobando tu cuenta y tus permisos…",
+        "info"
+      );
+
+
+      try {
+
+        const resultado = await FERIA_API.ejecutar(
+          FERIA_AUTH_ADMIN.action,
+          {
+            idToken: response.credential
+          }
+        );
+
+
+        const datos = FERIA_API.obtenerDatos(resultado);
+
+
+        const rol = normalizarRol(
+          datos.rol ||
+          datos.usuario?.rol
+        );
+
+
+        if (
+          !FERIA_AUTH_ADMIN.allowedRoles.includes(rol)
+        ) {
+
+          throw new Error(
+            "Tu cuenta no tiene permisos para ingresar al área administrativa."
+          );
+
+        }
+
+
+        guardarSesionAdministrativa(datos, rol);
+
+
+        mostrarMensaje(
+          "Acceso autorizado. Abriendo el panel administrativo…",
+          "success"
+        );
+
+
+        window.location.replace(
+          FERIA_AUTH_ADMIN.destination
+        );
+
+
+      } catch (error) {
+
+        procesandoAcceso = false;
+
+        mostrarCarga(false);
+
+
+        mostrarMensaje(
+          FERIA_API
+            ? FERIA_API.obtenerError(error)
+            : "Ocurrió un error al iniciar sesión.",
+          "error"
+        );
+
+      }
+
     }
 
-    window.addEventListener("load", () => {
-      let intentos = 0;
-      const esperarGoogle = setInterval(() => {
-        intentos++;
-        if (window.google?.accounts?.id) {
-          clearInterval(esperarGoogle);
-          inicializarGoogle();
-        } else if (intentos >= 30) {
-          clearInterval(esperarGoogle);
-          mostrarMensaje("El servicio de Google no está disponible en este momento.", "error");
+
+    /* =====================================================
+       INICIALIZAR GOOGLE IDENTITY
+    ===================================================== */
+
+    function inicializarGoogle() {
+
+      if (
+        !window.google ||
+        !google.accounts ||
+        !google.accounts.id
+      ) {
+
+        mostrarMensaje(
+          "No se pudo cargar el servicio de autenticación de Google. Verifica tu conexión.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      if (
+        !window.FERIA_API ||
+        !FERIA_API.CLIENT_ID
+      ) {
+
+        mostrarMensaje(
+          "La configuración de autenticación del portal no está disponible.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      google.accounts.id.initialize({
+
+        client_id: FERIA_API.CLIENT_ID,
+
+        callback: iniciarSesionGoogle,
+
+        auto_select: false,
+
+        cancel_on_tap_outside: true
+
+      });
+
+
+      google.accounts.id.renderButton(
+        googleButton,
+        {
+
+          type: "standard",
+
+          theme: "outline",
+
+          size: "large",
+
+          text: "signin_with",
+
+          shape: "rectangular",
+
+          logo_alignment: "left",
+
+          width: 280
+
         }
+      );
+
+    }
+
+
+    /* =====================================================
+       ESPERAR CARGA DE GOOGLE
+    ===================================================== */
+
+    window.addEventListener("load", () => {
+
+      let intentos = 0;
+
+      const maxIntentos = 30;
+
+
+      const esperarGoogle = window.setInterval(() => {
+
+        intentos++;
+
+
+        if (
+          window.google?.accounts?.id
+        ) {
+
+          window.clearInterval(esperarGoogle);
+
+          inicializarGoogle();
+
+          return;
+
+        }
+
+
+        if (intentos >= maxIntentos) {
+
+          window.clearInterval(esperarGoogle);
+
+          mostrarMensaje(
+            "El servicio de Google no está disponible en este momento. Recarga la página e inténtalo nuevamente.",
+            "error"
+          );
+
+        }
+
       }, 300);
+
     });
+
   </script>
+
 </body>
 </html>
